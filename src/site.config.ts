@@ -121,4 +121,10 @@ export const organisations = [
   { name: 'Lilly', logo: 'lilly' },
   { name: 'Sky', logo: 'sky' },
   { name: 'Takeda', logo: 'takeda' },
+  { name: 'BP', logo: 'bp' },
+  { name: 'Audi', logo: 'audi' },
+  { name: 'ITV', logo: 'itv' },
+  { name: 'Aardman', logo: 'aardman' },
+  { name: 'Centrica', logo: 'centrica' },
+  { name: 'Zoggs', logo: 'zoggs' },
 ];
