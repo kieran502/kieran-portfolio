@@ -127,4 +127,7 @@ export const organisations = [
   { name: 'Aardman', logo: 'aardman' },
   { name: 'Centrica', logo: 'centrica' },
   { name: 'Zoggs', logo: 'zoggs' },
+  { name: 'Disney Pixar', logo: 'disney-pixar' },
+  { name: 'HM Prison and Probation Service', logo: 'hmpps' },
+  { name: 'Sealed Air', logo: 'sealed-air' },
 ];
