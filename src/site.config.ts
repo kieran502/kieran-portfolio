@@ -99,6 +99,7 @@ export const plannedResources: { title: string; format: 'interactive' | 'pdf'; s
  * A logo is shown only when its official artwork is saved as src/assets/logos/<logo>.svg
  * (or .png / .webp) AND permission to use it has been checked. Leave an organisation's
  * file out to hide it. Never substitute text or redrawn artwork for a logo.
+ * Add `large: true` to let a square or tall logo fill more of its box.
  */
 export const organisations = [
   { name: 'NHS', logo: 'nhs' },
@@ -121,7 +122,7 @@ export const organisations = [
   { name: 'Lilly', logo: 'lilly' },
   { name: 'Sky', logo: 'sky' },
   { name: 'Takeda', logo: 'takeda' },
-  { name: 'BP', logo: 'bp' },
+  { name: 'BP', logo: 'bp', large: true },
   { name: 'Audi', logo: 'audi' },
   { name: 'ITV', logo: 'itv' },
   { name: 'Aardman', logo: 'aardman' },
