@@ -23,3 +23,7 @@ preview-test/
 
 # Private working notes (sources, comparisons) kept off the public repository
 docs/private-notes/
+
+# Draft case studies: development only. They name clients and point to the private Harmony
+# archive, so they stay off the public repository until a page is ready to publish.
+src/content/projects/draft-*/
