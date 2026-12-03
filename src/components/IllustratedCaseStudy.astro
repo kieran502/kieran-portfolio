@@ -41,6 +41,7 @@ const {
   role,
 } = Astro.props;
 const { data } = project;
+const hasLead = Astro.slots.has('lead');
 const image = pageImage ?? getHeroImage(project);
 if (!image) throw new Error(`${project.id}: hero image not found in the project folder.`);
 
@@ -65,23 +66,38 @@ const related = (await getEntries(data.relatedProjects)).filter(
             <li aria-current="page">{data.title}</li>
           </ol>
         </nav>
-        <div class="hero-grid">
-          <div>
+        {/*
+          With a `lead` slot, the text splits in two so that on phones the image comes straight
+          after the short opening, before the project context and role.
+        */}
+        <div class:list={['hero-grid', { 'hero-grid--lead': hasLead }]}>
+          <div class="hero-top">
             <h1>{data.title}</h1>
             <p class="headline">{data.headline}</p>
-            <div class="problem">
-              <h2>{problemHeading}</h2>
-              <slot name="problem" />
-            </div>
             {
-              role && (
-                <p class="hero-role">
-                  <span class="hero-role-label">My role</span>
-                  <span>{role}</span>
-                  <a href="#role-heading">
-                    More on my role <span class="arrow" aria-hidden="true">&darr;</span>
-                  </a>
-                </p>
+              hasLead && (
+                <div class="hero-lead">
+                  <slot name="lead" />
+                </div>
+              )
+            }
+            {
+              !hasLead && (
+                <Fragment>
+                  <div class="problem">
+                    <h2>{problemHeading}</h2>
+                    <slot name="problem" />
+                  </div>
+                  {role && (
+                    <p class="hero-role">
+                      <span class="hero-role-label">My role</span>
+                      <span>{role}</span>
+                      <a href="#role-heading">
+                        More on my role <span class="arrow" aria-hidden="true">&darr;</span>
+                      </a>
+                    </p>
+                  )}
+                </Fragment>
               )
             }
           </div>
@@ -96,6 +112,25 @@ const related = (await getEntries(data.relatedProjects)).filter(
             />
             <figcaption>{caption}</figcaption>
           </figure>
+          {
+            hasLead && (
+              <div class="hero-bottom">
+                <div class="problem">
+                  <h2>{problemHeading}</h2>
+                  <slot name="problem" />
+                </div>
+                {role && (
+                  <p class="hero-role">
+                    <span class="hero-role-label">My role</span>
+                    <span>{role}</span>
+                    <a href="#role-heading">
+                      More on my role <span class="arrow" aria-hidden="true">&darr;</span>
+                    </a>
+                  </p>
+                )}
+              </div>
+            )
+          }
         </div>
       </div>
     </header>
@@ -335,9 +370,45 @@ const related = (await getEntries(data.relatedProjects)).filter(
     }
   }
 
+  .story .hero-lead {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    color: #e6f4f2;
+    font-size: 1.1875rem;
+  }
+
+  .story .hero-bottom .problem {
+    margin-top: 0;
+  }
+
   @media (min-width: 60rem) {
     .story .hero-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Text on the left in two parts, the image on the right across both. */
+    .story .hero-grid--lead {
+      grid-template-areas:
+        'top media'
+        'bottom media';
+      row-gap: 0;
+    }
+
+    .story .hero-grid--lead .hero-top {
+      grid-area: top;
+      align-self: end;
+    }
+
+    .story .hero-grid--lead .hero-bottom {
+      grid-area: bottom;
+      align-self: start;
+      padding-top: 1.5rem;
+    }
+
+    .story .hero-grid--lead .hero-media {
+      grid-area: media;
     }
 
     .story .split {

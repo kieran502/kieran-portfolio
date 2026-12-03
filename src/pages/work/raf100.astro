@@ -11,10 +11,7 @@ import palaceHero from '../../content/projects/raf100/hero-palace-illustration.p
 import recentImage from '../../content/projects/raf100/screen-recent-flypasts.jpg';
 import redArrowsImage from '../../content/projects/raf100/screen-red-arrows.jpg';
 import typhoonImage from '../../content/projects/raf100/screen-typhoon-collected.jpg';
-import dashboardImage from '../../content/projects/raf100/screen-dashboard.jpg';
 import collectionImage from '../../content/projects/raf100/screen-collection.jpg';
-import specificationsImage from '../../content/projects/raf100/screen-specifications.jpg';
-import chooseImage from '../../content/projects/raf100/screen-choose-aircraft.jpg';
 import flightPathImage from '../../content/projects/raf100/screen-flight-path.jpg';
 import promoPosterImage from '../../content/projects/raf100/promo-poster.jpg';
 import promoVideo from '../../content/projects/raf100/promo.mp4?url';
@@ -23,6 +20,8 @@ const project = await getEntry('projects', 'raf100');
 if (!project) throw new Error('The RAF100 entry is missing.');
 
 const promoPoster = (await getImage({ src: promoPosterImage, width: 1280, format: 'jpg' })).src;
+
+const harmonyCaseStudy = 'https://www.harmony.co.uk/portfolio/raf100';
 
 const flypastSteps = [
   {
@@ -42,37 +41,18 @@ const flypastSteps = [
   },
 ];
 
-const collection = [
-  {
-    image: dashboardImage,
-    alt: 'The Dashboard screen showing the collection carousel. A 3D C-130J Hercules sits above its name, marked In Service, with Specifications and Stories buttons.',
-    title: 'Your own airfield',
-    text: 'Collected aircraft waited in a carousel as 3D models.',
-  },
+const features = [
   {
     image: collectionImage,
     alt: 'The Collection screen, a grid of aircraft. The Puma HC2 Mk2, Tucano T1 and C-130J Hercules are collected, while the Lancaster, Hurricane and Shadow R1 still show as grey silhouettes.',
-    title: 'Filling the collection',
-    text: 'Aircraft still to find showed as silhouettes.',
-  },
-  {
-    image: specificationsImage,
-    alt: 'The Specifications screen for the Eurofighter Typhoon FGR4, marked In Service. A photo of the jet sits above a View Aircraft Live button and a short story headed Take Off.',
-    title: 'Stats and stories',
-    text: 'Each aircraft had its own specifications and stories.',
-  },
-];
-
-const customSteps = [
-  {
-    image: chooseImage,
-    alt: 'The Choose Aircraft screen. Four aircraft icons are arranged in a formation inside a dashed box, above a row of aircraft to drag in: Hawk, Typhoon, Chinook, Puma and Tucano.',
-    caption: 'Choose the aircraft and arrange the formation.',
+    title: 'More than 35 aircraft to collect',
+    text: 'Collected aircraft went into an in-app airfield, each with a 3D model, statistics and stories.',
   },
   {
     image: flightPathImage,
     alt: 'The Draw Your Flight Path screen. A dotted red route is drawn over a satellite map, from Start at the top to Finish at the bottom, with a Next button.',
-    caption: 'Draw the flight path on a map, then watch it overhead.',
+    title: 'Custom flypasts',
+    text: 'People chose their aircraft, arranged a formation and drew a flight path, then watched it overhead.',
   },
 ];
 ---
@@ -81,15 +61,23 @@ const customSteps = [
   project={project}
   image={palaceHero}
   imageAlt="Illustration of a phone showing historic RAF aircraft flying over Buckingham Palace in augmented reality."
-  problemHeading="The idea"
-  role="I led the project and managed delivery day to day at Harmony. I produced the flypast and aircraft capture experiences myself and worked on the app’s interface."
+  problemHeading="The project"
+  role="I produced the flypast and aircraft capture experiences myself and worked on the app’s interface. I also led the project and managed delivery day to day at Harmony."
   caption="Illustration of the RAF100 AR Flypast app at Buckingham Palace, based on Harmony’s promotional artwork."
 >
-  <Fragment slot="problem">
+  <Fragment slot="lead">
     <p>
       You hold up your phone, and RAF aircraft fly over your street. That was the idea behind the
       RAF100 AR Flypast app.
     </p>
+    <p class="launch-line">
+      <strong>15,000+ downloads</strong> in the first week and <strong>a top-five spot in Apple’s
+      Education chart</strong> that week, as reported by{' '}
+      <a href={harmonyCaseStudy} rel="noopener">Harmony</a>.
+    </p>
+  </Fragment>
+
+  <Fragment slot="problem">
     <p>
       In 2018 the Royal Air Force celebrated its centenary. The RAF and the University of Lincoln
       worked with Harmony Studios on an augmented reality app that let people experience a flypast
@@ -109,9 +97,9 @@ const customSteps = [
               src={palaceImage}
               alt="A formation of RAF jets flying over Buckingham Palace and the Victoria Memorial, seen through the RAF100 app on a sunny day."
               widths={[480, 800, 960]}
-              sizes="(min-width: 60rem) 30rem, 100vw"
+              sizes="30rem"
             />
-            <figcaption>A centenary formation over Buckingham Palace.</figcaption>
+            <figcaption>A centenary formation over Buckingham Palace, in the app.</figcaption>
           </figure>
         </div>
         <div class="copy">
@@ -125,8 +113,8 @@ const customSteps = [
             collect each one.
           </p>
           <p>
-            A centenary is a public celebration that most people watch from a distance. The flypast
-            and capture turned it into something people could take part in and come back to.
+            Most people watch a centenary from a distance. The flypast and capture turned it into
+            something they could take part in and come back to.
           </p>
           <p>
             The team also made the aircraft appear to pass behind real features such as trees and
@@ -134,7 +122,7 @@ const customSteps = [
           </p>
         </div>
       </div>
-      <ol class="screens screens--three" role="list" data-reveal>
+      <ol class="screens screens--three" role="list" aria-label="How a flypast worked" data-reveal>
         {
           flypastSteps.map((step, index) => (
             <li>
@@ -143,7 +131,7 @@ const customSteps = [
                   src={step.image}
                   alt={step.alt}
                   widths={[320, 480, 596]}
-                  sizes="(min-width: 60rem) 18rem, (min-width: 40rem) 30vw, 80vw"
+                  sizes="(min-width: 60rem) 18rem, (min-width: 40rem) 30vw, 70vw"
                 />
                 <figcaption>
                   <span class="step-number">{index + 1}</span> {step.caption}
@@ -153,37 +141,79 @@ const customSteps = [
           ))
         }
       </ol>
+
+      <figure class="promo">
+        <h3 id="video-heading">See it in motion</h3>
+        <video
+          controls
+          playsinline
+          preload="none"
+          width="1280"
+          height="720"
+          poster={promoPoster}
+          aria-labelledby="video-heading"
+          aria-describedby="promo-caption"
+        >
+          <source src={promoVideo} type="video/mp4" />
+        </video>
+        <figcaption id="promo-caption">
+          A short demo of the app: the aircraft collection, flypasts in augmented reality and
+          building a custom flypast (1 minute 39 seconds, with the key points as text on screen).
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="band band--white" aria-labelledby="collection-heading">
+  <section class="band role" aria-labelledby="role-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">My role</p>
+        <h2 id="role-heading">Leading the delivery</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          I led the project and managed delivery day to day at Harmony, overseeing the development
+          team and guiding the ideation and creative process.
+        </p>
+        <p>
+          I worked directly with Air Commodore Chris Jones. I also visited the University of
+          Lincoln, where I mentored students who contributed 3D work to the app, and I managed our
+          external 3D suppliers.
+        </p>
+        <figure class="quote">
+          <blockquote>
+            <p>“I quickly came to rely on the expertise and professionalism of the team at Harmony.”</p>
+          </blockquote>
+          <figcaption>Air Commodore Chris Jones, RAF100 Project Team</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="features-heading">
     <div class="container">
       <div class="split">
         <div>
           <p class="eyebrow">Inside the app</p>
-          <h2 id="collection-heading">More than 35 aircraft to collect</h2>
+          <h2 id="features-heading">Collecting aircraft and building flypasts</h2>
         </div>
         <div class="copy">
-          <p class="lead">
-            People could collect more than 35 types of aircraft, then revisit them in their own
-            in-app airfield.
-          </p>
           <p>
-            Each aircraft had a 3D model, statistics and stories, so a flypast led on to learning
-            about the aircraft and the history of the RAF.
+            After a flypast, people could keep exploring: revisiting the aircraft they had collected
+            or designing a flypast of their own.
           </p>
         </div>
       </div>
-      <ul class="screens screens--three" role="list" data-reveal>
+      <ul class="screens screens--pair" role="list" data-reveal>
         {
-          collection.map((item) => (
+          features.map((item) => (
             <li>
               <figure class="screen">
                 <Image
                   src={item.image}
                   alt={item.alt}
                   widths={[320, 480, 596]}
-                  sizes="(min-width: 60rem) 18rem, (min-width: 40rem) 30vw, 80vw"
+                  sizes="(min-width: 48rem) 18rem, 45vw"
                 />
                 <figcaption>
                   <strong>{item.title}</strong>
@@ -197,124 +227,21 @@ const customSteps = [
     </div>
   </section>
 
-  <section class="band band--teal" aria-labelledby="custom-heading">
-    <div class="container">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Make your own</p>
-          <h2 id="custom-heading">Building a custom flypast</h2>
-        </div>
-        <div class="copy">
-          <p class="lead">
-            People could also design their own flypast and watch it unfold above them.
-          </p>
-          <p>
-            They chose their aircraft, arranged them into a formation and drew a flight path on a
-            map.
-          </p>
-        </div>
-      </div>
-      <ol class="screens screens--pair" role="list" data-reveal>
-        {
-          customSteps.map((step, index) => (
-            <li>
-              <figure class="screen">
-                <Image
-                  src={step.image}
-                  alt={step.alt}
-                  widths={[320, 480, 596]}
-                  sizes="(min-width: 48rem) 18rem, 45vw"
-                />
-                <figcaption>
-                  <span class="step-number">{index + 1}</span> {step.caption}
-                </figcaption>
-              </figure>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="band band--white" aria-labelledby="video-heading">
-    <div class="container">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Video</p>
-          <h2 id="video-heading">The app in action</h2>
-        </div>
-        <figure class="promo">
-          <video
-            controls
-            playsinline
-            preload="none"
-            width="1280"
-            height="720"
-            poster={promoPoster}
-            aria-labelledby="video-heading"
-            aria-describedby="promo-caption"
-          >
-            <source src={promoVideo} type="video/mp4" />
-          </video>
-          <figcaption id="promo-caption">
-            A short demo of the app: the aircraft collection, flypasts in augmented reality and
-            building a custom flypast (1 minute 39 seconds, with the key points as text on screen).
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="band role" aria-labelledby="role-heading">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">My role</p>
-        <h2 id="role-heading">Turning the idea into a public app</h2>
-      </div>
-      <div class="copy">
-        <p class="lead">
-          I led the project and managed delivery day to day at Harmony, overseeing the development
-          team and guiding the ideation and creative process.
-        </p>
-        <p>
-          I worked directly with Air Commodore Chris Jones. I also visited the University of
-          Lincoln, where I mentored students who contributed 3D work to the app, and I managed our
-          external 3D suppliers.
-        </p>
-        <p>
-          Alongside leading the project, I produced the flypast and aircraft capture experiences
-          myself and worked on the app’s interface.
-        </p>
-        <figure class="quote">
-          <blockquote>
-            <p>“I quickly came to rely on the expertise and professionalism of the team at Harmony.”</p>
-          </blockquote>
-          <figcaption>Air Commodore Chris Jones, RAF100 Project Team</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <section class="band band--coral" aria-labelledby="results-heading">
     <div class="container split">
       <div>
         <p class="eyebrow">Results</p>
-        <h2 id="results-heading">The launch</h2>
+        <h2 id="results-heading">How it was received</h2>
       </div>
       <div class="copy">
-        <dl class="launch-stats">
-          <div>
-            <dt>15,000+</dt>
-            <dd>downloads in the first week</dd>
-          </div>
-          <div>
-            <dt>Top 5</dt>
-            <dd>in Apple’s Education chart in that same week</dd>
-          </div>
-        </dl>
+        <p class="lead">
+          The app reached the top five in Apple’s Education chart in its first week, with more
+          than 15,000 downloads in that time.
+        </p>
         <p>
-          Harmony reported these launch figures, along with coverage of the app from CNET and The
-          Sun.
+          It was covered by national news sites including CNET and The Sun, and the public response
+          was very positive. These figures and the coverage are as reported in{' '}
+          <a href={harmonyCaseStudy} rel="noopener">Harmony’s RAF100 case study</a>.
         </p>
       </div>
     </div>
@@ -323,13 +250,12 @@ const customSteps = [
   <section class="band band--white" aria-labelledby="next-heading">
     <div class="container split">
       <div>
-        <p class="eyebrow">What came next</p>
-        <h2 id="next-heading">A lasting relationship</h2>
+        <h2 id="next-heading">The RAF STEM follow-on</h2>
       </div>
       <div class="copy">
         <p>
-          I built a strong working relationship with the RAF team. As I remember it, the work later
-          grew into a broader RAF STEM app aimed at young people and adults.
+          As I remember it, the working relationship with the RAF carried on, and the work later grew
+          into a broader RAF STEM app for young people and adults.
         </p>
       </div>
     </div>
@@ -344,9 +270,22 @@ const customSteps = [
     margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
-  .screens--three {
-    max-width: 22rem;
-    margin-inline: auto;
+  /* On phones the three steps scroll sideways instead of stacking into a long column. */
+  @media (max-width: 39.99rem) {
+    .screens--three {
+      display: flex;
+      gap: 1rem;
+      margin-inline: calc(var(--gutter, 1.25rem) * -1);
+      padding: 0.25rem var(--gutter, 1.25rem) 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter, 1.25rem);
+    }
+
+    .screens--three > li {
+      flex: 0 0 68%;
+      scroll-snap-align: start;
+    }
   }
 
   @media (min-width: 40rem) {
@@ -407,8 +346,16 @@ const customSteps = [
   }
 
   /* ---- Palace still beside the flypast copy ---- */
+  /* Fills the space under the heading on wide screens; phones skip it to keep the page short. */
   .palace {
-    margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    display: none;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .palace {
+      display: block;
+    }
   }
 
   .palace :global(img) {
@@ -423,6 +370,16 @@ const customSteps = [
   }
 
   /* ---- Video ---- */
+  .promo {
+    max-width: 52rem;
+    margin: clamp(2.5rem, 2rem + 2vw, 4rem) auto 0;
+  }
+
+  .promo h3 {
+    margin-bottom: 1rem;
+    color: var(--color-deep);
+  }
+
   .promo video {
     display: block;
     width: 100%;
@@ -473,30 +430,20 @@ const customSteps = [
     font-size: 0.9375rem;
   }
 
-  /* ---- Results ---- */
-  .launch-stats {
-    display: grid;
-    gap: 1.25rem 2rem;
-    margin: 0;
-    color: var(--color-deep);
+  /* ---- Launch figures in the opening ---- */
+  .launch-line {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    color: #d5e9e6;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
-  @media (min-width: 40rem) {
-    .launch-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .launch-line strong {
+    color: #fff;
   }
 
-  .launch-stats dt {
-    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-
-  .launch-stats dd {
-    margin: 0.5rem 0 0;
-    font-size: 1.0625rem;
-    line-height: 1.45;
+  .launch-line a {
+    color: #fff;
   }
 </style>

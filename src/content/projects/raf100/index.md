@@ -15,7 +15,7 @@ caseStudyReady: true
 customCaseStudy: true
 heroImageAlt: An illustration of the AR Flypast idea. A hand holds up a phone outside Buckingham Palace, and the screen shows a Lancaster and fighter aircraft flying over the palace.
 assetPermissionStatus: approved
-headline: Bringing a centenary flypast to wherever you were
+headline: Bringing the RAF centenary flypast to people across the UK
 relatedProjects:
   - mardles
   - coggi-gosh
