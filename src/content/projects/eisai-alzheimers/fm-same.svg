@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <!-- Four Mountains illustration, same. Drawn for the page; not the real test. -->
+<clipPath id="l"><rect x="0" y="0" width="600" height="420" rx="29"/></clipPath>
+<g clip-path="url(#l)"><rect x="0" y="0" width="600" height="420" fill="#e3f0ee"/>
+<circle cx="120" cy="84" r="33" fill="#f3b8aa"/>
+<path d="M252.0 369.6L364.0 123.60000000000002q8-10 16 0L492.0 369.6z" fill="#183c40"/><path d="M339.6 185.64000000000004L364.0 123.60000000000002q8-10 16 0L404.4 185.64000000000004l-16.8 14-15.600000000000001-14-15.600000000000001 14z" fill="#fff" opacity=".85"/>
+<path d="M54.0 369.6L132.12 184.8L180.0 226.8L227.88 159.60000000000002L306.0 369.6z" fill="#e86b55"/>
+<path d="M150.0 378.0C210.0 228.06 330.0 228.06 390.0 378.0z" fill="#087779"/>
+<path d="M432.0 378.0L508.0 258.0q8-10 16 0L600.0 378.0z" fill="#f3b8aa"/><path d="M493.32 286.02L508.0 258.0q8-10 16 0L538.6800000000001 286.02l-11.760000000000003 14-10.920000000000002-14-10.920000000000002 14z" fill="#fff" opacity=".85"/>
+<rect x="0" y="361" width="600" height="60" fill="#b9d3cf"/></g>
+</svg>

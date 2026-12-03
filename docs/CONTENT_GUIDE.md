@@ -23,7 +23,7 @@ draft: false
 The article body goes here, in Markdown.
 ```
 
-Optional settings: `updated` (a date), `heroImage` (path to an image stored next to the article, for example `./my-photo.jpg`), `heroImageAlt`, `seoDescription`.
+Optional settings: `updated` (a date), `heroImage` (path to an image stored next to the article, for example `./my-photo.jpg`), `heroImageAlt`, `heroImageWide` (a wide banner version of the main image, used at the top of the article on larger screens), `seoDescription`, `originalUrl` (where the article was first published; shows a link back), `originalLabel` (different text for that link), `series` (a `name` and `part` number, to link articles in reading order) and `relatedProjects` (folder names of case studies the article directly relates to). Keep each article's images in `src/content/articles/images/<article-name>/`.
 
 - `draft: true` hides the article from the built site. It still appears with `npm run dev`.
 - `featured: true` makes it the lead item on the Writing page.

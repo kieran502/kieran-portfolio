@@ -1,0 +1,141 @@
+---
+/**
+ * Mobility Pitstop case study. Read the notes in
+ * src/content/projects/mobility-pitstop/index.md before changing a claim.
+ */
+import { getEntry } from 'astro:content';
+import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
+
+const project = await getEntry('projects', 'mobility-pitstop');
+if (!project) throw new Error('The Mobility Pitstop entry is missing.');
+
+const routes = [
+  {
+    title: 'Finding a suitable product',
+    text: 'The site helped people find products that suited them.',
+  },
+  {
+    title: 'Expert videos',
+    text: 'Customers researching scooters and wheelchairs could watch expert videos before committing to an expensive purchase.',
+  },
+  {
+    title: 'Parts and repairs',
+    text: 'People who already owned a scooter or wheelchair could find replacement parts and repair information.',
+  },
+];
+
+const outcomes = [
+  {
+    title: 'Client feedback',
+    text: 'The client gave positive feedback about working with me.',
+  },
+  {
+    title: 'More ways to sell',
+    text: 'Selling through more channels helped drive sales.',
+  },
+  {
+    title: 'Less manual work',
+    text: 'Reducing manual processes saved staff time.',
+  },
+];
+---
+
+<IllustratedCaseStudy
+  project={project}
+  caption="An illustration of the customer journey, not a screenshot of the site."
+  role="I was the main point of contact for the client, led the UX changes and carried out the development as the site grew."
+>
+  <Fragment slot="problem">
+    <p>
+      Customers needed to make fairly involved buying decisions online. Someone choosing a mobility
+      scooter or wheelchair might want to see expert advice before committing to an expensive
+      purchase. Someone who already owned one might be coming back for a replacement part or help
+      with a repair.
+    </p>
+    <p>
+      Many customers were older, so clear navigation and straightforward routes to the right
+      information mattered.
+    </p>
+  </Fragment>
+
+  <section class="band band--white" aria-labelledby="role-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">My role</p>
+        <h2 id="role-heading">From client conversations to UX and development</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          I inherited an existing online shop with basic product creation and listing. I was the
+          main point of contact for the client, led the UX changes and carried out the development
+          as the site grew.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="routes-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">What I changed</p>
+          <h2 id="routes-heading">Clear routes before and after buying</h2>
+        </div>
+        <div class="copy">
+          <p>
+            Customers came to the site for different reasons. Some were choosing what to buy, while
+            others needed help with something they already owned. The site had to make it
+            straightforward for both groups to find the right information.
+          </p>
+        </div>
+      </div>
+      <ul class="cards cards--three" role="list">
+        {
+          routes.map((item) => (
+            <li class="card-box">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="channels-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Selling in more places</p>
+        <h2 id="channels-heading">Adding eBay and Amazon</h2>
+      </div>
+      <div class="copy">
+        <p>
+          I built integrations with eBay and Amazon, so the business could sell through those
+          marketplaces alongside its own shop.
+        </p>
+        <p>
+          I was later asked to create a separate battery shop. I built a central system to manage
+          stock and orders across the two websites.{' '}
+          <a href="/work/battery-ecommerce-site/#central-system">See how the shops shared stock and orders</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--coral" aria-labelledby="outcomes-heading">
+    <div class="container">
+      <p class="eyebrow">What it achieved</p>
+      <h2 id="outcomes-heading">More ways to sell and less manual work</h2>
+      <ul class="cards cards--three" role="list">
+        {
+          outcomes.map((item) => (
+            <li class="card-box">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</IllustratedCaseStudy>

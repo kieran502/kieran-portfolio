@@ -1,8 +1,1198 @@
 ---
-import StubPage from '../components/StubPage.astro';
+/**
+ * About page: a first-person profile. Projects appear as short examples that link to the evidence.
+ *
+ * EDITORIAL NOTES (not shown on the site)
+ * - Career facts are from Kieran's generic CV (30 November 2026). The local schools,
+ *   community organisations and recurve archery details are from the 7 October 2026 CV.
+ * - Project claims must match the live case studies: describe the Ignyte revenue as the
+ *   product's result, and the Costa Express 41% as locations using the app. Mobile learning
+ *   on Ignyte is from the CV.
+ * - Kieran was responsible for improving the inherited e-commerce and warehouse systems
+ *   (confirmed December 2026). It isn't confirmed that the QR-code example was part of
+ *   that work, so keep the two separate.
+ * - Testimonials are exact wording from Kieran's LinkedIn export (28 October 2026). Kieran
+ *   cleared both for this page (December 2026). Don't edit the wording. Don't add job titles
+ *   from the export: they may not be from when they worked together. Charles Chute was a
+ *   client at IDT Systems. Kieran managed Sophie Barnes at Harmony (confirmed December 2026).
+ * - Jason Higgins's quote is one whole sentence from their LinkedIn recommendation of
+ *   22 November 2026, pasted in by Kieran. It's newer than the export. LinkedIn says Jason
+ *   managed Kieran directly. It follows the same `cleared` rule as the carousel quotes.
+ * - Carousel quotes are whole sentences from the same export. `cleared: false` keeps a quote
+ *   out of every build, so it only shows with `npm run dev`. Set it to true once Kieran
+ *   confirms permission and attribution. Leave `relationship` out until Kieran confirms it.
+ *   Kieran cleared Jason Higgins's quote and all eight carousel quotes (December 2026), and
+ *   confirmed all the relationships. Misha Karavadra's also matches Misha's own words:
+ *   "over the past 3 years".
+ * - James Murden's quote moved from the carousel to "Working to a deadline" (December 2026),
+ *   with the same wording and attribution. Don't add it back to the carousel.
+ * - The Harmony title in the timeline matches the generic CV. It also suits the digital roles
+ *   Kieran is applying for (December 2026). Other CVs use different titles, and Kieran hasn't
+ *   confirmed which one is formal. The intro describes the work instead.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import headshot from '../assets/headshot.png';
+
+const jumpLinks = [
+  { label: 'Career', href: '#career' },
+  { label: 'What I lead', href: '#what-i-lead' },
+  { label: 'How I work', href: '#how-i-work' },
+  { label: 'Outside work', href: '#outside-work' },
+];
+
+/** Oldest first, so the list reads as a progression. */
+const career: { dates: string; role: string; company?: string; text: string }[] = [
+  {
+    dates: '2004–2010',
+    role: 'Freelance Web Developer',
+    text: 'I built websites and business applications, working directly with customers from the first conversation to the finished product.',
+  },
+  {
+    dates: '2010–2013',
+    role: 'Unity3D and C# Developer',
+    company: 'Harmony Studios',
+    text: 'I built e-commerce systems, marketplace integrations and interactive software using .NET, C# and Unity.',
+  },
+  {
+    dates: '2013–2014',
+    role: 'Technical Lead',
+    company: 'Harmony Studios',
+    text: 'I led technical and production delivery for clients including Sky, Sealed Air and Jaguar Land Rover. I worked with clients, designers and developers from requirements through to launch.',
+  },
+  {
+    dates: '2014–2020',
+    role: 'Studio Manager and Technical Lead',
+    company: 'Harmony Studios',
+    text: 'I ran studio operations and led technical delivery, managing teams, budgets and client relationships across several projects at once. I led training and support products for Costa’s coffee machines and Sealed Air’s cleaning equipment. The Sealed Air products stayed in use for around three to five years. Other clients included HSBC and the Royal Air Force.',
+  },
+  {
+    dates: '2020',
+    role: 'Technical Director',
+    company: 'Bright Idea Education',
+    text: 'I set the product vision, technical architecture and roadmap for a children’s learning platform that used AI. I led the team through to a soft launch and presented the product to angel investors. The role ended when COVID disrupted funding.',
+  },
+  {
+    dates: '2020–2024',
+    role: 'Technical Director',
+    company: 'Prescript Communications',
+    text: 'I led digital products and technical operations for pharmaceutical clients, and founded Ignyte. I built and managed a multidisciplinary team, and scoped and budgeted programmes worth up to £1m.',
+  },
+  {
+    dates: '2024–now',
+    role: 'Head of Digital, Product & Technology',
+    company: 'Harmony Studios',
+    text: 'I lead product strategy, technology and day-to-day agency operations. That includes budgets, planning who works on what, and senior client relationships. I oversee healthcare and research applications for the University of Oxford and UCL, including testing and continued development. I also lead practical AI work, using prototypes to help clients decide whether to invest further.',
+  },
+];
+
+/** More recommendations, for the carousel. See the editorial notes before changing these. */
+const testimonials: { quote: string; name: string; relationship?: string; cleared: boolean }[] = [
+  {
+    quote:
+      'If there is someone to turn an idea into a tangible reality that is him. He understands the real needs of clients, often going beyond what was initially ideated and delivers above all expectations.',
+    name: 'Samuel Titchener',
+    relationship: 'Worked with me at Prescript Communications',
+    cleared: true,
+  },
+  {
+    quote:
+      "If there's a man to get the job done it's Kieran, even if that means leaving the pub at 8pm on a Friday night when something goes awry!",
+    name: 'Sharon Wyness',
+    relationship: 'Client, CEO / Co-Founder at AliveLab',
+    cleared: true,
+  },
+  {
+    quote:
+      'I have worked with Kieran for nearly a decade: as a Developer when he first started out and then later as a Senior Developer under his direction as Studio Manager / Technical Lead.',
+    name: 'Alex Hollyman',
+    relationship: 'Worked for me at Harmony Studios',
+    cleared: true,
+  },
+  {
+    quote:
+      'Kieran demonstrates an exceptional ability to communicate complex technical concepts in a clear and understandable manner which has been instrumental in ensuring our solutions are effectively conveyed to clients at all levels.',
+    name: 'Misha Karavadra',
+    relationship: 'Worked with me for three years',
+    cleared: true,
+  },
+  {
+    quote:
+      'He always made sure my projects were designed, coded and delivered to the highest standards and never let timelines slip.',
+    name: 'Daniel Warder',
+    relationship: 'Worked with me at Prescript Communications',
+    cleared: true,
+  },
+  {
+    quote:
+      "What's more, he builds fantastic rapport and trust with clients, and you can always rely on him to deliver on time, every single time.",
+    name: 'Lydia Jackson',
+    relationship: 'Worked with me at Prescript Communications',
+    cleared: true,
+  },
+  {
+    quote:
+      'His dedication to personal and team growth is evident in his willingness to offer support to all, helping them excel in their roles.',
+    name: 'Elizabeth Anderson',
+    relationship: 'Worked with me at Prescript Communications',
+    cleared: true,
+  },
+];
+
+/** Shown in Product leadership, where people can see it without using the carousel. */
+const managerQuote = {
+  quote:
+    'He’s particularly good at taking a brief that’s still taking shape, asking the right questions and helping the client and the team agree what they actually need to build.',
+  name: 'Jason Higgins',
+  relationship: 'Managed me at Harmony Studios',
+  cleared: true,
+};
+const shown = testimonials.filter((item) => item.cleared || import.meta.env.DEV);
 ---
 
-<StubPage title="About" eyebrow="Coming later">
-  A professional biography and career overview will be published here. This page is planned for a
-  later stage of the site build.
-</StubPage>
+<BaseLayout
+  title="About"
+  description="Kieran Sawyer leads digital products, teams and client relationships. Read about the move from developer to product leader, team leadership and digital transformation."
+  contactEyebrow="What I’m open to"
+  contactText="I’m open to talking about senior product and technology roles, including AI adoption and digital change. I’m particularly interested in products that affect how people learn, work or receive a service. If you’re working out what to build next, or need someone to take responsibility for an existing product, I’d be happy to talk."
+  wide
+  sansHeadings
+>
+  <section class="intro" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-head">
+          <h1 id="about-heading">Hello, I’m Kieran</h1>
+          <p class="lead">
+            I lead digital products, from working out what’s worth building through to launch and
+            the releases that follow.
+          </p>
+        </div>
+        <div class="portrait">
+          <Image
+            src={headshot}
+            alt="Kieran Sawyer"
+            widths={[320, 480, 640, 960]}
+            sizes="(min-width: 60rem) 21rem, (min-width: 48rem) 17rem, 14rem"
+            loading="eager"
+          />
+        </div>
+        <div class="intro-body">
+          <p>
+            I started as a web developer, building sites for local schools, businesses and community
+            organisations. Over time, I moved into leading products, teams and client relationships.
+            At Harmony Studios, I lead digital product and technology work.
+          </p>
+          <p>
+            I still get into the technical detail when it affects cost, risk or what we can deliver.
+            I can work through a problem with engineers, then explain the options to the person
+            making the decision.
+          </p>
+          <div class="actions">
+            <a class="button button--accent" href="/work/">
+              View my work <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="button button--outline" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="jump" aria-label="On this page">
+        <ul role="list">
+          {
+            jumpLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section id="career" class="band band--white" aria-labelledby="career-heading">
+    <div class="container split">
+      <div>
+        <h2 id="career-heading">From developer to product leader</h2>
+        <p class="hint">Select a role to read more.</p>
+      </div>
+      <ol class="career" role="list">
+        {
+          career.map((job) => (
+            <li>
+              <details>
+                <summary>
+                  <span class="dates">{job.dates}</span>
+                  <span class="job">
+                    <span class="role">{job.role}</span>
+                    {job.company && <span class="company">{job.company}</span>}
+                  </span>
+                  <span class="toggle" aria-hidden="true" />
+                </summary>
+                <p>{job.text}</p>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="what-i-lead" aria-labelledby="lead-heading">
+    <div class="band">
+      <div class="container">
+        <h2 id="lead-heading">What I lead</h2>
+        <div class="split topic topic--first">
+          <h3>Product leadership</h3>
+          <div class="copy">
+            <p>
+              I start by asking whether something is worth building. I work with the people who’ll
+              use it and the client, and weigh its value against the cost of building and supporting
+              it. That shapes the roadmap, including what we leave out.
+            </p>
+            {
+              (managerQuote.cleared || import.meta.env.DEV) && (
+                <figure class="client-quote manager-quote">
+                  <blockquote>
+                    <p>“{managerQuote.quote}”</p>
+                  </blockquote>
+                  <figcaption>
+                    <strong>{managerQuote.name}</strong>
+                    {managerQuote.relationship}
+                    {!managerQuote.cleared && <span class="placeholder-tag">Not cleared yet</span>}
+                  </figcaption>
+                </figure>
+              )
+            }
+            <p>
+              Sometimes the answer is a new product. I came up with Ignyte, a training platform for
+              pharmaceutical teams. I decided to build one configurable product that we could
+              license to multiple clients. I owned the roadmap and technical direction, and led
+              further releases after launch. Ignyte generated £3m+ in revenue in 18 months.
+            </p>
+            <p>
+              <a class="more" href="/work/ignyte/">See how Ignyte developed</a>
+            </p>
+            <p>
+              Sometimes people already depend on the system. Earlier in my career, I took over{' '}
+              <span class="nowrap">e-commerce</span> and warehouse systems and was responsible for improving and expanding them.
+              The work covered marketplace integrations, picking, packing and despatch. When I take
+              on an existing system, I find out what people rely on before deciding what to change.
+            </p>
+            <p>
+              <a class="more" href="/writing/your-app-has-launched-who-is-looking-after-it-now/">Why ownership matters after launch</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band band--teal">
+      <div class="container split topic">
+        <h3>Team leadership</h3>
+        <div class="copy">
+          <div class="pair">
+            <div class="panel">
+              <h4>Growing the team</h4>
+              <p>
+                On Ignyte, I started with one developer and grew the core development team to up to
+                ten. The wider team reached up to 20 people, including designers, medical writers
+                and other specialists.
+              </p>
+              <p>
+                <a class="more" href="/work/ignyte/#team">How the Ignyte team grew</a>
+              </p>
+            </div>
+            <div class="panel">
+              <h4>Planning capacity</h4>
+              <p>
+                I compare the work ahead with the skills and time we have, then decide whether to
+                recruit or bring in specialist support. When several projects are running at once, I
+                balance people’s workloads.
+              </p>
+            </div>
+            <div class="panel">
+              <h4>Giving people ownership</h4>
+              <p>
+                I make it clear who owns what and give people real ownership of their work. I explain
+                why it matters, so they have the context to make good decisions themselves. I also
+                support their development.
+              </p>
+            </div>
+            <div class="panel">
+              <h4>Rolling up my sleeves</h4>
+              <p>
+                I’ll work through a technical problem with the team, join testing or help get a
+                release over the line. On Costa Express, I visited stores to scan machines for the
+                app’s recognition system. I also contributed to development and testing.
+              </p>
+              <p>
+                <a class="more" href="/work/costa/">See the Costa Express work</a>
+              </p>
+            </div>
+          </div>
+          {/* One panel, so the quote stays with the deadline text when they stack on phones. */}
+          <div class="panel deadline">
+            <div class="deadline-text">
+              <h4>Working to a deadline</h4>
+              <p>
+                I agree with the client and the team what we can deliver. I make dependencies
+                visible, so everyone can see what’s waiting on what, and I step in early when
+                someone needs help.
+              </p>
+            </div>
+            <figure class="client-quote">
+              <blockquote>
+                <p>
+                  “He manages expectations exceptionally well and goes above and beyond to deliver
+                  outstanding work without fail. I have zero hesitation in recommending him.”
+                </p>
+              </blockquote>
+              <figcaption>
+                <strong>James Murden</strong> Client, Chief Visionary Officer / <span class="nowrap">Co-Founder</span> at AliveLab
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band band--deep">
+      <div class="container">
+        <figure class="feature-quote">
+          <blockquote>
+            <p>
+              Kieran takes a huge sense of pride in his team and backs them to succeed and thrive
+              wherever possible.
+            </p>
+          </blockquote>
+          <figcaption><strong>Sophie Barnes</strong> Reported to me at Harmony Studios</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="band band--coral">
+      <div class="container split topic">
+        <h3>Digital transformation</h3>
+        <div class="copy">
+          <p>
+            For me, digital transformation should change how people do their work. On one warehouse
+            project, staff checked stock using printed lists. We introduced QR codes, so they could
+            scan a bin with their phone, compare the recorded count with what was actually there and
+            correct it on the spot.
+          </p>
+          <p>
+            <a class="more" href="/writing/using-ai-doesnt-mean-your-business-has-transformed/">Read about the warehouse changes</a>
+          </p>
+          <p>
+            Training can change too. With Ignyte, people could learn the theory remotely, leaving
+            more of their final face-to-face training for refining skills.
+          </p>
+          <div class="panel">
+            <h4>Where AI fits</h4>
+            <p>
+              I help teams work out where AI fits into the way they already work. We look at where
+              the time goes, what information they have and who needs to check the result. Then we
+              test it on real examples, including awkward ones, and count the time spent checking
+              and correcting. If something simpler does the job, I’ll recommend that.
+            </p>
+            <p>
+              For one product catalogue, we used AI to collect and standardise product information
+              from supplier websites. Before importing it, we checked the overall list for obvious
+              mistakes and carried out thorough sample checks.
+            </p>
+            <p>
+              <a class="more" href="/writing/where-should-you-start-with-ai-in-your-business/">Where to start with AI</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-i-work" class="band band--white" aria-labelledby="how-heading">
+    <div class="container">
+      <h2 id="how-heading">How I work</h2>
+      <div class="clients">
+        <div class="copy">
+          <h3>I work directly with clients</h3>
+          <p>
+            I work with clients to understand what’s causing the problem before we choose a
+            solution. I talk them through the options, including what each means for cost and risk,
+            and keep them involved as decisions are made.
+          </p>
+        </div>
+        <figure class="client-quote">
+          <blockquote>
+            <p>
+              “I worked with Kieran on multiple projects and as our external Technical Project
+              Manager he was able to solve the complex business issues that we often posed whilst
+              helping to streamline the business offering and helping us manage to hit our often
+              very tight deadlines. I have always found him to be very personable and professional.”
+            </p>
+          </blockquote>
+          <figcaption><strong>Charles Chute</strong> Client at IDT Systems</figcaption>
+        </figure>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <h3>I look at how the job is done today</h3>
+          <p>
+            Before suggesting a change, I look at what happens now. On Costa Express, callout
+            records helped us decide which faults the app should cover first. Locations using the
+            app saw 41% fewer engineer callouts.
+          </p>
+          <p>
+            <a class="more" href="/work/costa/">Read the Costa Express case study</a>
+          </p>
+        </div>
+        <div class="principle">
+          <h3>I test the biggest risk early</h3>
+          <p>
+            I prototype when there’s a decision to make. For an underground utilities AR prototype,
+            we tested whether pipes could be shown accurately enough in the right place on site
+            before committing to a fuller build.
+          </p>
+        </div>
+        <div class="principle">
+          <h3>I stay involved after launch</h3>
+          <p>
+            Launch isn’t the end of the relationship. I stay involved through client onboarding,
+            further releases and conversations about what to do next.
+          </p>
+          <p>
+            <a class="more" href="/work/ignyte/#ownership">How this worked on Ignyte</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    shown.length > 0 && (
+      <section class="band quotes" aria-labelledby="quotes-heading" data-carousel>
+        <div class="container">
+          <div class="quotes-head">
+            <h2 id="quotes-heading">What people say</h2>
+            <div class="quotes-nav" data-carousel-nav hidden>
+              <button type="button" data-step="-1" aria-label="Previous testimonials">
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <button type="button" data-step="1" aria-label="Next testimonials">
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+          {/* Focusable, so the arrow keys scroll it. */}
+          <div
+            class="quotes-scroll"
+            role="region"
+            aria-labelledby="quotes-heading"
+            tabindex="0"
+            data-carousel-track
+          >
+            <ul class="quotes-track" role="list">
+              {shown.map((item) => (
+                <li>
+                  <figure class="quote-card">
+                    <blockquote>
+                      <p>“{item.quote}”</p>
+                    </blockquote>
+                    <figcaption>
+                      <strong>{item.name}</strong>
+                      {item.relationship}
+                      {!item.cleared && <span class="placeholder-tag">Not cleared yet</span>}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/*
+    If Kieran supplies a real photo, add it here with a short caption and alt text. The
+    drawings are decoration, not stand-ins for a photo.
+  */}
+  <section id="outside-work" class="band band--teal band--last" aria-labelledby="outside-heading">
+    <div class="container">
+      <h2 id="outside-heading">Outside work</h2>
+      <div class="outside">
+        <div class="hobby hobby--dive">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="46" cy="84" r="26"></circle>
+            <circle cx="86" cy="48" r="17"></circle>
+            <circle cx="54" cy="24" r="10"></circle>
+            <circle cx="88" cy="12" r="5"></circle>
+          </svg>
+          <div>
+            <h3>Scuba diving</h3>
+            <p>
+              I’m a PADI scuba instructor and technical diver, so some of my teaching happens
+              underwater.
+            </p>
+          </div>
+        </div>
+        <div class="hobby hobby--archery">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="60" cy="60" r="54"></circle>
+            <circle cx="60" cy="60" r="36"></circle>
+            <circle class="centre" cx="60" cy="60" r="16"></circle>
+          </svg>
+          <div>
+            <h3>Recurve archery</h3>
+            <p>I’m also a keen recurve archer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Previous and next buttons. Without JavaScript, people can still swipe or scroll the row.
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('[data-carousel-track]');
+  const controls = carousel?.querySelector<HTMLElement>('[data-carousel-nav]');
+
+  if (track && controls) {
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('button')];
+    const cards = [...track.querySelectorAll<HTMLElement>('li')];
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 1;
+      for (const button of buttons) {
+        const atEnd = Number(button.dataset.step) < 0 ? track.scrollLeft <= 1 : track.scrollLeft >= max - 1;
+        // aria-disabled, not disabled, so keyboard focus isn't lost at either end.
+        button.setAttribute('aria-disabled', String(atEnd));
+      }
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+        // Move by as many whole cards as fit, so none are skipped.
+        const count = Math.max(1, Math.floor(track.clientWidth / step));
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({
+          left: Number(button.dataset.step) * count * step,
+          behavior: reduced ? 'auto' : 'smooth',
+        });
+      });
+    }
+
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+</script>
+
+<style>
+  /* ---- Intro ---- */
+  .intro {
+    padding-block: clamp(2rem, 1.5rem + 2.5vw, 4rem) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    background: var(--color-coral-soft);
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: 1.75rem clamp(2.5rem, 1rem + 5vw, 6rem);
+  }
+
+  .intro-head,
+  .intro-body {
+    max-width: 44rem;
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+    color: var(--color-deep);
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .intro-body {
+    display: grid;
+    gap: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* The site's teal doesn't have enough contrast as text on the coral background. */
+  .intro .button--outline {
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+  }
+
+  .intro .button--outline:hover {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  /* The teal block sits behind the portrait, down and to the right. */
+  .portrait {
+    --offset: 0.9rem;
+    position: relative;
+    isolation: isolate;
+    width: min(100% - var(--offset), 14rem);
+    margin-bottom: var(--offset);
+  }
+
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: var(--offset) calc(var(--offset) * -1) calc(var(--offset) * -1) var(--offset);
+    z-index: -1;
+    border-radius: calc(var(--radius) + 6px);
+    background: var(--color-teal);
+  }
+
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: calc(var(--radius) + 6px);
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      grid-template-rows: auto 1fr;
+    }
+
+    .portrait {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: center;
+      width: calc(100% - var(--offset));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+    }
+  }
+
+  /* ---- Jump links: 2×2 on phones, one row on wider screens ---- */
+  .jump {
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .jump ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .jump a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.875rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--color-deep);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-deep);
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  @media (min-width: 40rem) {
+    .jump ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  /* ---- Bands ---- */
+  .band {
+    padding-block: clamp(3rem, 2.25rem + 3.5vw, 5.5rem);
+  }
+
+  .band--white {
+    background: var(--color-surface);
+  }
+
+  .band--teal {
+    background: var(--color-teal-soft);
+  }
+
+  .band--coral {
+    background: var(--color-coral-soft);
+  }
+
+  .band--deep {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  /* Runs straight into the contact section by cancelling the footer's top margin. */
+  .band--last {
+    margin-bottom: calc(var(--space-section) * -1);
+  }
+
+  .split {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+
+  .copy {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    max-width: 46rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .topic > h3 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  }
+
+  .topic--first {
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 3px solid var(--color-teal);
+  }
+
+  .more {
+    color: var(--color-deep);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .more:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .pair {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .panel {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .panel h4 {
+    font-size: 1.25rem;
+  }
+
+  .deadline {
+    gap: 1.5rem 2rem;
+  }
+
+  .deadline-text {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .deadline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .band--coral .panel {
+    margin-top: 0.75rem;
+  }
+
+  /* ---- Career ---- */
+  .hint {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .career li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .career li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .career summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    align-items: center;
+    gap: 0 1rem;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .career summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .career summary:hover .role {
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .dates {
+    color: var(--color-teal);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .job {
+    grid-row: 2;
+    line-height: 1.4;
+  }
+
+  .role {
+    display: block;
+    color: var(--color-deep);
+    font-weight: 700;
+  }
+
+  .company {
+    display: block;
+    font-size: 0.9375rem;
+  }
+
+  /* A plus sign that becomes a minus when the role is open. */
+  .toggle {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 3;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .toggle::before,
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.875rem;
+    height: 2px;
+    background: var(--color-coral-strong);
+    transform: translate(-50%, -50%);
+  }
+
+  .toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  details[open] .toggle::after {
+    display: none;
+  }
+
+  .career details > p {
+    max-width: 42rem;
+    padding: 0 2.5rem 1.25rem 0;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 48rem) {
+    .career summary {
+      grid-template-columns: 7rem minmax(0, 1fr) 1.5rem;
+    }
+
+    .job {
+      display: grid;
+      grid-row: auto;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle {
+      grid-area: auto;
+    }
+
+    .career details > p {
+      max-width: 48rem;
+      padding-left: 8rem;
+    }
+  }
+
+  /* ---- Testimonials ---- */
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  .feature-quote {
+    max-width: 58rem;
+  }
+
+  .feature-quote::before {
+    content: '“';
+    content: '“' / '';
+    display: block;
+    height: 0.5em;
+    color: var(--color-coral);
+    font-family: Georgia, serif;
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  .feature-quote blockquote {
+    font-size: clamp(1.625rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  figcaption {
+    margin-top: 1.25rem;
+    line-height: 1.5;
+  }
+
+  figcaption strong {
+    display: block;
+  }
+
+  .manager-quote {
+    margin-block: 0.75rem;
+  }
+
+  .manager-quote .placeholder-tag {
+    display: table;
+    margin: 0.5rem 0 0;
+  }
+
+  .clients {
+    display: grid;
+    align-items: start;
+    gap: 1.75rem clamp(2rem, 1rem + 4vw, 5rem);
+    margin-top: 2rem;
+  }
+
+  .client-quote {
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--color-coral);
+    color: var(--color-deep);
+  }
+
+  .client-quote blockquote {
+    font-size: 1.1875rem;
+    font-weight: 550;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 60rem) {
+    .clients {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Testimonial carousel: never moves by itself, and the next card always peeks in ---- */
+  .quotes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quotes-nav {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+  }
+
+  .quotes-nav button {
+    width: 2.875rem;
+    height: 2.875rem;
+    padding: 0;
+    border: 1.5px solid var(--color-deep);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-deep);
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .quotes-nav button:hover {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .quotes-nav button[aria-disabled='true'] {
+    border-color: var(--color-border);
+    background: transparent;
+    color: var(--color-muted);
+    cursor: default;
+  }
+
+  .quotes-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 1rem;
+    scrollbar-color: var(--color-teal) transparent;
+    scrollbar-width: thin;
+  }
+
+  .quotes-track {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .quotes-track li {
+    flex: 0 0 min(84%, 25rem);
+    scroll-snap-align: start;
+  }
+
+  .quote-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 1.5rem;
+    border-top: 4px solid var(--color-coral);
+    border-radius: var(--radius-sm);
+    background: var(--color-teal-soft);
+    color: var(--color-deep);
+  }
+
+  .quote-card blockquote {
+    font-size: 1.0625rem;
+    font-weight: 550;
+    line-height: 1.55;
+  }
+
+  .quote-card .placeholder-tag {
+    display: table;
+    margin: 0.5rem 0 0;
+  }
+
+  /* ---- How I work ---- */
+  .principles {
+    display: grid;
+    gap: 2rem clamp(1.5rem, 1rem + 2vw, 3rem);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .principle {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--color-teal);
+    line-height: 1.65;
+  }
+
+  @media (min-width: 60rem) {
+    .principles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* ---- Outside work ---- */
+  .outside {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .hobby {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: var(--radius);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+  }
+
+  .hobby h3 {
+    margin-bottom: 0.5rem;
+    color: inherit;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  }
+
+  .hobby svg {
+    width: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 5;
+  }
+
+  .hobby--dive {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .hobby--archery {
+    background: var(--color-coral-soft);
+    color: var(--color-deep);
+  }
+
+  .hobby--archery svg {
+    stroke: var(--color-coral);
+  }
+
+  .hobby--archery .centre {
+    fill: var(--color-coral);
+  }
+
+  @media (min-width: 60rem) {
+    .outside {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .hobby {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

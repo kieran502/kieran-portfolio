@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="'Figtree Variable', Figtree, sans-serif" font-weight="750" fill="#183c40">
+  <!-- Keep everything important between y=60 and y=940: the Work card crops to 16:9. -->
+  <!-- No logos or brand names: the client is anonymous. The product and bins are made up. -->
+  <defs>
+    <path id="shirt" d="M-38-60Q0-34 38-60L86-36 66 6 42-6V64H-42V-6L-66 6-86-36z"/>
+    <path id="trousers" d="M-44-62H44L54 64H14L0-16-14 64H-54z"/>
+    <path id="dress" d="M-32-64H-16Q0-38 16-64H32L26-14 64 64H-64L-26-14z"/>
+  </defs>
+  <rect width="1600" height="1000" fill="#087779"/>
+  <circle cx="70" cy="900" r="270" fill="#183c40" opacity="0.45"/>
+  <circle cx="1560" cy="20" r="190" fill="#e86b55"/>
+
+  <!-- Phone: which bin to go to -->
+  <rect x="90" y="110" width="350" height="780" rx="54" fill="#0b2528"/>
+  <rect x="112" y="132" width="306" height="736" rx="36" fill="#fff"/>
+  <text x="265" y="232" font-size="58" text-anchor="middle" letter-spacing="-1.5">Find bin</text>
+  <rect x="142" y="262" width="246" height="190" rx="28" fill="#bf4a33"/>
+  <text x="265" y="408" font-size="146" font-weight="850" fill="#fff" text-anchor="middle" letter-spacing="-4">B2</text>
+  <use href="#shirt" transform="translate(265 566) scale(1.25)" fill="#bf4a33"/>
+  <text x="265" y="730" font-size="56" text-anchor="middle" letter-spacing="-1">T-shirt</text>
+  <text x="265" y="802" font-size="54" text-anchor="middle" letter-spacing="-1" fill="#087779">Size M</text>
+
+  <!-- Shelf: the same bin, highlighted -->
+  <path d="M460 500h30M478 482l18 18-18 18" fill="none" stroke="#f3b8aa" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="515" y="110" width="600" height="780" rx="36" fill="#fff"/>
+  <g fill="#e3f0ee">
+    <rect x="537" y="132" width="268" height="230" rx="22"/>
+    <rect x="825" y="132" width="268" height="230" rx="22"/>
+    <rect x="537" y="385" width="268" height="230" rx="22"/>
+    <rect x="537" y="638" width="268" height="230" rx="22"/>
+    <rect x="825" y="638" width="268" height="230" rx="22"/>
+  </g>
+  <rect x="830" y="390" width="258" height="220" rx="20" fill="#fbe6df" stroke="#e86b55" stroke-width="12"/>
+  <g fill="#087779">
+    <use href="#trousers" x="690" y="230"/>
+    <use href="#dress" x="978" y="230"/>
+    <use href="#dress" x="690" y="483"/>
+    <use href="#shirt" x="690" y="736"/>
+    <use href="#trousers" x="978" y="736"/>
+  </g>
+  <use href="#shirt" x="978" y="483" fill="#bf4a33"/>
+  <g font-size="52" letter-spacing="-1">
+    <text x="557" y="342">A1</text>
+    <text x="845" y="342">A2</text>
+    <text x="557" y="595">B1</text>
+    <text x="850" y="590" fill="#bf4a33">B2</text>
+    <text x="557" y="848">C1</text>
+    <text x="845" y="848">C2</text>
+  </g>
+
+  <!-- Parcel: labelled and ready to go -->
+  <path d="M1135 500h30M1153 482l18 18-18 18" fill="none" stroke="#f3b8aa" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1350" y="270" font-size="60" fill="#fff" text-anchor="middle" letter-spacing="-1.5">Label and</text>
+  <text x="1350" y="338" font-size="60" fill="#fff" text-anchor="middle" letter-spacing="-1.5">despatch</text>
+  <path d="M1190 450l44-70h232l44 70z" fill="#f9cfc4"/>
+  <rect x="1190" y="446" width="320" height="330" rx="16" fill="#f3b8aa"/>
+  <path d="M1326 380h48l8 66v62h-64v-62z" fill="#e86b55"/>
+  <rect x="1226" y="548" width="248" height="190" rx="14" fill="#fff"/>
+  <g fill="#d5ddd9">
+    <rect x="1250" y="574" width="150" height="16" rx="8"/>
+    <rect x="1250" y="604" width="104" height="16" rx="8"/>
+  </g>
+  <path d="M1254 644v70M1272 644v70M1300 644v70M1318 644v70M1348 644v70M1376 644v70M1394 644v70M1424 644v70M1446 644v70" stroke="#183c40" stroke-width="9"/>
+  <circle cx="1490" cy="770" r="50" fill="#183c40" stroke="#fff" stroke-width="8"/>
+  <path d="M1468 770l15 17 29-33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

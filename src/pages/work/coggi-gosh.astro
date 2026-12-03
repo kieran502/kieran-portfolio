@@ -1,0 +1,570 @@
+---
+/**
+ * Coggi case study. Read the notes in src/content/projects/coggi-gosh/index.md before
+ * changing a claim or an image.
+ */
+import { getImage, Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
+import customiseImage from '../../content/projects/coggi-gosh/screen-customise.jpg';
+import scaredImage from '../../content/projects/coggi-gosh/screen-mri-scared.jpg';
+import braverImage from '../../content/projects/coggi-gosh/screen-mri-braver.jpg';
+import feelingsImage from '../../content/projects/coggi-gosh/screen-feelings.jpg';
+import shapesImage from '../../content/projects/coggi-gosh/screen-breathing-shapes.jpg';
+import breatheInImage from '../../content/projects/coggi-gosh/screen-breathe-in.jpg';
+import traceImage from '../../content/projects/coggi-gosh/screen-breathing-trace.jpg';
+import explainerPosterImage from '../../content/projects/coggi-gosh/explainer-poster.jpg';
+import explainerVideo from '../../content/projects/coggi-gosh/explainer.mp4?url';
+
+const project = await getEntry('projects', 'coggi-gosh');
+if (!project) throw new Error('The Coggi entry is missing.');
+
+const explainerPoster = (await getImage({ src: explainerPosterImage, width: 1600, format: 'jpg' })).src;
+
+const mriSteps = [
+  {
+    image: scaredImage,
+    alt: 'The Coggi app in augmented reality. A 3D MRI scanner stands in a real room, with Coggi beside it. Coggi says: “Oh no! I’m scared of the MRI machine. Can you help give me the courage to get in?” A hand icon shows the child how to help.',
+    caption: 'Coggi is nervous and asks the child for help.',
+  },
+  {
+    image: braverImage,
+    alt: 'Coggi sitting on the bed of the 3D MRI scanner, waving. Coggi says: “I’m feeling much braver now! Thank you for helping me!”',
+    caption: 'Once inside, Coggi feels braver.',
+  },
+];
+
+const activities = [
+  {
+    image: feelingsImage,
+    alt: 'A “How are you feeling?” screen showing a smiling rainbow cloud, with arrows to choose a different weather face and a tick to confirm.',
+    title: 'Checking in',
+    text: 'Children chose a weather face to show how they were feeling.',
+  },
+  {
+    image: shapesImage,
+    alt: 'A Breathing screen headed “Pick a shape”, offering a star, a triangle, a figure of eight and a square. Coggi peeks up from the bottom corner.',
+    title: 'Choosing a breathing exercise',
+    text: 'Children picked a shape to breathe along with.',
+  },
+  {
+    image: breatheInImage,
+    alt: 'A star breathing exercise set in space. A large star has arrows around its edge, and a label at the top reads “Breathe in”.',
+    title: 'Breathing with a shape',
+    text: 'They followed the edge of the shape as they breathed in and out.',
+  },
+  {
+    image: traceImage,
+    alt: 'A figure-of-eight path around two ponds in a garden, with arrows along it and a Start button.',
+    title: 'Following a path',
+    text: 'Other shapes, like this figure of eight, were set in calm scenes.',
+  },
+];
+
+const dtacAreas = [
+  'Clinical safety',
+  'Data protection',
+  'Technical assurance',
+  'Interoperability',
+  'Usability and accessibility',
+];
+---
+
+<IllustratedCaseStudy
+  project={project}
+  image={customiseImage}
+  imageAlt="The Coggi app’s Customise screen. A 3D green chameleon named Coggi stands above three colour sliders that change its colours."
+  portrait
+  role="I oversaw the Harmony team building the app and its ongoing maintenance, and helped Coggi through its NHS DTAC assessment."
+  caption="Coggi, the app’s augmented reality chameleon. Children could name Coggi and change its colours."
+>
+  <Fragment slot="problem">
+    <p>
+      An unfamiliar procedure can be worrying for a child. An MRI scan means a large, loud machine
+      and lying still inside it.
+    </p>
+    <p>
+      Coggi was a wellbeing app that gave children ways to understand and manage how they felt
+      through play. Preparing for an MRI at Great Ormond Street Hospital was its first documented
+      use in hospital.
+    </p>
+  </Fragment>
+
+  <section class="band band--white" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about">
+        <div class="copy">
+          <div>
+            <p class="eyebrow">About Coggi</p>
+            <h2 id="about-heading">Every child’s digital buddy</h2>
+          </div>
+          <p class="lead">
+            Coggi delivered positive psychology tools to children through a mobile app, using
+            immersive augmented reality.
+          </p>
+          <p>
+            The app was built around simple, fun exercises grounded in the science of positive
+            psychology. Its main character is Coggi, an augmented reality chameleon. The name comes
+            from shortening “cognition” into something child-friendly and memorable.
+          </p>
+          <p>
+            Coggi Technologies’ vision was to engage a digitally native generation of children
+            through technology, helping them look after their own psychological wellbeing and
+            preventing mental health problems from starting or getting worse.
+          </p>
+        </div>
+
+        <figure class="explainer">
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+            poster={explainerPoster}
+            aria-labelledby="about-heading"
+            aria-describedby="explainer-caption"
+          >
+            <source src={explainerVideo} type="video/mp4" />
+          </video>
+          <figcaption id="explainer-caption">
+            Me explaining the thinking behind Coggi, followed by a walkthrough of the app (3 minutes
+            18 seconds, with captions on screen).
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="why" aria-labelledby="why-heading">
+        <h3 id="why-heading">Why it matters</h3>
+        <div class="why-grid">
+          <dl class="why-stats">
+            <div>
+              <dt>1 in 7</dt>
+              <dd>
+                10 to 19-year-olds worldwide experience a mental health condition, and most go
+                unrecognised and untreated.
+              </dd>
+            </div>
+            <div>
+              <dt>15%</dt>
+              <dd>of the global burden of disease in that age group comes from mental health conditions.</dd>
+            </div>
+          </dl>
+          <div class="why-text">
+            <p>
+              Depression and anxiety are among the leading causes of illness and disability in
+              adolescents, and the effects of leaving them unaddressed carry into adulthood.
+            </p>
+            <p class="why-source">
+              Source:{' '}
+              <a href="https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health" rel="noopener">
+                World Health Organization, Mental health of adolescents (September 2025)
+              </a>
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="app-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Inside the app</p>
+          <h2 id="app-heading">Practising wellbeing through play</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            An augmented reality chameleon guided children through short activities based on positive
+            psychology. Children could make Coggi their own by choosing a name and changing its colours.
+          </p>
+          <p>
+            Children could choose a weather face to show how they felt, write down their thoughts or
+            play calming games. Breathing and mindfulness activities gave them something to focus on, like
+            following the outline of a star as they breathed in and out. They could practise these
+            skills whenever they needed a moment to settle, including after a busy day at school.
+          </p>
+        </div>
+      </div>
+      <ul class="screens screens--four" role="list" data-reveal>
+        {
+          activities.map((activity) => (
+            <li>
+              <figure class="screen">
+                <Image
+                  src={activity.image}
+                  alt={activity.alt}
+                  widths={[320, 480, 632]}
+                  sizes="(min-width: 60rem) 16rem, 45vw"
+                />
+                <figcaption>
+                  <strong>{activity.title}</strong>
+                  {activity.text}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <figure class="quote">
+        <p class="quote-label">General app feedback</p>
+        <blockquote>
+          <p>“…a nice place to write your thoughts down, play calming games or do some deep breathing.”</p>
+        </blockquote>
+        <figcaption>Frankie, aged 14, about the wider wellbeing app</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="mri-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Hospital feasibility study</p>
+          <h2 id="mri-heading">Getting ready for an MRI scan</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            Great Ormond Street Hospital (GOSH) and Coggi Technologies ran a six-month feasibility
+            study for children aged 5 to 12 who needed an MRI scan.
+          </p>
+          <p>
+            These screens come from a February 2022 app walkthrough. In the MRI task, a 3D scanner
+            appears in the room around the child. Coggi is nervous
+            about going in and asks the child for help. Children could see what a scanner looks
+            like and help Coggi through it before their own scan.
+          </p>
+        </div>
+      </div>
+      <ol class="screens screens--pair" role="list" data-reveal>
+        {
+          mriSteps.map((step, index) => (
+            <li>
+              <figure class="screen">
+                <Image
+                  src={step.image}
+                  alt={step.alt}
+                  widths={[320, 480, 632]}
+                  sizes="(min-width: 48rem) 18rem, 45vw"
+                />
+                <figcaption>
+                  <span class="step-number">{index + 1}</span> {step.caption}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="codesign-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Co-design</p>
+        <h2 id="codesign-heading">Shaped by young people at GOSH</h2>
+      </div>
+      <div class="copy">
+        <p>
+          Coggi Technologies led the feasibility work with GOSH. The hospital’s young people’s
+          groups gave their input on the app’s design.
+        </p>
+        <p>
+          They asked for practical information about hospital visits and MRI scans, and suggested a
+          practice run before the real thing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band role" aria-labelledby="role-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">My role</p>
+        <h2 id="role-heading">Building it, then keeping it running</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          I oversaw the Harmony team building the app, and continued to oversee its maintenance.
+        </p>
+        <p>
+          I also helped Coggi through its assessment against the NHS Digital Technology Assessment
+          Criteria (DTAC). I managed the evidence and responses for the assessment. Coggi met
+          the criteria in its assessment.
+        </p>
+        <div class="dtac">
+          <h3>What DTAC covers</h3>
+          <p>The NHS uses DTAC to check digital health products against a baseline in five areas:</p>
+          <ul role="list">
+            {dtacAreas.map((area) => <li>{area}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--coral" aria-labelledby="results-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Results</p>
+        <h2 id="results-heading">What was reported about MRI use</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          The Health Innovation Network South London reports that Coggi has been used to help
+          children feel confident enough to have an MRI scan without sedation.
+        </p>
+      </div>
+    </div>
+  </section>
+</IllustratedCaseStudy>
+
+<style>
+  /* ---- About: intro text beside the video, then the WHO figures across the full width ---- */
+  .about {
+    display: grid;
+    align-items: center;
+    gap: 2rem clamp(2rem, 1rem + 4vw, 4.5rem);
+  }
+
+  .about h2 {
+    margin-top: 0.5rem;
+  }
+
+  .explainer {
+    margin: 0;
+  }
+
+  .explainer video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: #000;
+    box-shadow: var(--shadow);
+  }
+
+  .explainer figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 60rem) {
+    .about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  .why {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    padding: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    border-top: 4px solid var(--color-coral);
+    border-radius: var(--radius-sm);
+    background: var(--color-teal-soft);
+    color: var(--color-deep);
+  }
+
+  .why h3 {
+    font-size: 1.125rem;
+  }
+
+  .why-grid {
+    display: grid;
+    gap: 1.5rem clamp(1.5rem, 1rem + 2vw, 3rem);
+    margin-top: 1rem;
+  }
+
+  .why-stats {
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin: 0;
+  }
+
+  .why-stats dt {
+    font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .why-stats dd {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .why-text {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .why-text p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .why .why-source {
+    font-size: 0.875rem;
+  }
+
+  .why-source a {
+    color: var(--color-deep);
+  }
+
+  @media (min-width: 40rem) {
+    .why-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .why-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .why-text {
+      padding-left: clamp(1.5rem, 1rem + 2vw, 3rem);
+      border-left: 1px solid rgb(0 0 0 / 0.12);
+    }
+  }
+
+  /* ---- Phone screens ---- */
+  .screens {
+    display: grid;
+    gap: 1.5rem 1rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screens--pair {
+    max-width: 38rem;
+    margin-inline: auto;
+    gap: 1.5rem clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  }
+
+  @media (min-width: 60rem) {
+    .screens--four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  .screen {
+    margin: 0;
+  }
+
+  .screen :global(img) {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .screen figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .screens--pair figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: var(--color-deep);
+  }
+
+  .screen strong {
+    color: var(--color-deep);
+  }
+
+  .step-number {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-coral-strong);
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+
+  /* ---- My role ---- */
+  .role {
+    background: var(--color-deep);
+    color: #e6f4f2;
+  }
+
+  .role .eyebrow {
+    color: #f3b8aa;
+  }
+
+  .role :is(h2, h3, .lead) {
+    color: #fff;
+  }
+
+  .dtac {
+    margin-top: 0.5rem;
+    padding: 1.5rem;
+    border-top: 4px solid var(--color-coral);
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .dtac p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .dtac ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .dtac li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-deep);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  /* ---- Feedback ---- */
+  .quote {
+    margin: 0.5rem 0 0;
+    padding: 1.5rem;
+    border-left: 4px solid var(--color-coral);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  .quote-label {
+    color: var(--color-deep);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .quote blockquote {
+    margin: 0.5rem 0 0;
+    color: var(--color-deep);
+    font-size: 1.25rem;
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .quote figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+</style>

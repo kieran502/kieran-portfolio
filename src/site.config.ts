@@ -25,7 +25,7 @@ export const nav = [
  */
 export const contact: { email: string | null; linkedin: string | null } = {
   email: null,
-  linkedin: null,
+  linkedin: 'https://www.linkedin.com/in/kieran-sawyer/',
 };
 
 /** Homepage capability strip. */

@@ -1,6 +1,17 @@
 ---
 import { site, nav, contact } from '../site.config';
 
+interface Props {
+  /** Page-specific contact wording. Other pages use the defaults. */
+  contactEyebrow?: string;
+  contactText?: string;
+}
+
+const {
+  contactEyebrow = 'Contact',
+  contactText = "I'm open to conversations about senior product, technology and AI leadership roles.",
+} = Astro.props;
+
 const hasContact = Boolean(contact.email || contact.linkedin);
 const year = new Date().getFullYear();
 ---
@@ -9,13 +20,11 @@ const year = new Date().getFullYear();
   <section id="contact" class="contact" aria-labelledby="contact-heading">
     <div class="container contact-inner">
       <div>
-        <p class="eyebrow">Contact</p>
+        <p class="eyebrow">{contactEyebrow}</p>
         <h2 id="contact-heading">Let's talk.</h2>
       </div>
       <div class="contact-body">
-        <p>
-          I'm open to conversations about senior product, technology and AI leadership roles.
-        </p>
+        <p>{contactText}</p>
         {
           hasContact ? (
             <ul class="contact-links" role="list">
@@ -49,6 +58,12 @@ const year = new Date().getFullYear();
 
   <div class="container base">
     <p>&copy; {year} {site.name}</p>
+    {/* Needs JavaScript, so it's hidden without it (the device setting then applies). */}
+    <button class="motion-switch" type="button" role="switch" aria-checked="true" data-motion-switch hidden>
+      <span class="motion-label">Animation</span>
+      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+      <span class="motion-state" aria-hidden="true">On</span>
+    </button>
     <nav aria-label="Footer">
       <ul role="list">
         {
@@ -63,6 +78,30 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  // Site-wide Animation switch. The choice is saved, so it applies on every page and visit.
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-motion-switch]');
+  if (button) {
+    const state = button.querySelector('.motion-state');
+    const show = () => {
+      const on = root.dataset.motion === 'on';
+      button.setAttribute('aria-checked', String(on));
+      if (state) state.textContent = on ? 'On' : 'Off';
+    };
+    show();
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      root.dataset.motion = root.dataset.motion === 'on' ? 'off' : 'on';
+      try {
+        localStorage.setItem('motion', root.dataset.motion);
+      } catch {}
+      show();
+      dispatchEvent(new Event('motionchange'));
+    });
+  }
+</script>
+
 <style>
   .site-footer {
     margin-top: var(--space-section);
@@ -72,7 +111,9 @@ const year = new Date().getFullYear();
 
   .contact {
     position: relative;
+    /* clip, where supported, stops the section scrolling inside itself. */
     overflow: hidden;
+    overflow: clip;
     padding-block: clamp(3rem, 2rem + 5vw, 5.5rem);
   }
 
@@ -201,6 +242,59 @@ const year = new Date().getFullYear();
   .base a:hover {
     color: #fff;
     text-decoration: underline;
+  }
+
+  .motion-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    margin-right: auto;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .motion-switch:hover {
+    color: #fff;
+  }
+
+  .track {
+    position: relative;
+    width: 2.5rem;
+    height: 1.4rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+  }
+
+  .thumb {
+    position: absolute;
+    top: 0.15rem;
+    left: 0.15rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform 0.18s ease;
+  }
+
+  .motion-switch[aria-checked='true'] .track {
+    border-color: #f3b8aa;
+    background: rgb(232 107 85 / 0.35);
+  }
+
+  .motion-switch[aria-checked='true'] .thumb {
+    background: #fff;
+    transform: translateX(1.1rem);
+  }
+
+  .motion-state {
+    min-width: 1.6rem;
+    font-weight: 650;
   }
 
   :global(.site-footer :focus-visible) {

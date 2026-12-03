@@ -16,7 +16,10 @@ interface Props {
 }
 
 const { project, variant = 'compact', headingLevel: Heading = 'h3' } = Astro.props;
-const { title, sector, capabilities, note, caseStudyReady, tone, heroImageStyle } = project.data;
+const { title, sector, capabilities, note, caseStudyReady, customCaseStudy, tone, heroImageStyle } =
+  project.data;
+// Projects without their own case study page open a shorter entry, so say so.
+const readLabel = customCaseStudy ? 'Read case study' : 'Project overview';
 const isScreenshot = Boolean(getHeroImage(project)) && heroImageStyle === 'screenshot';
 
 // Showcase cards (panel, row) keep to title, summary and call to action.
@@ -29,8 +32,11 @@ const media = {
   panel: { ratio: 'card', sizes: '(min-width: 72rem) 28vw, (min-width: 40rem) 55vw, 100vw', plain: true },
   row: { ratio: 'card', sizes: '(min-width: 72rem) 28vw, (min-width: 40rem) 55vw, 100vw', plain: true },
   featured: { ratio: 'card', sizes: '(min-width: 40rem) 50vw, 100vw', plain: false, quiet: true },
-  compact: { ratio: 'wide', sizes: '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw', plain: false, quiet: true },
+  // 16:10 like most of the source images, so diagrams with text aren't cut at the edges.
+  compact: { ratio: 'card', sizes: '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw', plain: false, quiet: true },
 } as const;
+// Listing cards carry their image into the case study (see ProjectMedia `shared`).
+const shared = caseStudyReady && (variant === 'featured' || variant === 'compact');
 ---
 
 <article
@@ -41,11 +47,12 @@ const media = {
     { 'card--link': caseStudyReady, 'card--screenshot': isScreenshot },
   ]}
   data-project
+  data-project-href={caseStudyReady ? projectUrl(project) : undefined}
   data-sector={sector ?? ''}
   data-capabilities={capabilities.join('|')}
 >
   <div class="media">
-    <ProjectMedia project={project} {...media[variant]} />
+    <ProjectMedia project={project} {...media[variant]} shared={shared ? 'link' : undefined} />
   </div>
   <div class="body">
     <Heading class="title">
@@ -68,7 +75,7 @@ const media = {
         <p class="status">
           {caseStudyReady ? (
             <span class="read" aria-hidden="true">
-              {isSplit ? 'Case study' : 'Read case study'} <span class="arrow">&rarr;</span>
+              {isSplit ? 'Case study' : readLabel} <span class="arrow">&rarr;</span>
             </span>
           ) : (
             /* No case study yet: the showcase states what the project was, with no link. */
@@ -98,15 +105,23 @@ const media = {
     gap: 1.1rem;
   }
 
+  /* Interaction feedback: the image scales a little inside its crop and the arrow moves, on
+     hover and on keyboard focus. Nothing changes size, so the grid never shifts. */
   .media {
+    overflow: hidden;
     border-radius: var(--radius);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+    transition: box-shadow 0.2s ease;
   }
 
-  .card--link:hover .media {
-    transform: translateY(-3px);
+  .media :global(img) {
+    transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .card--link:is(:hover, :focus-within) .media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .card--compact.card--link:is(:hover, :focus-within) .media {
     box-shadow: var(--shadow);
   }
 
@@ -139,14 +154,8 @@ const media = {
     border-radius: 0;
   }
 
-  .card--featured.card--link:hover {
-    transform: translateY(-3px);
+  .card--featured.card--link:is(:hover, :focus-within) {
     box-shadow: var(--shadow);
-  }
-
-  .card--featured.card--link:hover .media {
-    transform: none;
-    box-shadow: none;
   }
 
   .card--featured .body {
@@ -183,7 +192,17 @@ const media = {
     border-radius: var(--radius);
   }
 
-  .card--link:hover .title a {
+  /* Keyboard focus outlines the whole card, matching what a click would open. */
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .title a:focus-visible::after {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 4px;
+  }
+
+  .card--link:is(:hover, :focus-within) .title a {
     color: var(--color-teal);
   }
 
@@ -218,8 +237,8 @@ const media = {
     transition: transform 0.15s ease;
   }
 
-  .card--link:hover .arrow {
-    transform: translateX(3px);
+  .card--link:is(:hover, :focus-within) .arrow {
+    transform: translateX(4px);
   }
 
   .note:not(:first-child)::before {
@@ -312,16 +331,9 @@ const media = {
     content: none;
   }
 
-  .card--panel.card--link:hover,
-  .card--row.card--link:hover {
-    transform: translateY(-3px);
+  .card--panel.card--link:is(:hover, :focus-within),
+  .card--row.card--link:is(:hover, :focus-within) {
     box-shadow: var(--shadow);
-  }
-
-  .card--panel.card--link:hover .media,
-  .card--row.card--link:hover .media {
-    transform: none;
-    box-shadow: none;
   }
 
   /* Text */
@@ -349,8 +361,8 @@ const media = {
     font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
   }
 
-  .card--panel.card--link:hover .title a,
-  .card--row.card--link:hover .title a {
+  .card--panel.card--link:is(:hover, :focus-within) .title a,
+  .card--row.card--link:is(:hover, :focus-within) .title a {
     color: inherit;
   }
 
@@ -400,8 +412,8 @@ const media = {
     font-weight: 700;
   }
 
-  .card--panel.card--link:hover .read,
-  .card--row.card--link:hover .read {
+  .card--panel.card--link:is(:hover, :focus-within) .read,
+  .card--row.card--link:is(:hover, :focus-within) .read {
     background: var(--card-accent);
     color: var(--card-bg);
   }

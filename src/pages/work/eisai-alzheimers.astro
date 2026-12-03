@@ -1,0 +1,813 @@
+---
+/**
+ * Eisai Alzheimer's VR concept case study. Read the notes in
+ * src/content/projects/eisai-alzheimers/index.md before changing a claim.
+ */
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
+import portraitImage from '../../content/projects/eisai-alzheimers/portrait.jpg';
+import labImage from '../../content/projects/eisai-alzheimers/lab.png';
+import mountainsImage from '../../content/projects/eisai-alzheimers/four-mountains.png';
+import supermarketImage from '../../content/projects/eisai-alzheimers/supermarket.png';
+import kitchenImage from '../../content/projects/eisai-alzheimers/kitchen.png';
+import fmReference from '../../content/projects/eisai-alzheimers/fm-reference.svg';
+import fmSame from '../../content/projects/eisai-alzheimers/fm-same.svg';
+import fmSinglePeak from '../../content/projects/eisai-alzheimers/fm-single-peak.svg';
+import fmFlatTop from '../../content/projects/eisai-alzheimers/fm-flat-top.svg';
+import fmTallHill from '../../content/projects/eisai-alzheimers/fm-tall-hill.svg';
+
+const project = await getEntry('projects', 'eisai-alzheimers');
+if (!project) throw new Error('The Eisai entry is missing.');
+
+// The three parts of the proposed experience. Each links to its full section below.
+const parts = [
+  {
+    id: 'laboratory',
+    title: 'The laboratory',
+    text: 'Alois Alzheimer would welcome healthcare professionals into his laboratory and take them from his 1906 case to today’s science.',
+  },
+  {
+    id: 'research-tasks',
+    title: 'The research tasks',
+    text: 'They would try two navigation tasks used in research: the Four Mountains Test and the Virtual Supermarket Test.',
+  },
+  {
+    id: 'day-in-a-life',
+    title: 'A day in someone’s life',
+    text: 'First-person 360° scenes would show everyday moments from the perspective of a person living with the disease.',
+  },
+];
+
+// Four Mountains exercise: one landscape to remember, then four choices seen from the other
+// side. Only one is the same place; each of the others changes one mountain. The feedback says
+// what changed, so the idea (same place, new viewpoint) is clear in a few seconds.
+const sameNote =
+  'The ticked one is the same place from the other side: the order is reversed, but each mountain keeps its shape.';
+const fmChoices = [
+  {
+    id: 'same',
+    image: fmSame,
+    correct: true,
+    feedback:
+      'Yes, that’s the same place, seen from the other side. The order is reversed, so the twin peak is now on the left, but each mountain keeps its shape.',
+  },
+  {
+    id: 'single-peak',
+    image: fmSinglePeak,
+    correct: false,
+    feedback: `Not quite: there, the coral mountain has one peak, not two. ${sameNote}`,
+  },
+  {
+    id: 'flat-top',
+    image: fmFlatTop,
+    correct: false,
+    feedback: `Not quite: there, the tall dark mountain has a flat top. ${sameNote}`,
+  },
+  {
+    id: 'tall-hill',
+    image: fmTallHill,
+    correct: false,
+    feedback: `Not quite: there, the rounded teal hill is much taller. ${sameNote}`,
+  },
+];
+
+const labSteps = [
+  {
+    title: 'Meeting Auguste Deter',
+    text: 'He would introduce Auguste Deter, the patient whose case he described in 1906, and the brain tissue he studied.',
+  },
+  {
+    title: 'Into the science',
+    text: 'Molecular visualisations would take them from what he saw under the microscope to what researchers understand today.',
+  },
+  {
+    title: 'Why it matters now',
+    text: 'Emerging research would lead to the central point: recognising changes and assessing them promptly can matter for treatment options.',
+  },
+];
+
+const contribution = [
+  'Came up with the VR concept, with Alois Alzheimer as the guide',
+  'Developed it into a full commissioned storyboard',
+  'Oversaw the work at Prescript',
+  'Brought in a specialist partner to help plan the build',
+];
+---
+
+<IllustratedCaseStudy
+  project={project}
+  image={portraitImage}
+  imageAlt="A black-and-white portrait photograph of Alois Alzheimer, wearing a pince-nez and a dark suit."
+  caption="Photograph: Alois Alzheimer, before 1915. Public domain, from the US National Library of Medicine."
+  problemHeading="What I created"
+>
+  <Fragment slot="problem">
+    <p>
+      I created a VR concept for Eisai that would let healthcare professionals meet Alois Alzheimer
+      in his own laboratory. He would guide them through the discoveries that shaped our
+      understanding of the disease, then show what it can mean for someone going about their day.
+    </p>
+    <p>
+      I led the commissioned storyboarding at Prescript Communications and brought in a specialist
+      partner to help plan the build. Eisai was enthusiastic about the concept and wanted to take it
+      into production. The project was part of its Alzheimer’s disease-awareness work ahead of
+      lecanemab coming to market.
+    </p>
+  </Fragment>
+
+  <section class="band band--white overview" aria-labelledby="journey-heading">
+    <div class="container">
+      <p class="eyebrow">The storyboarded experience</p>
+      <h2 id="journey-heading">Three parts, from his laboratory to everyday life</h2>
+      <ol class="cards cards--three parts" role="list">
+        {
+          parts.map((part, index) => (
+            <li>
+              <a class="card-box part-link" href={`#${part.id}`}>
+                <span class="step-number" aria-hidden="true">{index + 1}</span>
+                <span class="part-title">{part.title}</span>
+                <span class="part-text">{part.text}</span>
+                <span class="part-go">
+                  Go to part {index + 1} <span class="arrow" aria-hidden="true">&darr;</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="laboratory" class="band part part--deep" aria-labelledby="lab-heading">
+    <div class="container">
+      <div class="part-head">
+        <p class="eyebrow"><span class="part-num">1</span> The laboratory</p>
+        <h2 id="lab-heading">Meeting Alzheimer in his laboratory</h2>
+        <p class="lead">
+          Alois Alzheimer would be the guide. Healthcare professionals would meet him in a
+          recreation of his early twentieth-century laboratory, then follow the idea from his
+          bench into the history and science of the disease.
+        </p>
+      </div>
+      <figure class="illustration feature" data-reveal>
+        <Image
+          src={labImage}
+          alt="Illustration of a laboratory bench with a microscope and an open notebook. On the wall, a neuron drawing labelled 1906 is linked by an arrow to a molecular model labelled Today."
+          widths={[640, 960, 1400, 1800]}
+          sizes="(min-width: 74rem) 68rem, 100vw"
+        />
+        <figcaption>Illustration: the laboratory, from 1906 to today. Not a storyboard frame.</figcaption>
+      </figure>
+      <ol class="lab-steps" role="list">
+        {
+          labSteps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="research-tasks" class="band band--teal part" aria-labelledby="tests-heading">
+    <div class="container">
+      <div class="part-head">
+        <p class="eyebrow"><span class="part-num">2</span> The research tasks</p>
+        <h2 id="tests-heading">Trying the tasks researchers use</h2>
+        <p class="lead">
+          Difficulty with spatial navigation can occur early in Alzheimer’s disease. Healthcare
+          professionals would try two tasks that researchers use to study it.
+        </p>
+      </div>
+      <ul class="cards cards--two tests" role="list" data-reveal>
+        <li class="card-box test">
+          {/* Without JavaScript: the labelled illustration. With it: the optional exercise,
+              which replaces it because the labelled version gives the answer away. */}
+          <figure class="fm-static" data-fm-static>
+            <Image
+              src={mountainsImage}
+              alt="Illustration: a landscape of four mountains to remember for 8 seconds, beside four options labelled A to D. Option B, the same mountains seen from another viewpoint, is ticked."
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 50rem) 45vw, 100vw"
+            />
+            <figcaption>Illustration of how the test works, not the test itself.</figcaption>
+          </figure>
+          <figure class="fm" data-fm data-step="intro" hidden>
+            <p class="fm-label" id="fm-label">An illustration of the Four Mountains Test</p>
+            <div class="fm-stage">
+              <div class="fm-view fm-view--intro">
+                <img src={fmReference.src} width="600" height="420" alt="" />
+                <button type="button" class="button button--accent" data-fm-start>
+                  Try the illustration
+                </button>
+              </div>
+              <div class="fm-view fm-view--ref">
+                <img
+                  src={fmReference.src}
+                  width="600"
+                  height="420"
+                  alt="A landscape of four mountains. From left to right: a small pink peak, a tall dark peak, a rounded teal hill and a coral twin peak."
+                />
+                <span class="fm-tag">Remember this place</span>
+              </div>
+              <div
+                class="fm-view fm-view--choices"
+                role="group"
+                aria-label="Which is the same place, seen from another viewpoint?"
+                data-fm-choices
+              >
+                {
+                  fmChoices.map((choice) => (
+                    <button
+                      type="button"
+                      class="fm-choice"
+                      data-choice={choice.id}
+                      data-correct={choice.correct ? '' : undefined}
+                      data-feedback={choice.feedback}
+                    >
+                      <img src={choice.image.src} width="600" height="420" alt="" />
+                      <span class="fm-mark" aria-hidden="true"></span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="fm-bar">
+              <p class="fm-feedback" aria-live="polite" data-fm-feedback>
+                Untimed. Look at a landscape, then find it again from another viewpoint.
+              </p>
+              <button type="button" class="button button--outline fm-next" data-fm-next hidden></button>
+            </div>
+            <figcaption>Drawn for this page and simplified. It isn’t the real test.</figcaption>
+          </figure>
+          <h3>Four Mountains Test</h3>
+          <p>
+            They’d see a landscape of four mountains for a few seconds, then try to recognise the
+            same place from another viewpoint among four options.
+          </p>
+        </li>
+        <li class="card-box test">
+          <figure>
+            <Image
+              src={supermarketImage}
+              alt="Illustration: a first-person view down a supermarket aisle with a turn ahead, beside a map showing the route from Start to End and a dotted arrow pointing back to the start."
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 50rem) 45vw, 100vw"
+            />
+            <figcaption>Illustration of how the test works, not the test itself.</figcaption>
+          </figure>
+          <h3>Virtual Supermarket Test</h3>
+          <p>
+            They’d watch a route through a shop, then answer questions about direction and
+            orientation: where they started, and which way they were facing at the end. It’s like
+            trying to find your car after shopping.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="day-in-a-life" class="band band--white part" aria-labelledby="scenes-heading">
+    <div class="container">
+      <div class="part-head part-head--split">
+        <div>
+          <p class="eyebrow"><span class="part-num">3</span> A day in someone’s life</p>
+          <h2 id="scenes-heading">Ordinary moments, seen differently</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            The final part would switch perspective. Healthcare professionals would experience
+            everyday moments as a person living with Alzheimer’s disease, filmed first-person in
+            360° with points to interact.
+          </p>
+          <p>
+            In one illustrative scene, making a cup of coffee. In another, a family birthday.
+          </p>
+          <p>
+            Making a coffee and joining a family birthday would show how changes in memory and
+            attention can affect familiar routines. The scenes were designed to help healthcare
+            professionals better understand the changes patients and families describe in
+            appointments.
+          </p>
+        </div>
+      </div>
+      <figure class="illustration feature" data-reveal>
+        <Image
+          src={kitchenImage}
+          alt="Illustration of a first-person 360° view of a kitchen worktop with a kettle, a mug and two identical jars. A pulsing marker above one jar is labelled Choose a jar."
+          widths={[640, 960, 1400, 1800]}
+          sizes="(min-width: 74rem) 68rem, 100vw"
+        />
+        <figcaption>Illustration of the kind of scene, not a storyboard frame.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band role" aria-labelledby="role-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">My role</p>
+        <h2 id="role-heading">From concept to commissioned storyboard</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          I came up with the concept and developed it into a full commissioned storyboard at
+          Prescript Communications. The idea grew out of Eisai’s initial briefing, which I joined.
+        </p>
+        <ul class="contribution" role="list">
+          {contribution.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--coral" aria-labelledby="outcome-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Outcome</p>
+        <h2 id="outcome-heading">A concept the client wanted to produce</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          Eisai was enthusiastic about the concept and wanted to take it into production.
+        </p>
+      </div>
+    </div>
+  </section>
+</IllustratedCaseStudy>
+
+<script>
+  // Four Mountains exercise: intro → reference (untimed) → choices → feedback → try again.
+  const fm = document.querySelector<HTMLElement>('[data-fm]');
+  if (fm) {
+    const staticFigure = document.querySelector<HTMLElement>('[data-fm-static]');
+    const start = fm.querySelector<HTMLButtonElement>('[data-fm-start]')!;
+    const next = fm.querySelector<HTMLButtonElement>('[data-fm-next]')!;
+    const feedback = fm.querySelector<HTMLElement>('[data-fm-feedback]')!;
+    const group = fm.querySelector<HTMLElement>('[data-fm-choices]')!;
+    const choices = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-choice]'));
+    const motionOn = () => document.documentElement.dataset.motion === 'on';
+    // Apply the step change (visibility and inert) before moving focus, or the browser may
+    // still treat the newly shown controls as unfocusable.
+    const focusNow = (el?: HTMLElement) => {
+      if (!el) return;
+      void el.offsetWidth;
+      el.focus();
+    };
+
+    const show = (step: 'intro' | 'ref' | 'choices' | 'answered') => {
+      fm.dataset.step = step;
+      for (const view of fm.querySelectorAll<HTMLElement>('.fm-view')) {
+        const visible =
+          view.classList.contains(`fm-view--${step}`) ||
+          (step === 'answered' && view.classList.contains('fm-view--choices'));
+        view.inert = !visible;
+        if (visible && motionOn()) {
+          view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+        }
+      }
+    };
+
+    const shuffle = () => {
+      const order = choices.slice().sort(() => Math.random() - 0.5);
+      order.forEach((choice, i) => {
+        choice.style.order = String(i);
+        choice.setAttribute('aria-label', `Choice ${i + 1}`);
+      });
+      return order;
+    };
+
+    const toReference = () => {
+      for (const choice of choices) {
+        choice.disabled = false;
+        choice.removeAttribute('data-state');
+      }
+      shuffle();
+      show('ref');
+      feedback.textContent = 'Take as long as you need, then show the choices.';
+      next.textContent = 'Show choices';
+      next.hidden = false;
+      focusNow(next);
+    };
+
+    start.addEventListener('click', toReference);
+    next.addEventListener('click', () => {
+      if (fm.dataset.step === 'ref') {
+        show('choices');
+        feedback.textContent = 'Which is the same place, seen from another viewpoint?';
+        next.hidden = true;
+        const first = choices.slice().sort((a, b) => Number(a.style.order) - Number(b.style.order))[0];
+        focusNow(first);
+      } else {
+        toReference();
+      }
+    });
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        if (fm.dataset.step !== 'choices') return;
+        for (const c of choices) {
+          c.disabled = true;
+          if (c.hasAttribute('data-correct')) c.dataset.state = 'correct';
+        }
+        if (!choice.hasAttribute('data-correct')) choice.dataset.state = 'wrong';
+        show('answered');
+        feedback.textContent = choice.dataset.feedback ?? '';
+        next.textContent = 'Try again';
+        next.hidden = false;
+        focusNow(next);
+      });
+    }
+
+    for (const view of fm.querySelectorAll<HTMLElement>('.fm-view')) {
+      view.inert = !view.classList.contains('fm-view--intro');
+    }
+    if (staticFigure) staticFigure.hidden = true;
+    fm.hidden = false;
+  }
+</script>
+
+<style>
+  /* ---- Four Mountains exercise ---- */
+  .fm {
+    margin: 0 0 1.25rem;
+  }
+
+  .fm[hidden],
+  .fm-static[hidden] {
+    display: none;
+  }
+
+  .fm-label {
+    margin-bottom: 0.6rem;
+    color: var(--color-deep);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* All steps share one box, so the card never changes height between them. */
+  .fm-stage {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-coral-soft);
+    aspect-ratio: 10 / 7;
+  }
+
+  .fm-view {
+    position: relative;
+    display: grid;
+    grid-area: 1 / 1;
+    min-height: 0;
+    visibility: hidden;
+  }
+
+  .fm[data-step='intro'] .fm-view--intro,
+  .fm[data-step='ref'] .fm-view--ref,
+  .fm[data-step='choices'] .fm-view--choices,
+  .fm[data-step='answered'] .fm-view--choices {
+    visibility: visible;
+  }
+
+  .fm-view img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fm-view--intro img {
+    opacity: 0.35;
+    filter: blur(2px);
+  }
+
+  .fm-view--intro .button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .fm-tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-deep);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .fm-view--choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .fm-choice {
+    position: relative;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 3px solid transparent;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .fm-choice:not(:disabled):hover {
+    border-color: var(--color-teal);
+  }
+
+  .fm-choice:disabled {
+    cursor: default;
+  }
+
+  .fm[data-step='answered'] .fm-choice:not([data-state]) {
+    opacity: 0.45;
+  }
+
+  .fm-choice[data-state='correct'] {
+    border-color: var(--color-teal);
+  }
+
+  .fm-choice[data-state='wrong'] {
+    border-color: var(--color-coral-strong);
+  }
+
+  .fm-mark {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .fm-choice[data-state] .fm-mark {
+    display: grid;
+  }
+
+  .fm-choice[data-state='correct'] .fm-mark {
+    background: var(--color-teal);
+  }
+
+  .fm-choice[data-state='correct'] .fm-mark::before {
+    content: '✓';
+  }
+
+  .fm-choice[data-state='wrong'] .fm-mark {
+    background: var(--color-coral-strong);
+  }
+
+  .fm-choice[data-state='wrong'] .fm-mark::before {
+    content: '✕';
+  }
+
+  .fm-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    min-height: 5.5rem;
+    margin-top: 0.75rem;
+  }
+
+  /* Narrow screens: room for the longest feedback, so the card doesn't grow on answering. */
+  @media (max-width: 47.99rem) {
+    .fm-bar {
+      align-content: start;
+      min-height: 11.25rem;
+    }
+  }
+
+  .fm-feedback {
+    flex: 1 1 16rem;
+    color: var(--color-deep);
+    font-size: 0.9688rem;
+    line-height: 1.45;
+  }
+
+  .fm-next[hidden] {
+    display: none;
+  }
+
+  /* ---- Overview: three cards that jump to each part ---- */
+  .part-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    border-top: 4px solid var(--color-coral);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .part-link:hover,
+  .part-link:focus-visible {
+    border-top-color: var(--color-teal);
+    box-shadow: var(--shadow);
+  }
+
+  .part-title {
+    color: var(--color-deep);
+    font-size: 1.375rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  .part-go {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--color-coral-strong);
+    font-weight: 650;
+  }
+
+  .part-link:is(:hover, :focus-visible) .arrow {
+    transform: translateY(3px);
+  }
+
+  .step-number,
+  .part-num {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-coral-strong);
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  /* ---- The three parts ---- */
+  /* The page's scroll padding already clears the sticky header. */
+  .part {
+    scroll-margin-top: -1rem;
+  }
+
+  .part-head {
+    max-width: 46rem;
+    margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  }
+
+  .part-head h2 {
+    margin-bottom: 0.9rem;
+  }
+
+  .part-head .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .part-num {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.875rem;
+  }
+
+  .part-head--split {
+    display: grid;
+    gap: 1rem clamp(2rem, 1rem + 4vw, 4.5rem);
+    max-width: none;
+  }
+
+  @media (min-width: 60rem) {
+    .part-head--split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  .part--deep {
+    background: var(--color-deep);
+    color: #e6f4f2;
+  }
+
+  .part--deep .eyebrow {
+    color: #f3b8aa;
+  }
+
+  .part--deep :is(h2, h3, .lead) {
+    color: #fff;
+  }
+
+  .part--deep figcaption {
+    color: #c3d6d4;
+  }
+
+  /* A large image for the key moment, with its caption directly beneath. */
+  .feature {
+    max-width: 68rem;
+    margin: 0;
+  }
+
+  .illustration img,
+  .test img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .illustration figcaption,
+  .test figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .lab-steps {
+    display: grid;
+    gap: 1.25rem clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    max-width: 68rem;
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+  }
+
+  @media (min-width: 48rem) {
+    .lab-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .lab-steps li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--color-coral);
+  }
+
+  .lab-steps h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.1875rem;
+  }
+
+  /* Both tests side by side on wider screens, stacked on mobile; each explanation sits
+     directly under its own illustration. */
+  .tests {
+    margin-top: 0;
+  }
+
+  .test figure {
+    margin: 0 0 1.25rem;
+  }
+
+  .test h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .role {
+    background: var(--color-deep);
+    color: #e6f4f2;
+  }
+
+  .role .eyebrow {
+    color: #f3b8aa;
+  }
+
+  .role :is(h2, .lead) {
+    color: #fff;
+  }
+
+  .contribution {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contribution li {
+    padding-left: 1.4rem;
+    position: relative;
+  }
+
+  .contribution li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-coral);
+  }
+</style>

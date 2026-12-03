@@ -439,6 +439,21 @@ a:hover > .arrow,
   border-radius: var(--radius);
 }
 
+.prose .caption {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.prose .media-note {
+  padding: 0.9rem 1.2rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: 1rem;
+}
+
 .prose code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
@@ -487,17 +502,128 @@ a:hover > .arrow,
 /* ==========================================================================
    Motion
    ========================================================================== */
+/* <html data-motion="on|off"> is set before the first paint (BaseLayout). It follows the
+   device's reduced-motion setting until the visitor uses the Animation switch in the footer.
+   Without JavaScript there's no attribute, so the device setting applies directly.
+   Transitions are set to 0s, not a tiny duration: with a tiny duration every property,
+   visibility included, would still transition, and newly shown controls couldn't take focus. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  :root:not([data-motion='on']) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion='on']) *,
+  :root:not([data-motion='on']) *::before,
+  :root:not([data-motion='on']) *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
+
+  :root:not([data-motion='on'])::view-transition-group(*),
+  :root:not([data-motion='on'])::view-transition-old(*),
+  :root:not([data-motion='on'])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+:root[data-motion='off'] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion='off'] *,
+:root[data-motion='off'] *::before,
+:root[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* Page to page: a short crossfade between pages of this site. Browsers without cross-document
+   view transitions simply load the next page as normal. The header has its own name so it
+   stays put while the page beneath it changes. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* A project image that is the same on the Work card and the case study hero carries across
+   (see ProjectMedia and IllustratedCaseStudy). */
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pilot: "opening a project cover" from the Work list (BaseLayout lists the routes). The panel
+   starts as the selected card in the project's accent colour and expands into the case study's
+   opening, settling into its background colour; the headline and hero rise in as it settles.
+   About 460 ms in all. Skipped entirely when motion is off. */
+html.vt-cover::view-transition-group(project-cover) {
+  z-index: 1;
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+
+/* Both sides are plain colour (the hero's content travels separately), so they can stretch to
+   fill the moving frame exactly. */
+html.vt-cover::view-transition-old(project-cover),
+html.vt-cover::view-transition-new(project-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  animation-duration: 420ms;
+  animation-timing-function: ease-in-out;
+}
+
+html.vt-cover::view-transition-group(project-cover-content) {
+  z-index: 1;
+  animation: none;
+}
+
+html.vt-cover::view-transition-new(project-cover-content) {
+  animation: vt-rise 300ms cubic-bezier(0.2, 0, 0, 1) 170ms both;
+}
+
+html.vt-cover::view-transition-old(project-cover-content) {
+  display: none;
+}
+
+html.vt-cover::view-transition-group(site-header) {
+  z-index: 2;
+}
+
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Scroll reveal: a brief fade with very little movement, once per element. BaseLayout adds
+   .is-pending only to elements that start below the fold, and only when motion is on. */
+[data-reveal] {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-motion='on'] [data-reveal].is-pending {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 /* ==========================================================================

@@ -16,6 +16,14 @@ interface Props {
   plain?: boolean;
   /** Use the quiet placeholder (soft tint, project name, no label). */
   quiet?: boolean;
+  /**
+   * Lets the image carry across the page-to-page transition between a Work card and a case
+   * study hero that show the same image.
+   * - 'hero': the case study's own image, always named (one per page).
+   * - 'link': a card image, named only while its own project is being opened or returned
+   *   from (BaseLayout), so other cards don't animate.
+   */
+  shared?: 'hero' | 'link';
 }
 
 const {
@@ -26,7 +34,9 @@ const {
   showTitle = true,
   plain = false,
   quiet = false,
+  shared,
 } = Astro.props;
+const vtName = `project-${project.id}`;
 const { heroImageAlt, heroImagePosition, heroImageStyle, title, tone } = project.data;
 const heroImage = getHeroImage(project);
 // Screenshots keep their top-left corner (logo and headings) when cropped.
@@ -44,7 +54,13 @@ const position =
       widths={[360, 640, 960, 1280]}
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
-      style={position ? `object-position: ${position}` : undefined}
+      style={
+        [position && `object-position: ${position}`, shared === 'hero' && `view-transition-name: ${vtName}`]
+          .filter(Boolean)
+          .join('; ') || undefined
+      }
+      data-vt-name={shared === 'link' ? vtName : undefined}
+      data-vt-href={shared === 'link' ? `/work/${project.id}/` : undefined}
     />
   ) : (
     <PlaceholderMedia

@@ -1,0 +1,368 @@
+---
+/**
+ * Battery ecommerce site case study. Read the notes in
+ * src/content/projects/battery-ecommerce-site/index.md before changing a claim.
+ */
+import { getEntry } from 'astro:content';
+import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
+
+const project = await getEntry('projects', 'battery-ecommerce-site');
+if (!project) throw new Error('The battery site entry is missing.');
+
+const steps = [
+  {
+    title: 'Identify the car',
+    text: 'Customers could enter their number plate or select their car model.',
+  },
+  {
+    title: 'See what fits',
+    text: 'The shop immediately showed compatible batteries and their prices.',
+  },
+  {
+    title: 'Compare and order',
+    text: 'Customers could compare the options and order online.',
+  },
+];
+---
+
+<IllustratedCaseStudy
+  project={project}
+  caption="An illustration of the customer journey, not a screenshot of the site. The registration, batteries and prices are made up."
+  role="I adapted the Mobility Pitstop build for a narrower range, built the vehicle lookup integration and a central stock system shared by both shops."
+>
+  <Fragment slot="problem">
+    <p>
+      A customer looking for a replacement car battery needed to know which options would fit before
+      comparing prices or placing an order.
+    </p>
+    <p>
+      The site also sold mobility scooter batteries, but car batteries were the main focus.
+    </p>
+  </Fragment>
+
+  <section class="band band--white" aria-labelledby="role-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">My role and decisions</p>
+          <h2 id="role-heading">Building the shop around one question</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            I used the <a href="/work/mobility-pitstop/">Mobility Pitstop</a> site as a starting
+            point and adapted it for a store with a much narrower range.
+          </p>
+          <p>
+            The two shops needed different buying journeys, so I built this one around whether a
+            battery would fit the customer’s car. I worked directly with the third-party vehicle
+            lookup supplier and built the custom integration into the shop.
+          </p>
+        </div>
+      </div>
+      <ul class="cards cards--two" role="list">
+        <li class="card-box">
+          <h3>Mobility Pitstop</h3>
+          <p>A broad catalogue, designed for customers browsing different kinds of products.</p>
+        </li>
+        <li class="card-box">
+          <h3>Battery site</h3>
+          <p>A much narrower range and a more specific question: which batteries fit my car?</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--coral" aria-labelledby="journey-heading">
+    <div class="container">
+      <p class="eyebrow">What the customer saw</p>
+      <h2 id="journey-heading">From a number plate to batteries that fit</h2>
+      <ol class="cards cards--three" role="list">
+        {
+          steps.map((step, index) => (
+            <li class="card-box">
+              <h3 class="step-title">
+                <span class="step-number">{index + 1}</span>{' '}
+                {step.title}
+              </h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="central-system" class="band band--white" aria-labelledby="central-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">How staff ran both shops</p>
+        <h2 id="central-heading">Two shops, one stock pool</h2>
+      </div>
+      <div class="copy">
+        <p>
+          I built a new central system for managing stock and orders across this site and{' '}
+          <a href="/work/mobility-pitstop/">Mobility Pitstop</a>. I used some ideas from my earlier
+          work on a <a href="/work/fashion-retail-warehouse-system/">fashion retailer’s warehouse and
+          e-commerce system</a>.
+        </p>
+        <p>
+          <strong>Take the last battery in stock.</strong> If there was one left, both shops drew
+          from the same stock pool. That reduced the risk of two customers ordering the same last
+          unit.
+        </p>
+        <p>It also gave staff one place to manage stock and orders.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="pool" data-pool>
+        <ul class="pool-shops" role="list" aria-label="Shops using the shared stock pool">
+          <li>
+            <span>Shop</span> <strong>Mobility Pitstop</strong>
+            <em class="pool-badge pool-badge--order" hidden data-pool-order>Order placed</em>
+          </li>
+          <li>
+            <span>Shop</span> <strong>Battery site</strong>
+            <em class="pool-badge pool-badge--out" hidden data-pool-out>Now out of stock</em>
+          </li>
+        </ul>
+        <div class="pool-lines" aria-hidden="true"></div>
+        <div class="pool-stock">
+          <svg viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+            <path d="M22 6h18v12H22zM80 6h18v12H80z"></path>
+            <rect x="6" y="18" width="108" height="62" rx="8"></rect>
+            <path class="mark" d="M24 46h18M33 37v18M78 46h18"></path>
+          </svg>
+          <p><span>Shared stock pool</span> <strong data-pool-count>1 battery left</strong></p>
+        </div>
+        <p class="pool-staff">Staff managed stock and orders for both shops in one place.</p>
+        {/* Needs JavaScript, so it stays hidden without it; the diagram above still reads. */}
+        <div class="pool-controls" hidden data-pool-controls>
+          <button type="button" class="button button--accent" data-pool-play>
+            Order the last battery on Mobility Pitstop
+          </button>
+          <button type="button" class="button button--outline" data-pool-reset disabled>
+            Reset
+          </button>
+        </div>
+        <p class="pool-status" role="status" data-pool-status></p>
+      </div>
+    </div>
+  </section>
+</IllustratedCaseStudy>
+
+<script>
+  // Steps through the shared stock pool: an order on one shop updates the other at once.
+  const pool = document.querySelector<HTMLElement>('[data-pool]');
+  if (pool) {
+    const q = <T extends HTMLElement>(sel: string) => pool.querySelector<T>(sel)!;
+    const play = q<HTMLButtonElement>('[data-pool-play]');
+    const reset = q<HTMLButtonElement>('[data-pool-reset]');
+    const count = q('[data-pool-count]');
+    const order = q('[data-pool-order]');
+    const out = q('[data-pool-out]');
+    const status = q('[data-pool-status]');
+    const set = (ordered: boolean) => {
+      pool.classList.toggle('is-ordered', ordered);
+      order.hidden = !ordered;
+      out.hidden = !ordered;
+      count.textContent = ordered ? '0 left' : '1 battery left';
+      play.disabled = ordered;
+      reset.disabled = !ordered;
+      status.textContent = ordered
+        ? 'Order placed on Mobility Pitstop. The shared pool now has none left, so the battery site shows it as out of stock too.'
+        : '';
+    };
+    q('[data-pool-controls]').hidden = false;
+    play.addEventListener('click', () => {
+      set(true);
+      reset.focus();
+    });
+    reset.addEventListener('click', () => {
+      set(false);
+      play.focus();
+    });
+  }
+</script>
+
+<style>
+  .pool-shops li {
+    position: relative;
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .pool-badge {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 700;
+    animation: badge-in 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .pool-badge--order {
+    background: var(--color-teal);
+    color: #fff;
+  }
+
+  .pool-badge--out {
+    background: var(--color-coral-soft);
+    color: #a53d29;
+  }
+
+  .pool.is-ordered .pool-shops li:first-child {
+    background: var(--color-teal-soft);
+  }
+
+  .pool.is-ordered .pool-shops li:last-child {
+    border-color: var(--color-coral);
+  }
+
+  .pool.is-ordered .pool-stock strong {
+    animation: badge-in 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  .pool-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .pool-controls[hidden] {
+    display: none;
+  }
+
+  .pool-controls .button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .pool-status {
+    min-height: 1.5em;
+    margin-top: 0.75rem;
+    color: var(--color-deep);
+  }
+
+  .step-title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .step-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-coral-strong);
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  /* ---- Shared stock: both shops connect to one pool ---- */
+  .pool {
+    max-width: 52rem;
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) auto 0;
+    text-align: center;
+  }
+
+  .pool-shops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pool-shops li {
+    padding: 1.1rem 0.75rem;
+    border: 2px solid var(--color-teal);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-deep);
+  }
+
+  .pool span,
+  .pool strong {
+    display: block;
+  }
+
+  .pool strong {
+    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+    line-height: 1.25;
+  }
+
+  /* A bracket from the middle of each shop, with a stem down to the stock. */
+  .pool-lines {
+    position: relative;
+    height: 3rem;
+    margin-inline: calc(25% - 0.25rem);
+  }
+
+  .pool-lines::before,
+  .pool-lines::after {
+    content: '';
+    position: absolute;
+  }
+
+  .pool-lines::before {
+    inset: 0 0 50%;
+    border: solid var(--color-coral);
+    border-width: 0 3px 3px;
+  }
+
+  .pool-lines::after {
+    top: 50%;
+    bottom: 0;
+    left: calc(50% - 1.5px);
+    border-left: 3px solid var(--color-coral);
+  }
+
+  .pool-stock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+    padding: 1.5rem 1rem;
+    border-radius: var(--radius);
+    background: var(--color-deep);
+    color: #fff;
+    text-align: left;
+  }
+
+  .pool-stock svg {
+    flex: none;
+    width: clamp(4.5rem, 3.5rem + 4vw, 7rem);
+    fill: #f3b8aa;
+  }
+
+  .pool-stock .mark {
+    fill: none;
+    stroke: var(--color-deep);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .pool-stock strong {
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.25rem);
+  }
+
+  .pool-staff {
+    margin-top: 1rem;
+    color: var(--color-deep);
+    font-weight: 650;
+  }
+</style>

@@ -1,7 +1,9 @@
 /**
  * Builds a review copy of the site and uploads it to a preview address over FTPS.
+ * Only new or changed files are sent (see upload-changed.mjs).
  *
  *   npm run deploy:review
+ *   npm run deploy:review -- --all    (sends every file, e.g. if files were changed on the server)
  *
  * Settings come from `.env.deploy` (never committed). See `.env.deploy.example`.
  *
@@ -15,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Writable } from 'node:stream';
 import { Client } from 'basic-ftp';
+import { uploadChanged } from './upload-changed.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'dist-review');
@@ -88,7 +91,7 @@ try {
   }
 
   console.log(`Uploading to ${env.DEPLOY_HOST}:${env.DEPLOY_REMOTE_DIR} ...`);
-  await client.uploadFromDir(outDir);
+  await uploadChanged(client, { outDir, marker: MARKER, existing, all: process.argv.includes('--all') });
   console.log(`\nDone. Review copy is at ${env.DEPLOY_URL}\n`);
 } catch (error) {
   fail(error instanceof Error ? error.message : String(error));

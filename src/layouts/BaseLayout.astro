@@ -12,9 +12,12 @@ type Props = ComponentProps<typeof SeoHead> & {
   wide?: boolean;
   /** Design update v2: sans-serif display headings (header and footer included). */
   sansHeadings?: boolean;
+  /** Page-specific wording for the contact section. */
+  contactEyebrow?: string;
+  contactText?: string;
 };
 
-const { wide = false, sansHeadings = false, ...seo } = Astro.props;
+const { wide = false, sansHeadings = false, contactEyebrow, contactText, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,7 +30,90 @@ const { wide = false, sansHeadings = false, ...seo } = Astro.props;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <SeoHead {...seo} />
     <script is:inline>
-      document.documentElement.classList.add('js');
+      // Runs before the first paint. data-motion="on" or "off" decides every animation on the
+      // site: the visitor's Animation switch if they've used it, otherwise the device setting.
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let saved = null;
+        try {
+          saved = localStorage.getItem('motion');
+        } catch {}
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.dataset.motion = saved === 'on' || saved === 'off' ? saved : reduce ? 'off' : 'on';
+        // Page-to-page crossfades (see @view-transition in global.css) are skipped when off.
+        // Otherwise the card image for the project being opened (or returned from) is named,
+        // so it carries across to the case study hero. Other cards keep still.
+        const path = (url) => {
+          try {
+            return new URL(url).pathname;
+          } catch {
+            return '';
+          }
+        };
+        const nameCard = (href) => {
+          for (const el of document.querySelectorAll('[data-vt-href]')) {
+            el.style.viewTransitionName = el.dataset.vtHref === href ? el.dataset.vtName : '';
+          }
+        };
+
+        // Pilot: "opening a project cover". From the Work list to these case studies, a panel in
+        // the project's accent colour starts on the selected card and expands into the case
+        // study's opening; the headline and hero then rise into view (CSS: html.vt-cover).
+        // Every other route keeps the short crossfade.
+        const covers = { '/work/eisai-alzheimers/': '#e86b55' };
+        const removePanels = () => document.querySelectorAll('.vt-cover-panel').forEach((n) => n.remove());
+        const coverFrom = (card, colour) => {
+          const box = card.getBoundingClientRect();
+          const panel = document.createElement('div');
+          panel.className = 'vt-cover-panel';
+          panel.setAttribute('aria-hidden', 'true');
+          panel.style.cssText =
+            `position:fixed;z-index:60;left:${box.left}px;top:${box.top}px;width:${box.width}px;` +
+            `height:${box.height}px;border-radius:20px;background:${colour};` +
+            'view-transition-name:project-cover;pointer-events:none';
+          document.body.append(panel);
+        };
+
+        addEventListener('pageswap', (event) => {
+          if (!event.viewTransition) return;
+          if (root.dataset.motion === 'off') return event.viewTransition.skipTransition();
+          if (!event.activation?.entry) return;
+          const to = path(event.activation.entry.url);
+          const card = covers[to] && location.pathname === '/work/' && document.querySelector(`[data-project-href="${to}"]`);
+          if (card) {
+            nameCard('');
+            coverFrom(card, covers[to]);
+          } else {
+            nameCard(to);
+          }
+        });
+        addEventListener('pagereveal', (event) => {
+          removePanels();
+          if (!event.viewTransition) return;
+          if (root.dataset.motion === 'off') return event.viewTransition.skipTransition();
+          const from = window.navigation?.activation?.from;
+          if (!from) return;
+          const hero = document.querySelector('[data-cover]');
+          if (covers[location.pathname] && path(from.url) === '/work/' && hero) {
+            const content = hero.querySelector('[data-cover-content]');
+            root.classList.add('vt-cover');
+            hero.style.viewTransitionName = 'project-cover';
+            if (content) content.style.viewTransitionName = 'project-cover-content';
+            event.viewTransition.finished.finally(() => {
+              root.classList.remove('vt-cover');
+              hero.style.viewTransitionName = '';
+              if (content) content.style.viewTransitionName = '';
+            });
+            return;
+          }
+          nameCard(path(from.url));
+          // Clear it afterwards, so a page restored from the back/forward cache starts clean.
+          event.viewTransition.finished.finally(() => nameCard(''));
+        });
+        // A page restored from the back/forward cache must not still show the panel.
+        addEventListener('pageshow', removePanels);
+      })();
     </script>
   </head>
   <body class:list={[{ wide, 'sans-headings': sansHeadings }]}>
@@ -36,6 +122,77 @@ const { wide = false, sansHeadings = false, ...seo } = Astro.props;
     <main id="main">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter contactEyebrow={contactEyebrow} contactText={contactText} />
+
+    <script>
+      /* Shared motion helpers.
+         - [data-reveal]: fades in once as it enters view. Only elements that start below the
+           fold are hidden first, so nothing on screen at load waits to appear.
+         - [data-back-to-work]: when the visitor came from the Work list, the link goes back in
+           history instead, which keeps their scroll position and selected filters. */
+      const root = document.documentElement;
+      const motionOn = () => root.dataset.motion === 'on';
+
+      const pending = new Set<Element>();
+      const observer =
+        'IntersectionObserver' in window
+          ? new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (!entry.isIntersecting) continue;
+                  entry.target.classList.remove('is-pending');
+                  pending.delete(entry.target);
+                  observer?.unobserve(entry.target);
+                }
+              },
+              { rootMargin: '0px 0px -12% 0px' },
+            )
+          : null;
+
+      if (observer && motionOn()) {
+        for (const el of document.querySelectorAll('[data-reveal]')) {
+          if (el.getBoundingClientRect().top > innerHeight * 0.88) {
+            el.classList.add('is-pending');
+            pending.add(el);
+            observer.observe(el);
+          }
+        }
+      }
+
+      // The Animation switch (in the footer) announces changes so this page can respond at once.
+      addEventListener('motionchange', () => {
+        if (motionOn()) return;
+        for (const el of pending) {
+          el.classList.remove('is-pending');
+          observer?.unobserve(el);
+        }
+        pending.clear();
+      });
+
+      const ref = (() => {
+        try {
+          const url = new URL(document.referrer);
+          return url.origin === location.origin ? url : null;
+        } catch {
+          return null;
+        }
+      })();
+      if (ref?.pathname === '/work/' && history.length > 1) {
+        // In-page jump links add history entries; after one, the plain link (which still
+        // carries the filters) is used instead of going back.
+        const startLength = history.length;
+        let jumped = false;
+        addEventListener('hashchange', () => (jumped = true));
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-back-to-work]')) {
+          link.href = '/work/' + ref.search;
+          link.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            if (jumped || history.length !== startLength) return;
+            event.preventDefault();
+            history.back();
+          });
+        }
+      }
+    </script>
   </body>
 </html>

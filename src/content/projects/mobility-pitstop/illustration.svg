@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="'Figtree Variable', Figtree, sans-serif" font-weight="750" fill="#183c40">
+  <!-- Keep everything important between y=60 and y=940: the Work card crops to 16:9. -->
+  <rect width="1600" height="1000" fill="#fbe6df"/>
+  <circle cx="1530" cy="120" r="230" fill="#e86b55" opacity="0.35"/>
+  <circle cx="60" cy="930" r="250" fill="#087779" opacity="0.18"/>
+
+  <!-- Browser window -->
+  <rect x="90" y="80" width="1420" height="840" rx="36" fill="#fff"/>
+  <path d="M90 146v-30a36 36 0 0 1 36-36h1348a36 36 0 0 1 36 36v30z"/>
+  <g fill="#e3f0ee"><circle cx="140" cy="113" r="11"/><circle cx="178" cy="113" r="11"/><circle cx="216" cy="113" r="11"/></g>
+
+  <!-- Product -->
+  <rect x="130" y="186" width="640" height="530" rx="28" fill="#e3f0ee"/>
+  <g transform="translate(134 196)">
+    <ellipse cx="318" cy="472" rx="250" ry="16" fill="#183c40" opacity="0.14"/>
+    <path d="M196 220h28v60h-28z"/>
+    <rect x="116" y="50" width="50" height="168" rx="24" transform="rotate(-8 141 134)"/>
+    <rect x="130" y="186" width="178" height="46" rx="23"/>
+    <path d="M160 142h104" fill="none" stroke="#183c40" stroke-width="18" stroke-linecap="round"/>
+    <path d="M486 310L420 112" fill="none" stroke="#183c40" stroke-width="22" stroke-linecap="round"/>
+    <path d="M368 128l82-28" fill="none" stroke="#183c40" stroke-width="24" stroke-linecap="round"/>
+    <path d="M450 196h40" fill="none" stroke="#183c40" stroke-width="12"/>
+    <path d="M470 152h112l-16 88h-72z" fill="#fff" stroke="#183c40" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M478 194h98M526 154v84" fill="none" stroke="#183c40" stroke-width="6"/>
+    <path d="M82 396v-54q4-72 84-72h84q32 0 46 34l18 44h110l22-46q18-32 54-18 62 26 66 112z" fill="#bf4a33"/>
+    <path d="M316 366h108" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="170" cy="404" r="66"/><circle cx="170" cy="404" r="28" fill="#fff"/>
+    <circle cx="494" cy="410" r="60"/><circle cx="494" cy="410" r="25" fill="#fff"/>
+  </g>
+  <text x="130" y="794" font-size="60" letter-spacing="-1.5">Mobility scooter</text>
+  <rect x="130" y="828" width="520" height="18" rx="9" fill="#d5ddd9"/>
+  <rect x="130" y="864" width="380" height="18" rx="9" fill="#d5ddd9"/>
+
+  <!-- Before buying: an expert video -->
+  <text x="810" y="234" font-size="52" fill="#bf4a33" letter-spacing="-1">Before you buy</text>
+  <rect x="810" y="260" width="660" height="290" rx="28" fill="#183c40"/>
+  <circle cx="1288" cy="366" r="50" fill="#f3b8aa"/>
+  <path d="M1186 550q6-118 102-118t102 118z" fill="#087779"/>
+  <circle cx="930" cy="372" r="64" fill="#fff"/>
+  <path d="M910 336v72l60-36z" fill="#bf4a33"/>
+  <text x="854" y="510" font-size="54" fill="#fff" letter-spacing="-1">Expert video</text>
+
+  <!-- After buying: parts and repairs -->
+  <text x="810" y="634" font-size="52" fill="#bf4a33" letter-spacing="-1">After you buy</text>
+  <rect x="810" y="660" width="320" height="222" rx="28" fill="#e3f0ee"/>
+  <rect x="1150" y="660" width="320" height="222" rx="28" fill="#e3f0ee"/>
+  <g transform="translate(970 734)" fill="#087779">
+    <g id="teeth">
+      <rect x="-11" y="-54" width="22" height="108" rx="6"/>
+      <rect x="-11" y="-54" width="22" height="108" rx="6" transform="rotate(45)"/>
+      <rect x="-11" y="-54" width="22" height="108" rx="6" transform="rotate(90)"/>
+      <rect x="-11" y="-54" width="22" height="108" rx="6" transform="rotate(135)"/>
+    </g>
+    <circle r="40"/><circle r="17" fill="#e3f0ee"/>
+  </g>
+  <g transform="translate(1310 734) rotate(45)" fill="#087779">
+    <rect x="-13" y="-22" width="26" height="82" rx="13"/>
+    <circle cy="-28" r="34"/>
+    <rect x="-13" y="-70" width="26" height="42" fill="#e3f0ee"/>
+  </g>
+  <text x="970" y="854" font-size="52" text-anchor="middle" letter-spacing="-1" text-decoration="underline">Parts</text>
+  <text x="1310" y="854" font-size="52" text-anchor="middle" letter-spacing="-1" text-decoration="underline">Repairs</text>
+</svg>

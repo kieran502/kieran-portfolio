@@ -1,0 +1,545 @@
+---
+/**
+ * NCC caravan siting training case study. Read the notes in
+ * src/content/projects/ncc-siting-training/index.md before changing a claim or an image.
+ */
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
+import cameraImage from '../../content/projects/ncc-siting-training/camera.jpg';
+import closeUpImage from '../../content/projects/ncc-siting-training/close-up.jpg';
+import ipadImage from '../../content/projects/ncc-siting-training/trainer-ipad.jpg';
+import labelImage from '../../content/projects/ncc-siting-training/label.jpg';
+import sketchImage from '../../content/projects/ncc-siting-training/planning-sketch.png';
+import twinUnitImage from '../../content/projects/ncc-siting-training/twin-unit.jpg';
+
+const project = await getEntry('projects', 'ncc-siting-training');
+if (!project) throw new Error('The NCC training entry is missing.');
+
+const playback = [
+  { title: 'Play', text: 'The whole class watched the same section.' },
+  { title: 'Pause', text: 'The trainer paused every headset at a step.' },
+  { title: 'Discuss', text: 'They explained it or talked it through with the class.' },
+  { title: 'Resume', text: 'Everyone carried on together.' },
+];
+
+/** Copied from the app's menu. */
+const sections = [
+  {
+    title: 'Single unit siting',
+    items: [
+      'Introduction',
+      'Hitching and manoeuvring onto pitch',
+      'Jacking and support blocks',
+      'Jacking, final supports and levelling',
+    ],
+  },
+  {
+    title: 'Twin unit siting',
+    items: [
+      'Introduction',
+      'Hitching and manoeuvring one half of a twin unit',
+      'Attaching units together',
+      'Jacking, final supports and levelling',
+    ],
+  },
+];
+---
+
+<IllustratedCaseStudy
+  project={project}
+  caption="A still from the 360° training video, shown as a flat view. In the headset, learners could look around the whole scene."
+  role="I worked with the NCC on the storyboard, directed and filmed the siting, oversaw the edit, built the classroom kit and trained NCC staff to use it."
+>
+  <Fragment slot="problem">
+    <p>New staff needed a qualification before they could take part in a live caravan siting.</p>
+    <p>
+      I filmed a real caravan siting in 8K 360° and built a portable VR kit so one trainer could
+      guide a whole class through it. Using an iPad, the trainer could pause every headset at the
+      same step, talk it through with the group, then resume playback together.
+    </p>
+  </Fragment>
+
+  <section class="band band--white" aria-labelledby="role-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">My role</p>
+        <h2 id="role-heading">From storyboard to handover</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">
+          I worked closely with the NCC on the storyboard, directed and filmed the siting, and
+          oversaw the edit. I set up the app, built the portable classroom kit and trained NCC staff
+          to use it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="location-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">On location</p>
+          <h2 id="location-heading">A week filming a real siting</h2>
+        </div>
+        <div class="copy">
+          <p>
+            Once we’d storyboarded the training, I spent a week on site directing and filming the
+            operation in 8K 360°. One colleague assisted me, and I stayed in one of the caravans
+            during filming.
+          </p>
+          <figure class="photo photo--sketch">
+            <Image
+              src={sketchImage}
+              alt="A hand-drawn planning sketch. A curved 360° scene shows people siting a caravan, with a note reading “zoomed in video pop up”. Beside it, a headset drawing shows key information in front of the viewer."
+              widths={[480, 800, 1024]}
+              sizes="(min-width: 60rem) 48vw, 100vw"
+            />
+            <figcaption>
+              An early planning sketch. Key information stays in front of the learner, and close-ups pop up in the scene.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="photos">
+        <figure class="photo">
+          <Image
+            src={cameraImage}
+            alt="Kieran, in a high-vis jacket, adjusts a round 360° camera on a stand, on a residential caravan park"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 48rem) 50vw, 100vw"
+          />
+          <figcaption>Me setting up the 360° camera on location.</figcaption>
+        </figure>
+        <figure class="photo">
+          <Image
+            src={twinUnitImage}
+            alt="The two halves of a twin unit side by side with a small gap between them. People in high-vis vests stand nearby, next to a vehicle."
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 48rem) 50vw, 100vw"
+          />
+          <figcaption>A twin unit on location, with its two halves side by side.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="edit-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The edit</p>
+          <h2 id="edit-heading">Adding detail to the 360° view</h2>
+        </div>
+        <div class="copy">
+          <p>
+            I oversaw the edit, which brought together the 360° footage, voiceover, graphics and
+            close-ups of key actions. Labels and close-ups appeared inside the scene.
+          </p>
+        </div>
+      </div>
+      <div class="photos">
+        <figure class="photo">
+          <Image
+            src={labelImage}
+            alt="A still from the training video. Two people in high-vis vests stand beside a caravan, one with a hand raised. A label above them reads “Hitching”."
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 48rem) 50vw, 100vw"
+          />
+          <figcaption>A label introduces the hitching stage.</figcaption>
+        </figure>
+        <figure class="photo">
+          <Image
+            src={closeUpImage}
+            alt="A still from the training video. A line links a person bending down beside a caravan to a pop-up close-up of the area underneath it."
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 48rem) 50vw, 100vw"
+          />
+          <figcaption>A close-up appears as a pop-up inside the 360° scene.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band kit" aria-labelledby="kit-heading">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The classroom kit</p>
+          <h2 id="kit-heading">A whole class in step with the trainer</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            I set up the app, including its menu and playback controls, and built a portable kit
+            with the headsets packed into carry cases.
+          </p>
+          <p>
+            In the classroom, the trainer plugged in a small router to connect the iPad and the
+            headsets. They could then run the session for the whole class from the iPad.
+          </p>
+        </div>
+      </div>
+
+      <ol class="devices" role="list" aria-label="How the kit connected">
+        <li>
+          <svg viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+            <rect class="body" x="28" y="4" width="64" height="92" rx="9"></rect>
+            <rect class="screen" x="35" y="14" width="50" height="70" rx="3"></rect>
+            <path class="accent" d="M52 34v30l24-15z"></path>
+          </svg>
+          <div>
+            <h3>iPad</h3>
+            <p>The trainer chose a section and controlled playback.</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+            <path class="signal" d="M38 34a31 31 0 0 1 44 0M48 45a17 17 0 0 1 24 0"></path>
+            <path class="stroke" d="M28 62V22M92 62V22"></path>
+            <rect class="body" x="14" y="60" width="92" height="32" rx="9"></rect>
+            <path class="dots" d="M32 76h.1M46 76h.1M60 76h.1"></path>
+          </svg>
+          <div>
+            <h3>Small router</h3>
+            <p>Connected the iPad and the headsets.</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+            <path class="strap" d="M24 46Q60-6 96 46"></path>
+            <path class="body" d="M22 38h76q10 0 10 10v28q0 10-10 10H78q-6 0-9-6l-4-8q-5-8-10 0l-4 8q-3 6-9 6H22q-10 0-10-10V48q0-10 10-10z"></path>
+            <path class="dots" d="M38 60h.1M82 60h.1"></path>
+          </svg>
+          <div>
+            <h3>Headsets</h3>
+            <p>Played the same section for everyone, and packed into carry cases.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="kit-subhead">Running a session</h3>
+      <ol class="playback" role="list">
+        {
+          playback.map((step, index) => (
+            <li>
+              <h4>
+                <span class="step-number">{index + 1}</span>{' '}
+                {step.title}
+              </h4>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="course">
+        <figure class="photo">
+          <Image
+            src={ipadImage}
+            alt="Two hands holding an iPad that shows the NCC Training Academy app menu. It lists four sections for single unit siting and four for twin unit siting. Team Playback is ticked."
+            widths={[480, 800, 1296]}
+            sizes="(min-width: 60rem) 45vw, 100vw"
+          />
+          <figcaption>The trainer’s menu, with Team Playback selected.</figcaption>
+        </figure>
+        <div>
+          <h3>Eight short sections across a two-day course</h3>
+          <div class="sections">
+            {
+              sections.map((group, index) => (
+                <div>
+                  <h4>{group.title}</h4>
+                  <ol start={index * group.items.length + 1}>
+                    {group.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ol>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--coral" aria-labelledby="results-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Handover and results</p>
+        <h2 id="results-heading">Ready for NCC staff to run</h2>
+      </div>
+      <div class="copy">
+        <p class="lead">I personally trained NCC staff to run the sessions.</p>
+        <p>Feedback was positive, and we saw greater uptake in the training.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white next" aria-labelledby="next-heading">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">A proposal, not part of the NCC project</p>
+        <h2 id="next-heading">What I’d build next</h2>
+      </div>
+      <div class="copy">
+        <p>
+          I’d add a short debrief after each section, where learners explain what they noticed in
+          their own words. AI would compare their answers with approved course material and flag
+          topics to revisit. The trainer would decide what to follow up.
+        </p>
+      </div>
+    </div>
+  </section>
+</IllustratedCaseStudy>
+
+<style>
+  /* ---- Photos ---- */
+  .photos {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .photo--sketch {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Classroom kit: the main section ---- */
+  .kit {
+    background: var(--color-deep);
+    color: #e6f4f2;
+  }
+
+  .kit .eyebrow {
+    color: #f3b8aa;
+  }
+
+  .kit :is(h2, h3, h4, .lead) {
+    color: #fff;
+  }
+
+  .kit .photo figcaption {
+    color: #c3d6d4;
+  }
+
+  .devices {
+    --link: 3.5rem;
+    display: grid;
+    gap: var(--link);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .devices li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--color-text);
+  }
+
+  .kit .devices h3 {
+    color: var(--color-deep);
+  }
+
+  .devices p {
+    margin-top: 0.25rem;
+    line-height: 1.5;
+  }
+
+  /* Plain lines, with no arrows, because they only show what was connected. */
+  .devices li + li::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: var(--link);
+    border-left: 4px dotted var(--color-coral);
+  }
+
+  .devices svg {
+    width: 100%;
+  }
+
+  .devices .body {
+    fill: var(--color-deep);
+  }
+
+  .devices .screen {
+    fill: var(--color-teal-soft);
+  }
+
+  .devices .accent {
+    fill: var(--color-coral);
+  }
+
+  .devices :is(.signal, .stroke, .strap, .dots) {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .devices .stroke {
+    stroke: var(--color-deep);
+  }
+
+  .devices .strap {
+    stroke: var(--color-teal);
+  }
+
+  .devices .signal {
+    stroke: var(--color-coral);
+  }
+
+  .devices .dots {
+    stroke: #f3b8aa;
+    stroke-width: 9;
+  }
+
+  @media (min-width: 60rem) {
+    .devices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .devices li {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      justify-items: center;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+    }
+
+    .devices svg {
+      width: 9rem;
+    }
+
+    .devices li + li::before {
+      top: 50%;
+      right: 100%;
+      bottom: auto;
+      left: auto;
+      width: var(--link);
+      height: 0;
+      border-top: 4px dotted var(--color-coral);
+      border-left: 0;
+    }
+  }
+
+  .kit-subhead {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+
+  .playback {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .playback li {
+    padding-top: 1rem;
+    border-top: 3px solid var(--color-coral);
+  }
+
+  .playback h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.25rem;
+  }
+
+  .playback p {
+    margin-top: 0.5rem;
+  }
+
+  .step-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-coral-strong);
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .playback {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .playback {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .course {
+    display: grid;
+    align-items: center;
+    gap: 2rem clamp(2rem, 1rem + 4vw, 4.5rem);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .sections {
+    display: grid;
+    gap: 1.5rem 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .sections h4 {
+    font-size: 1.0625rem;
+  }
+
+  .sections ol {
+    margin: 0.5rem 0 0;
+    padding-left: 1.4rem;
+  }
+
+  .sections li + li {
+    margin-top: 0.4rem;
+  }
+
+  .sections li::marker {
+    color: #f3b8aa;
+    font-weight: 700;
+  }
+
+  @media (min-width: 40rem) {
+    .sections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .course {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Closing proposal: kept smaller than the delivered work ---- */
+  .band.next {
+    padding-block: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+  }
+
+  .band.next h2 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  }
+</style>

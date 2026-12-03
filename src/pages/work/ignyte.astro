@@ -107,7 +107,7 @@ const scaleEffects = [
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
-            <li><a href="/work/">Selected work</a></li>
+            <li><a href="/work/" data-back-to-work>Selected work</a></li>
             <li aria-current="page">{data.title}</li>
           </ol>
         </nav>
@@ -123,8 +123,9 @@ const scaleEffects = [
             <p class="headline">{data.headline}</p>
             <hr class="rule" />
             <p class="hero-intro">
-              I came up with the idea for Ignyte, led its development at Prescript Communications
-              and continue to maintain it today.
+              I came up with the idea for Ignyte and led its development at Prescript
+              Communications. I stayed involved with Ignyte after launch, maintaining the platform
+              and leading further releases.
             </p>
           </div>
           <div class="hero-media">
@@ -133,6 +134,7 @@ const scaleEffects = [
               ratio="wide"
               sizes="(min-width: 60rem) 56vw, 100vw"
               eager
+              shared="hero"
             />
           </div>
         </div>
@@ -314,9 +316,9 @@ const scaleEffects = [
             <div class="compare-col compare-col--after">
               <h3>With Ignyte</h3>
               <p>
-                Learners completed much of their theoretical learning, formal assessments and
-                practical preparation beforehand, so the final one or two days could concentrate on
-                refining skills.
+                Learners could work remotely, including on mobile. They completed much of their
+                theoretical learning, formal assessments and practical preparation beforehand, so
+                the final one or two days could concentrate on refining skills.
               </p>
             </div>
           </div>
@@ -488,8 +490,9 @@ const scaleEffects = [
           </blockquote>
           <div class="copy">
             <p>
-              I led Ignyte for four years at Prescript Communications and still maintain it today,
-              so I see the consequences of those early decisions first-hand.
+              I led Ignyte for four years at Prescript Communications. Maintaining the platform and
+              leading further releases after launch meant I saw the consequences of those early
+              decisions first-hand.
             </p>
           </div>
         </section>
@@ -524,7 +527,7 @@ const scaleEffects = [
     </section>
 
     <div class="container back">
-      <a class="button button--outline" href="/work/">
+      <a class="button button--outline" href="/work/" data-back-to-work>
         <span class="arrow arrow--back" aria-hidden="true">&larr;</span> Back to Selected work
       </a>
     </div>
@@ -536,7 +539,7 @@ const scaleEffects = [
         <div class="container">
           <div class="section-head">
             <h2 id="related-heading">{related.length === 1 ? 'Related case study' : 'Related case studies'}</h2>
-            <a class="text-link" href="/work/">
+            <a class="text-link" href="/work/" data-back-to-work>
               View all work <span class="arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>

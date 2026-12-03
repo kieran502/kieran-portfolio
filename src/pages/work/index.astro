@@ -4,9 +4,13 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { SECTORS, CAPABILITIES } from '../../content.config';
 import { getProjects } from '../../lib/content';
 
-const projects = await getProjects();
-const featured = projects.filter((project) => project.data.featured);
-const others = projects.filter((project) => !project.data.featured);
+// One collection, every card the same size. Default order: projects with a full write-up
+// first (featured ones leading, as on the homepage), then the rest.
+const sorted = await getProjects();
+const projects = [
+  ...sorted.filter((project) => project.data.caseStudyReady),
+  ...sorted.filter((project) => !project.data.caseStudyReady),
+];
 
 // Only offer filters that match at least one project.
 const sectors = SECTORS.filter((sector) => projects.some((p) => p.data.sector === sector));
@@ -67,39 +71,18 @@ const groups = [
       </p>
     </div>
 
-    <section class="project-section" aria-labelledby="featured-heading" data-project-section>
-      <div class="group-head">
-        <p class="eyebrow">Featured</p>
-        <h2 id="featured-heading">Featured projects</h2>
-      </div>
-      <ul class="grid grid--featured" role="list">
+    <section class="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="sr-only">Projects</h2>
+      <ul class="grid" role="list" data-grid>
         {
-          featured.map((project) => (
+          projects.map((project) => (
             <li>
-              <ProjectCard project={project} variant="featured" headingLevel="h3" />
+              <ProjectCard project={project} variant="compact" />
             </li>
           ))
         }
       </ul>
     </section>
-
-    {
-      others.length > 0 && (
-        <section class="project-section project-section--more" aria-labelledby="more-heading" data-project-section>
-          <div class="group-head">
-            <p class="eyebrow">Wider portfolio</p>
-            <h2 id="more-heading">More projects</h2>
-          </div>
-          <ul class="grid grid--compact" role="list">
-            {others.map((project) => (
-              <li>
-                <ProjectCard project={project} variant="compact" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     <p class="empty" data-filter-empty hidden>
       No projects match both filters.
@@ -115,10 +98,33 @@ const groups = [
     const state: Record<string, string> = { sector: 'all', capability: 'all' };
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-group]'));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project]'));
-    const sections = document.querySelectorAll<HTMLElement>('[data-project-section]');
+    const grid = document.querySelector<HTMLElement>('[data-grid]');
     const status = root.querySelector<HTMLElement>('[data-filter-status]');
     const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
     const reset = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+
+    // The selection lives in the address (?sector=…&capability=…), so Back from a case study,
+    // a reload or a shared link shows the same results.
+    const params = new URLSearchParams(location.search);
+    for (const group of Object.keys(state)) {
+      const value = params.get(group);
+      if (value && buttons.some((b) => b.dataset.filterGroup === group && b.dataset.value === value)) {
+        state[group] = value;
+      }
+    }
+
+    const saveToUrl = () => {
+      const next = new URLSearchParams();
+      for (const [group, value] of Object.entries(state)) if (value !== 'all') next.set(group, value);
+      const query = next.toString();
+      history.replaceState(history.state, '', query ? `?${query}` : location.pathname);
+    };
+
+    // A quick fade on the results, so it's clear they've changed. Skipped when motion is off.
+    const fadeResults = () => {
+      if (document.documentElement.dataset.motion !== 'on' || !('animate' in Element.prototype)) return;
+      grid?.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    };
 
     const apply = () => {
       let shown = 0;
@@ -133,12 +139,6 @@ const groups = [
         if (visible) shown += 1;
       }
 
-      for (const section of sections) {
-        // A group (featured or wider portfolio) disappears when none of its projects match.
-        section.hidden = !Array.from(section.querySelectorAll<HTMLElement>('[data-project]')).some(
-          (card) => !(card.closest('li') ?? card).hidden,
-        );
-      }
 
       for (const button of buttons) {
         const group = button.dataset.filterGroup ?? '';
@@ -154,10 +154,14 @@ const groups = [
       if (empty) empty.hidden = shown > 0;
     };
 
+    if (Object.values(state).some((value) => value !== 'all')) apply();
+
     for (const button of buttons) {
       button.addEventListener('click', () => {
         state[button.dataset.filterGroup ?? ''] = button.dataset.value ?? 'all';
         apply();
+        saveToUrl();
+        fadeResults();
       });
     }
 
@@ -165,6 +169,7 @@ const groups = [
       state.sector = 'all';
       state.capability = 'all';
       apply();
+      saveToUrl();
       buttons[0]?.focus();
     });
   }
@@ -304,31 +309,13 @@ const groups = [
     font-size: var(--text-sm);
   }
 
-  /* ---- Project groups ---- */
-  .project-section {
-    padding-top: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-  }
-
-  .project-section--more {
-    margin-top: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .group-head {
-    margin-bottom: clamp(1.25rem, 1rem + 1.2vw, 2rem);
-  }
-
-  .group-head h2 {
-    font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
-    line-height: 1.05;
+  /* ---- One project grid ---- */
+  .projects {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
   .grid {
     display: grid;
-    gap: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
-  }
-
-  .grid--compact {
     gap: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
   }
 
@@ -339,7 +326,7 @@ const groups = [
   }
 
   @media (min-width: 64rem) {
-    .grid--compact {
+    .grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

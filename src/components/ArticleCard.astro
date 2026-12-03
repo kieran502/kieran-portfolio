@@ -5,12 +5,19 @@ import { articleUrl, formatDate, readingTime, type Article } from '../lib/conten
 
 interface Props {
   article: Article;
-  /** featured: large lead item. row: compact list row. card: image on top. */
+  /** featured: image beside text. row: compact list row. card: image on top. */
   variant?: 'featured' | 'row' | 'card';
   headingLevel?: 'h2' | 'h3';
+  /** CSS sizes hint for a card's image. The default suits three cards in a row. */
+  sizes?: string;
 }
 
-const { article, variant = 'row', headingLevel: Heading = 'h3' } = Astro.props;
+const {
+  article,
+  variant = 'row',
+  headingLevel: Heading = 'h3',
+  sizes = '(min-width: 64rem) 30vw, (min-width: 36rem) 46vw, 100vw',
+} = Astro.props;
 const { title, description, date, category, heroImage, heroImageAlt } = article.data;
 ---
 
@@ -22,7 +29,8 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
         src={heroImage}
         alt={heroImageAlt ?? ''}
         widths={[480, 800, 1200]}
-        sizes="(min-width: 60rem) 60vw, 100vw"
+        sizes="(min-width: 60rem) 56vw, 100vw"
+        loading="eager"
       />
     )
   }
@@ -33,8 +41,8 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
           class="image"
           src={heroImage}
           alt={heroImageAlt ?? ''}
-          widths={[320, 480, 720]}
-          sizes="(min-width: 72rem) 20vw, (min-width: 40rem) 45vw, 100vw"
+          widths={[320, 480, 720, 960]}
+          sizes={sizes}
         />
       ) : (
         <PlaceholderMedia plain tone="sand" ratio="card" detail="Article image to be supplied" />
@@ -50,6 +58,12 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
       <a href={articleUrl(article)}>{title}</a>
     </Heading>
     <p class="description">{description}</p>
+    {/* A visual prompt only: the title is the card's one link, and covers the whole card. */}
+    {variant === 'featured' && (
+      <p class="read" aria-hidden="true">
+        Read article <span class="read-arrow">&rarr;</span>
+      </p>
+    )}
   </div>
   <span class="go" aria-hidden="true">&rarr;</span>
 </article>
@@ -66,11 +80,96 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
   }
 
   .article-card--featured {
-    padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+    padding: 0;
     border: 1px solid var(--color-border);
-    border-left: 5px solid var(--color-coral);
-    border-radius: var(--radius);
+    border-radius: calc(var(--radius) + 4px);
     background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  .article-card--featured .image {
+    border-radius: 0;
+  }
+
+  .article-card--featured .body {
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  }
+
+  .article-card--featured .description {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .article-card--featured .go {
+    display: none;
+  }
+
+  .article-card--featured {
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .read {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-coral-strong);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background-color 0.15s ease;
+  }
+
+  .read-arrow {
+    transition: transform 0.15s ease;
+  }
+
+  .article-card--featured:hover {
+    border-color: var(--color-teal);
+    box-shadow: 0 14px 36px rgb(24 60 64 / 0.16);
+  }
+
+  .article-card--featured:hover .title a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .article-card--featured:hover .read,
+  .article-card--featured:focus-within .read {
+    background: var(--color-deep);
+  }
+
+  .article-card--featured:is(:hover, :focus-within) .read-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Keyboard focus outlines the whole card, because the whole card is the link. */
+  .article-card--featured:has(a:focus-visible) {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 4px;
+  }
+
+  .article-card--featured:has(a:focus-visible) a {
+    outline: none;
+  }
+
+  /* Reduced motion is handled site-wide (global.css), including the Animation switch. */
+
+  @media (min-width: 60rem) {
+    .article-card--featured {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .article-card--featured .image {
+      grid-column: auto;
+    }
   }
 
   .article-card--card {
@@ -87,7 +186,8 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
   }
 
   .article-card--card .image {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-border);
     border-radius: var(--radius);
   }
 
@@ -145,8 +245,30 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
     inset: 0;
   }
 
-  .article-card:hover .title a {
+  .article-card:is(:hover, :focus-within) .title a {
     color: var(--color-teal);
+  }
+
+  /* Same feedback as the project cards: a lifted image and a moving arrow, on hover and on
+     keyboard focus, with the whole card outlined when it has focus. */
+  .article-card--card .image {
+    transition: box-shadow 0.2s ease;
+  }
+
+  .article-card--card:is(:hover, :focus-within) .image {
+    box-shadow: var(--shadow);
+  }
+
+  .article-card--card .title a:focus-visible,
+  .article-card--row .title a:focus-visible {
+    outline: none;
+  }
+
+  .article-card--card .title a:focus-visible::after,
+  .article-card--row .title a:focus-visible::after {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 4px;
+    border-radius: var(--radius);
   }
 
   .description {
@@ -165,7 +287,7 @@ const { title, description, date, category, heroImage, heroImageAlt } = article.
     transition: transform 0.15s ease;
   }
 
-  .article-card:hover .go {
+  .article-card:is(:hover, :focus-within) .go {
     transform: translateX(4px);
   }
 </style>

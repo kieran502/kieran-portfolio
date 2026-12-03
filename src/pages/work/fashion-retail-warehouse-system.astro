@@ -1,0 +1,875 @@
+---
+/**
+ * Fashion retail warehouse and e-commerce case study. It has its own page (rather than the
+ * shared [id].astro template) for the before-and-after order journey and the bin check.
+ * Read the notes in src/content/projects/fashion-retail-warehouse-system/index.md before
+ * changing a claim.
+ */
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import pickingImage from '../../content/projects/fashion-retail-warehouse-system/hero.png';
+import benchImage from '../../content/projects/fashion-retail-warehouse-system/despatch-bench.png';
+
+const project = await getEntry('projects', 'fashion-retail-warehouse-system');
+if (!project) throw new Error('The fashion retail project entry is missing.');
+const { data } = project;
+
+const channels = ['Physical stores', 'The retailer’s own websites', 'eBay', 'Amazon', 'Play.com'];
+
+const inputs = [
+  {
+    term: 'The owners’ plans',
+    text: 'I spoke to them about where they wanted to take the business.',
+  },
+  {
+    term: 'The day-to-day work',
+    text: 'I watched staff on the warehouse floor and in the office.',
+  },
+  {
+    term: 'What we could automate',
+    text: 'I investigated what each marketplace’s API would allow.',
+  },
+  {
+    term: 'The problems staff reported',
+    text: 'I used these to decide what to tackle next.',
+  },
+];
+
+/** `by` sets the colour. `who` says the same thing in words, so colour is never needed. */
+type Side = { by: 'staff' | 'system' | 'both'; who: string; text: string };
+const journey: { title: string; before: Side; after: Side[] }[] = [
+  {
+    title: 'Order comes in',
+    before: {
+      by: 'staff',
+      who: 'Office staff',
+      text: 'Entered the eBay order manually.',
+    },
+    after: [
+      {
+        by: 'system',
+        who: 'System',
+        text: 'Periodically checked for new marketplace orders and imported them.',
+      },
+    ],
+  },
+  {
+    title: 'Pick and pack',
+    before: {
+      by: 'staff',
+      who: 'Staff',
+      text: 'Found items without picking guidance and packed the order.',
+    },
+    after: [
+      {
+        by: 'both',
+        who: 'Staff, with help from the system',
+        text: 'Could use their phones to find the right bin, then picked and packed the order.',
+      },
+    ],
+  },
+  {
+    title: 'Label and collection',
+    before: {
+      by: 'staff',
+      who: 'Manager',
+      text: 'Logged into Royal Mail and created labels by hand.',
+    },
+    after: [
+      {
+        by: 'system',
+        who: 'System',
+        text: 'Automatically assigned the label number, printed the label and linked it to the order. It added the parcel to the collection manifest, which went to Royal Mail electronically.',
+      },
+      {
+        by: 'staff',
+        who: 'Staff',
+        text: 'Stuck the label on the parcel and handed over the printed manifest at collection.',
+      },
+    ],
+  },
+  {
+    title: 'Despatch and tracking',
+    before: {
+      by: 'staff',
+      who: 'Staff',
+      text: 'Updated despatch status and tracking in eBay by hand.',
+    },
+    after: [
+      {
+        by: 'system',
+        who: 'System',
+        text: 'Emailed the customer and sent despatch status and tracking back to the marketplace automatically.',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Fashion retail warehouse and e-commerce case study"
+  description={data.seoDescription ?? data.summary}
+  type="article"
+  wide
+  sansHeadings
+>
+  <article class="retail">
+    <!-- ================= Hero ================= -->
+    <header class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/work/" data-back-to-work>Selected work</a></li>
+            <li aria-current="page">{data.title}</li>
+          </ol>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>{data.title}</h1>
+            <p class="volume">
+              <span class="volume-from">From hundreds</span>{' '}
+              <span class="volume-unit">of orders shipped per day</span>{' '}
+              <span class="volume-to">to thousands</span>
+            </p>
+            <p class="hero-intro">
+              I took over a fashion retailer’s e-commerce system when its previous developer left. I
+              fixed the immediate problems, then worked with the owners and the warehouse and office
+              teams to decide what to improve. I led the work and built key parts of the system,
+              helping the retailer expand onto more marketplaces and handle thousands of shipments as
+              it grew.
+            </p>
+          </div>
+          <figure class="illustration">
+            <Image
+              src={pickingImage}
+              alt={data.heroImageAlt ?? ''}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 60rem) 54vw, 100vw"
+              loading="eager"
+            />
+            <figcaption>
+              An illustration of picking and despatching an order, not a screenshot of the system.
+              The product and bin numbers are made up.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="channels">
+          <h2 id="channels-heading">Sales channels</h2>
+          <ul role="list" aria-labelledby="channels-heading">
+            {channels.map((name) => <li>{name}</li>)}
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= What I inherited ================= -->
+    <section class="band band--white" aria-labelledby="inherited-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">What I inherited</p>
+          <h2 id="inherited-heading">A live system that needed to work reliably</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            The previous developer had left, but the business still relied on the system every day.
+            My initial brief was to maintain it and get the existing features working reliably.
+          </p>
+          <p>
+            The website took orders, but the warehouse had no system to guide picking. Much of the
+            order admin was manual. Several people in the office worked on it while others picked
+            and packed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Decisions ================= -->
+    <section class="band" aria-labelledby="decisions-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">How I decided what to change</p>
+          <h2 id="decisions-heading">Fix what’s there, then find out what’s needed</h2>
+        </div>
+        <div class="copy">
+          <p>
+            Once the existing features were working reliably, I worked with the owners, warehouse
+            staff and office staff to decide what to improve. I came up with improvements based on:
+          </p>
+          <dl class="inputs">
+            {
+              inputs.map((item) => (
+                <div>
+                  <dt>{item.term}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Marketplaces and stock ================= -->
+    <section class="band band--teal" aria-labelledby="marketplaces-heading">
+      <div class="container">
+        <p class="eyebrow">Expanding across marketplaces</p>
+        <h2 id="marketplaces-heading">From fixing eBay to selling on three marketplaces</h2>
+        <div class="columns">
+          <div class="copy">
+            <p>
+              I started with eBay. I fixed the existing listing problems, then added support for
+              sizes and colours, with matching variant SKUs and the right images.
+            </p>
+            <p>
+              I then built the integrations with Amazon and Play.com. Staff could set up a product
+              in their own system and choose which channels to sell it through. The system then
+              created or updated the listings automatically.
+            </p>
+            <p>
+              The retailer had a main brand and a sister brand. Both were managed from the same
+              system, with the sister brand treated as another sales channel.
+            </p>
+          </div>
+          <div class="copy">
+            <h3>Why stock had to stay in step</h3>
+            <p>
+              The retailer sold through its physical stores, its own websites and all three
+              marketplaces. If the last item sold in one place but still showed as available in
+              another, a second customer could buy something that was no longer in stock. Each new
+              channel made that harder to manage.
+            </p>
+            <p>
+              I created a stock ledger to manage this and keep availability in step across all the
+              channels.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Order journey ================= -->
+    <section class="band band--white" aria-labelledby="journey-heading">
+      <div class="container">
+        <p class="eyebrow">One order through the warehouse</p>
+        <h2 id="journey-heading">What changed at each step</h2>
+        <p class="section-intro">
+          This follows an eBay order before and after the changes. I built the Royal Mail
+          integration and the automatic marketplace updates.
+        </p>
+
+        <ol class="journey" role="list">
+          {
+            journey.map((step, index) => (
+              <li>
+                <h3>
+                  <span class="step-number">{index + 1}</span>{' '}
+                  {step.title}
+                </h3>
+                <div class="pair">
+                  <div class:list={['side', `side--${step.before.by}`]}>
+                    <p class="side-label">
+                      <span>Before:</span> <strong>{step.before.who}</strong>
+                    </p>
+                    <p>{step.before.text}</p>
+                  </div>
+                  <span class="pair-arrow" aria-hidden="true" />
+                  <div class="after">
+                    {step.after.map((part) => (
+                      <div class:list={['side', `side--${part.by}`]}>
+                        <p class="side-label">
+                          <span>After:</span> <strong>{part.who}</strong>
+                        </p>
+                        <p>{part.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <dl class="notes">
+          <div>
+            <dt>Amazon and Play.com</dt>
+            <dd>
+              Despatch status and tracking were also sent to these marketplaces automatically.
+            </dd>
+          </div>
+          <div>
+            <dt>Customer emails</dt>
+            <dd>
+              Staff previously had to mark website orders as despatched to trigger the customer
+              email. The improved system automated despatch emails for orders from the retailer’s
+              websites and all three marketplaces.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= Bin check ================= -->
+    <section class="band band--coral" aria-labelledby="stock-heading">
+      <div class="container">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Checking stock</p>
+            <h2 id="stock-heading">Check and correct the count at the bin</h2>
+          </div>
+          <p class="stock-intro">
+            Staff used to write down SKUs and counts, then type them into the system later. With the
+            new process, they could use their phone at the bin.
+          </p>
+        </div>
+
+        {/* The phones are decoration: each step's text says the same thing. */}
+        <ol class="scan" role="list">
+          <li>
+            <svg viewBox="0 0 120 200" aria-hidden="true" focusable="false">
+              <rect class="phone" x="4" y="4" width="112" height="192" rx="16"></rect>
+              <path class="line" d="M30 72V56h16M74 56h16v16M90 116v16H74M46 132H30v-16"></path>
+              <path class="fill" d="M42 68h14v14H42zM64 68h14v14H64zM42 106h14v14H42zM60 88h8v8h-8zM70 106h8v14h-8z"></path>
+            </svg>
+            <div>
+              <h3><span class="step-number">1</span> Scan</h3>
+              <p>Scan the QR code on the bin.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 200" aria-hidden="true" focusable="false">
+              <rect class="phone" x="4" y="4" width="112" height="192" rx="16"></rect>
+              <text class="label" x="60" y="76">Expected</text>
+              <text class="count" x="60" y="122">12</text>
+            </svg>
+            <div>
+              <h3><span class="step-number">2</span> Compare</h3>
+              <p>Check the expected count against what’s there.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 200" aria-hidden="true" focusable="false">
+              <rect class="phone" x="4" y="4" width="112" height="192" rx="16"></rect>
+              <text class="label" x="60" y="60">Corrected</text>
+              <text class="count" x="60" y="106">11</text>
+              <circle class="fill" cx="60" cy="144" r="17"></circle>
+              <path class="tick" d="M52 144l6 6 11-12"></path>
+            </svg>
+            <div>
+              <h3><span class="step-number">3</span> Confirm or correct</h3>
+              <p>Confirm the count or correct it there and then.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="scan-note">Illustrations with example counts, not screenshots of the system.</p>
+      </div>
+    </section>
+
+    <!-- ================= Result ================= -->
+    <section class="band band--white" aria-labelledby="result-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">The result</p>
+          <h2 id="result-heading">Handling thousands of shipments</h2>
+          <figure class="illustration result-image">
+            <Image
+              src={benchImage}
+              alt="Illustration of a despatch bench with four labelled parcels, ready for collection. Their references, EX-001 to EX-004, match those on a printed collection manifest. Folded clothes and stock bins are on the shelves behind."
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 60rem) 38vw, 100vw"
+            />
+            <figcaption>
+              An illustration of parcels and a printed manifest ready for collection. The label and
+              manifest details are made up.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            As it expanded its sales channels, the retailer grew from shipping hundreds of orders a
+            day to thousands.
+          </p>
+          <p>
+            The changes helped the team handle that growth. Marketplace orders were imported, label
+            numbers were assigned automatically, and despatch status and tracking went back to each
+            marketplace. The stock ledger kept availability in step across the channels. Staff could
+            find bins and correct stock counts using their phones.
+          </p>
+          <p>
+            The clearest time saving came from work staff no longer had to repeat. They didn’t have
+            to re-enter eBay orders, copy despatch and tracking details back into eBay or write down
+            stock counts and type them in later.
+          </p>
+          <p>
+            <a href="/writing/using-ai-doesnt-mean-your-business-has-transformed/">Read how I found some of these improvements</a>
+          </p>
+          <div class="next">
+            <h3>What came next</h3>
+            <p>
+              I later used some ideas from this project when I built a new central stock and order
+              system for a <a href="/work/battery-ecommerce-site/#central-system">mobility and battery supplier</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container back">
+      <a class="button button--outline" href="/work/" data-back-to-work>
+        <span class="arrow" aria-hidden="true">&larr;</span> Back to Selected work
+      </a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* ---- Hero ---- */
+  .hero {
+    padding-block: 1.5rem clamp(2.5rem, 2rem + 3vw, 4rem);
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .hero .breadcrumbs {
+    color: #c3d6d4;
+  }
+
+  .hero .breadcrumbs a:hover {
+    color: #fff;
+  }
+
+  .hero :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Phones: title, volumes, opening, image. Wider screens put the image on the right. */
+  .hero-grid {
+    display: grid;
+    align-items: center;
+    gap: 2rem clamp(2rem, 1rem + 3vw, 4rem);
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    color: #d5e9e6;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    line-height: 1.15;
+  }
+
+  .volume {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .volume span {
+    display: block;
+  }
+
+  .volume-from {
+    color: #f3b8aa;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  }
+
+  .volume-to {
+    margin-top: 0.25em;
+    font-size: clamp(3rem, 1.6rem + 5.4vw, 5.25rem);
+  }
+
+  .volume-unit {
+    margin-top: 0.35rem;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .hero-intro {
+    max-width: 38rem;
+    color: #e6f4f2;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    /* Sized so "to thousands" stays on one line beside the image. */
+    .volume-to {
+      font-size: clamp(3.5rem, 0.5rem + 5vw, 5rem);
+    }
+  }
+
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  .channels h2 {
+    color: #c3d6d4;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .channels ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .channels li {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.13);
+    font-weight: 650;
+  }
+
+  /* ---- Illustrations ---- */
+  .illustration {
+    margin: 0;
+  }
+
+  .illustration :global(img) {
+    width: 100%;
+    border-radius: calc(var(--radius) + 6px);
+  }
+
+  .illustration figcaption {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .hero .illustration figcaption {
+    color: #c3d6d4;
+  }
+
+  /* ---- Shared sections ---- */
+  .band {
+    padding-block: clamp(3rem, 2.25rem + 3.5vw, 5.5rem);
+  }
+
+  .band--white {
+    background: var(--color-surface);
+  }
+
+  .band--teal {
+    background: var(--color-teal-soft);
+  }
+
+  .band--coral {
+    background: var(--color-coral-soft);
+  }
+
+  /* The site's teal doesn't have enough contrast as small text on these backgrounds. */
+  .band--teal .eyebrow,
+  .band--coral .eyebrow {
+    color: var(--color-deep);
+  }
+
+  .band h2 {
+    max-width: 24ch;
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    line-height: 1.08;
+  }
+
+  .band h3 {
+    font-size: 1.25rem;
+  }
+
+  .split,
+  .columns {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  .columns {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .copy {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .lead {
+    color: var(--color-deep);
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.4375rem);
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .section-intro {
+    max-width: 42rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .inputs,
+  .notes {
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .inputs > div {
+    padding-top: 1rem;
+    border-top: 3px solid var(--color-teal);
+  }
+
+  dt {
+    color: var(--color-deep);
+    font-weight: 750;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+
+  @media (min-width: 40rem) {
+    .inputs,
+    .notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Order journey ---- */
+  .journey {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.25rem;
+  }
+
+  .journey h3,
+  .scan h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .step-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-coral-strong);
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .pair {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  /* A single box fills the height, so it lines up with "Before". */
+  .after {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .side {
+    padding: 1.1rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    line-height: 1.5;
+  }
+
+  .side--staff,
+  .side--both {
+    border-left: 5px solid var(--color-coral);
+    color: var(--color-deep);
+  }
+
+  .side--staff {
+    border-block-color: #d5ddd9;
+    border-right-color: #d5ddd9;
+    background: var(--color-surface);
+  }
+
+  .side--both {
+    background: var(--color-teal-soft);
+  }
+
+  .side--system {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .side-label {
+    margin-bottom: 0.35rem;
+  }
+
+  /* Points down between stacked steps, and right when they sit side by side. */
+  .pair-arrow {
+    justify-self: center;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-block: 0 0.4rem;
+    border: solid var(--color-coral-strong);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .pair-arrow {
+      align-self: center;
+      margin-block: 0;
+      transform: rotate(-45deg);
+    }
+  }
+
+  .notes {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* ---- Bin check ---- */
+  .stock-intro {
+    align-self: end;
+    max-width: 42rem;
+    color: var(--color-deep);
+    font-size: 1.125rem;
+  }
+
+  .scan {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .scan li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .scan li p {
+    margin-top: 0.5rem;
+  }
+
+  .scan svg {
+    width: 100%;
+  }
+
+  .scan .phone {
+    fill: var(--color-teal-soft);
+    stroke: var(--color-deep);
+    stroke-width: 6;
+  }
+
+  .scan .line,
+  .scan .tick {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scan .line {
+    stroke: var(--color-coral);
+  }
+
+  .scan .tick {
+    stroke: #fff;
+  }
+
+  .scan .fill {
+    fill: var(--color-teal);
+  }
+
+  .scan text {
+    fill: var(--color-deep);
+    font-family: var(--font-body);
+    text-anchor: middle;
+  }
+
+  .scan .label {
+    font-size: 18px;
+    font-weight: 650;
+  }
+
+  .scan .count {
+    font-size: 46px;
+    font-weight: 800;
+  }
+
+  @media (min-width: 60rem) {
+    .scan {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .scan-note {
+    margin-top: 1rem;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+  }
+
+  /* ---- Result and close ---- */
+  .result-image {
+    margin-top: 1.75rem;
+  }
+
+  .next {
+    margin-top: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--color-coral);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--color-teal-soft);
+    color: var(--color-deep);
+  }
+
+  .next a {
+    color: var(--color-deep);
+  }
+
+  .next p {
+    margin-top: 0.4rem;
+  }
+
+  .back {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+</style>

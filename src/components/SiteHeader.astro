@@ -104,6 +104,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     font-size: 0.9688rem;
     font-weight: 600;
     text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .nav a:not(.button):hover {
+    color: var(--color-deep);
   }
 
   .nav a:not(.button)::after {
@@ -118,6 +123,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
   }
 
   .nav a:not(.button):hover::after,
+  .nav a:not(.button):focus-visible::after,
   .nav a[aria-current='page']::after {
     transform: scaleX(1);
   }

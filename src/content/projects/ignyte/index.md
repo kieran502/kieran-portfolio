@@ -14,8 +14,11 @@ customCaseStudy: true
 tone: deep
 heroImageAlt: The Ignyte learning platform shown on a laptop and a tablet
 heroImageStyle: screenshot
+# Crop for Work cards: slightly right of centre keeps the IGNYTE logo and the laptop's left
+# edge inside the 16:10 card, and 45% keeps both devices in the 2:1 lead card.
+heroImagePosition: 70% 45%
 headline: Building a configurable training platform for pharmaceutical teams.
-seoDescription: Ignyte case study. How I came up with, led and continue to maintain a configurable training platform for pharmaceutical medical and commercial teams.
+seoDescription: Ignyte case study. How I came up with and led a configurable training platform for pharmaceutical teams, then maintained it and led further releases after launch.
 
 # ---------------------------------------------------------------------------
 # EDITORIAL NOTES (not shown on the site)
@@ -29,7 +32,11 @@ seoDescription: Ignyte case study. How I came up with, led and continue to maint
 # - ignyte-1.jpg is a real screenshot. Names and sensitive details were changed in
 #   the image before it was added, and Kieran has cleared it for publication
 #   (November 2026).
-# - Kieran still maintains Ignyte (confirmed November 2026): present tense is correct.
+# - Remote learning, including on mobile: mobile learning is in Kieran's CV, and they agreed
+#   to add it here (December 2026). It matches the About page.
+# - Describe maintenance in the past tense: Kieran stayed involved after launch, maintaining
+#   the platform and leading further releases (agreed December 2026). Ongoing annual
+#   licence revenue is about the product, so it stays in the present tense.
 # ---------------------------------------------------------------------------
 
 classification:
@@ -96,7 +103,7 @@ classification:
       - Technical leadership
       - Team management
       - Commercial and client engagement
-      - Ongoing support and maintenance
+      - Support and maintenance after launch
   keyFacts:
     - value: £3m+
       unit: in revenue

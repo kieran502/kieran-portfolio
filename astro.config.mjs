@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Stub pages are excluded until they have real content (Milestone 3).
-      filter: (page) => !/\/(resources|about)\/$/.test(page),
+      filter: (page) => !/\/resources\/$/.test(page),
     }),
   ],
 });

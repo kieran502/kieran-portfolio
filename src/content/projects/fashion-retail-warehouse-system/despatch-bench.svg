@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="'Figtree Variable', Figtree, sans-serif" font-weight="750" fill="#183c40">
+  <!-- No logos, brand names, real addresses or Royal Mail branding. EX-001 to EX-004 are made up,
+       and the references on the parcels match the manifest. -->
+  <defs>
+    <!-- Folded clothes. The origin is the bottom left. -->
+    <g id="folded">
+      <rect y="-34" width="210" height="34" rx="15" fill="#087779"/>
+      <rect x="6" y="-68" width="198" height="34" rx="15" fill="#e86b55"/>
+      <rect x="2" y="-102" width="206" height="34" rx="15" fill="#183c40"/>
+      <rect x="8" y="-136" width="194" height="34" rx="15" fill="#f3b8aa"/>
+      <path d="M24-17h150M30-51h144M26-85h150M32-119h140" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    </g>
+    <!-- Stock bin with clothes showing above the rim. The origin is the bottom left. -->
+    <g id="bin">
+      <rect x="22" y="-134" width="84" height="54" rx="18" fill="#e86b55"/>
+      <rect x="84" y="-142" width="76" height="62" rx="18" fill="#f3b8aa"/>
+      <rect x="140" y="-130" width="66" height="50" rx="18" fill="#183c40"/>
+      <path d="M0-106H230L214 0H16z" fill="#087779"/>
+      <rect x="66" y="-84" width="98" height="64" rx="10" fill="#fff"/>
+    </g>
+    <path id="bars" d="M0 0v54M14 0v54M36 0v54M50 0v54M74 0v54M96 0v54M110 0v54M134 0v54M152 0v54M166 0v54" fill="none" stroke="#183c40" stroke-width="7"/>
+    <g id="tick">
+      <circle r="21" fill="#087779"/>
+      <path d="M-9 0l6 8 13-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#fbe6df"/>
+  <circle cx="60" cy="620" r="260" fill="#087779" opacity="0.18"/>
+  <circle cx="1540" cy="520" r="260" fill="#e86b55" opacity="0.35"/>
+
+  <!-- Background: shelves with folded clothes and stock bins -->
+  <rect x="90" y="50" width="1420" height="400" rx="30" fill="#fff"/>
+  <g fill="#b9d3cf">
+    <rect x="90" y="226" width="1420" height="18"/>
+    <rect x="90" y="414" width="1420" height="18"/>
+  </g>
+  <use href="#bin" x="130" y="226"/>
+  <use href="#folded" x="410" y="226"/>
+  <use href="#bin" x="670" y="226"/>
+  <use href="#folded" x="950" y="226"/>
+  <use href="#bin" x="1230" y="226"/>
+  <use href="#folded" x="140" y="414"/>
+  <use href="#bin" x="400" y="414"/>
+  <use href="#folded" x="680" y="414"/>
+  <use href="#folded" x="1278" y="414"/>
+  <g font-size="50" text-anchor="middle" letter-spacing="-1">
+    <text x="245" y="191">A1</text>
+    <text x="785" y="191">A2</text>
+    <text x="1345" y="191">A3</text>
+    <text x="515" y="379">B1</text>
+  </g>
+
+  <!-- Large parcel -->
+  <path d="M110 500l34-44h302l34 44z" fill="#f9cfc4"/>
+  <rect x="110" y="496" width="370" height="304" rx="14" fill="#f3b8aa"/>
+  <path d="M270 456h50l6 44v58h-62v-58z" fill="#e86b55"/>
+  <rect x="172" y="584" width="246" height="186" rx="14" fill="#fff"/>
+  <text x="295" y="644" font-size="58" text-anchor="middle" letter-spacing="-1">EX-001</text>
+  <rect x="200" y="664" width="130" height="14" rx="7" fill="#d5ddd9"/>
+  <use href="#bars" x="212" y="696"/>
+
+  <!-- Two stacked parcels -->
+  <rect x="510" y="596" width="330" height="204" rx="14" fill="#e86b55"/>
+  <path d="M650 596h50v36h-50z" fill="#bf4a33"/>
+  <rect x="565" y="646" width="220" height="136" rx="14" fill="#fff"/>
+  <text x="675" y="702" font-size="56" text-anchor="middle" letter-spacing="-1">EX-002</text>
+  <use href="#bars" x="592" y="716"/>
+  <rect x="546" y="472" width="258" height="124" rx="14" fill="#f3b8aa"/>
+  <rect x="572" y="496" width="206" height="78" rx="12" fill="#fff"/>
+  <text x="675" y="554" font-size="54" text-anchor="middle" letter-spacing="-1">EX-003</text>
+
+  <!-- Printed collection manifest on a clipboard -->
+  <rect x="872" y="318" width="376" height="482" rx="26" fill="#183c40"/>
+  <rect x="892" y="348" width="336" height="436" rx="12" fill="#fff"/>
+  <rect x="980" y="298" width="160" height="56" rx="18" fill="#bf4a33"/>
+  <text x="1060" y="418" font-size="58" text-anchor="middle" letter-spacing="-1.5">Collection</text>
+  <text x="1060" y="476" font-size="58" text-anchor="middle" letter-spacing="-1.5">manifest</text>
+  <path d="M916 500h288" stroke="#e86b55" stroke-width="6" stroke-linecap="round"/>
+  <g font-size="54" letter-spacing="-1">
+    <use href="#tick" x="944" y="542"/><text x="984" y="561">EX-001</text>
+    <use href="#tick" x="944" y="606"/><text x="984" y="625">EX-002</text>
+    <use href="#tick" x="944" y="670"/><text x="984" y="689">EX-003</text>
+    <use href="#tick" x="944" y="734"/><text x="984" y="753">EX-004</text>
+  </g>
+
+  <!-- Mailing bag, for clothes that don't need a box -->
+  <path d="M1280 540q0-20 20-20h180q20 0 20 20v240q0 20-20 20h-180q-20 0-20-20z" fill="#087779"/>
+  <path d="M1280 572l110 46 110-46" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" opacity="0.6"/>
+  <rect x="1294" y="640" width="192" height="138" rx="12" fill="#fff"/>
+  <text x="1390" y="692" font-size="48" text-anchor="middle" letter-spacing="-1.5">EX-004</text>
+  <use href="#bars" x="1307" y="710"/>
+
+  <!-- Bench -->
+  <rect x="150" y="850" width="60" height="150"/>
+  <rect x="1390" y="850" width="60" height="150"/>
+  <rect x="50" y="800" width="1500" height="34" rx="12" fill="#0b2528"/>
+  <rect x="90" y="834" width="1420" height="104"/>
+  <text x="800" y="907" font-size="64" fill="#fff" text-anchor="middle" letter-spacing="-1.5">Ready for collection</text>
+</svg>

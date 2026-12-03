@@ -19,6 +19,7 @@ export const CAPABILITIES = [
   'Product ownership',
   'Platform delivery',
   'Augmented reality',
+  'Virtual reality',
   'Learning and engagement',
   'Systems integration',
   'Operational tools',
@@ -73,7 +74,7 @@ export const INVOLVEMENT = [
   'Technical leadership',
   'Team management',
   'Commercial and client engagement',
-  'Ongoing support and maintenance',
+  'Support and maintenance after launch',
 ] as const;
 
 /** How directly I was responsible for the project as a whole. */
@@ -262,6 +263,16 @@ const articles = defineCollection({
       tags: z.array(z.string()).default([]),
       heroImage: image().optional(),
       heroImageAlt: z.string().optional(),
+      /** A wide banner version of heroImage, shown at the top of the article on larger screens. */
+      heroImageWide: image().optional(),
+      /** Where the article was first published, e.g. its LinkedIn address. */
+      originalUrl: z.url().optional(),
+      /** Replaces the usual link text when it wouldn't be accurate. */
+      originalLabel: z.string().optional(),
+      /** Links articles that are meant to be read in order. Use the same name for each part. */
+      series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
+      /** Case studies the article directly relates to. Only published ones are linked. */
+      relatedProjects: z.array(reference('projects')).default([]),
       draft: z.boolean().default(false),
       featured: z.boolean().default(false),
       seoDescription: z.string().optional(),

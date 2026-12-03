@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="'Figtree Variable', Figtree, sans-serif" font-weight="750" fill="#183c40">
+  <!-- An original illustration of how the Virtual Supermarket Test works, not the test itself. No real shop or brand is shown. -->
+  <rect width="1600" height="1000" fill="#e3f0ee"/>
+<circle cx="60" cy="140" r="220" fill="#e86b55" opacity=".25"/>
+<rect x="70" y="130" width="720" height="820" rx="30" fill="#fff"/>
+<clipPath id="fp"><rect x="90" y="150" width="680" height="680" rx="20"/></clipPath><g clip-path="url(#fp)">
+<rect x="90" y="150" width="680" height="680" fill="#e3f0ee"/>
+<path d="M90 830L350 560H510L770 830z" fill="#f1ece2"/>
+<rect x="350" y="380" width="160" height="180" fill="#b9d3cf"/>
+<path d="M90 160L350 380V560L90 810z" fill="#183c40"/>
+<path d="M90 183L126 211L126 296L90 277z" fill="#e86b55"/>
+<path d="M133 217L169 245L169 318L133 300z" fill="#087779"/>
+<path d="M177 251L212 279L212 341L177 322z" fill="#f3b8aa"/>
+<path d="M220 285L256 313L256 363L220 345z" fill="#183c40"/>
+<path d="M263 319L299 347L299 386L263 367z" fill="#e86b55"/>
+<path d="M307 353L342 380L342 408L307 390z" fill="#f3b8aa"/>
+<path d="M90 313L126 328L126 413L90 407z" fill="#183c40"/>
+<path d="M133 332L169 346L169 420L133 414z" fill="#e86b55"/>
+<path d="M177 350L212 365L212 426L177 421z" fill="#f3b8aa"/>
+<path d="M220 368L256 383L256 433L220 428z" fill="#087779"/>
+<path d="M263 386L299 401L299 440L263 435z" fill="#e86b55"/>
+<path d="M307 404L342 419L342 447L307 442z" fill="#087779"/>
+<path d="M90 443L126 445L126 530L90 537z" fill="#087779"/>
+<path d="M133 446L169 448L169 521L133 528z" fill="#e86b55"/>
+<path d="M177 448L212 450L212 512L177 519z" fill="#087779"/>
+<path d="M220 451L256 453L256 504L220 511z" fill="#f3b8aa"/>
+<path d="M263 453L299 456L299 495L263 502z" fill="#183c40"/>
+<path d="M307 456L342 458L342 486L307 493z" fill="#e86b55"/>
+<path d="M90 573L126 563L126 647L90 667z" fill="#f3b8aa"/>
+<path d="M133 560L169 549L169 623L133 643z" fill="#183c40"/>
+<path d="M177 547L212 536L212 598L177 618z" fill="#e86b55"/>
+<path d="M220 534L256 523L256 574L220 594z" fill="#f3b8aa"/>
+<path d="M263 521L299 510L299 549L263 569z" fill="#087779"/>
+<path d="M307 508L342 497L342 525L307 545z" fill="#e86b55"/>
+<path d="M90 703L126 680L126 764L90 797z" fill="#f3b8aa"/>
+<path d="M133 675L169 651L169 724L133 757z" fill="#087779"/>
+<path d="M177 646L212 622L212 684L177 717z" fill="#e86b55"/>
+<path d="M220 617L256 593L256 644L220 677z" fill="#087779"/>
+<path d="M263 588L299 564L299 604L263 637z" fill="#f3b8aa"/>
+<path d="M307 559L342 536L342 564L307 596z" fill="#183c40"/>
+<path d="M770 160L510 380V560L770 810z" fill="#183c40"/>
+<path d="M770 183L734 211L734 296L770 277z" fill="#f3b8aa"/>
+<path d="M727 217L691 245L691 318L727 300z" fill="#183c40"/>
+<path d="M683 251L648 279L648 341L683 322z" fill="#e86b55"/>
+<path d="M640 285L604 313L604 363L640 345z" fill="#f3b8aa"/>
+<path d="M597 319L561 347L561 386L597 367z" fill="#087779"/>
+<path d="M553 353L518 380L518 408L553 390z" fill="#e86b55"/>
+<path d="M770 313L734 328L734 413L770 407z" fill="#f3b8aa"/>
+<path d="M727 332L691 346L691 420L727 414z" fill="#087779"/>
+<path d="M683 350L648 365L648 426L683 421z" fill="#e86b55"/>
+<path d="M640 368L604 383L604 433L640 428z" fill="#087779"/>
+<path d="M597 386L561 401L561 440L597 435z" fill="#f3b8aa"/>
+<path d="M553 404L518 419L518 447L553 442z" fill="#183c40"/>
+<path d="M770 443L734 445L734 530L770 537z" fill="#087779"/>
+<path d="M727 446L691 448L691 521L727 528z" fill="#f3b8aa"/>
+<path d="M683 448L648 450L648 512L683 519z" fill="#183c40"/>
+<path d="M640 451L604 453L604 504L640 511z" fill="#e86b55"/>
+<path d="M597 453L561 456L561 495L597 502z" fill="#f3b8aa"/>
+<path d="M553 456L518 458L518 486L553 493z" fill="#087779"/>
+<path d="M770 573L734 563L734 647L770 667z" fill="#e86b55"/>
+<path d="M727 560L691 549L691 623L727 643z" fill="#f3b8aa"/>
+<path d="M683 547L648 536L648 598L683 618z" fill="#087779"/>
+<path d="M640 534L604 523L604 574L640 594z" fill="#e86b55"/>
+<path d="M597 521L561 510L561 549L597 569z" fill="#087779"/>
+<path d="M553 508L518 497L518 525L553 545z" fill="#f3b8aa"/>
+<path d="M770 703L734 680L734 764L770 797z" fill="#e86b55"/>
+<path d="M727 675L691 651L691 724L727 757z" fill="#087779"/>
+<path d="M683 646L648 622L648 684L683 717z" fill="#f3b8aa"/>
+<path d="M640 617L604 593L604 644L640 677z" fill="#183c40"/>
+<path d="M597 588L561 564L561 604L597 637z" fill="#e86b55"/>
+<path d="M553 559L518 536L518 564L553 596z" fill="#f3b8aa"/>
+<path d="M430 760V640q0-30 30-30h70" fill="none" stroke="#e86b55" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M524 572l56 38-56 38z" fill="#e86b55"/>
+<path d="M270 830V790M590 830V790" stroke="#183c40" stroke-width="18"/><rect x="230" y="770" width="400" height="30" rx="15" fill="#183c40"/></g>
+<rect x="120" y="173" width="342" height="54" rx="27" fill="#fff"/><text x="291" y="212" font-size="34" text-anchor="middle" fill="#183c40">Watch the route</text>
+<path d="M100 870l30 20-30 20z" fill="#183c40"/><rect x="160" y="882" width="600" height="16" rx="8" fill="#e3f0ee"/><rect x="160" y="882" width="372" height="16" rx="8" fill="#e86b55"/>
+<rect x="840" y="130" width="690" height="800" rx="30" fill="#fff"/>
+<text x="1185" y="210" font-size="46" text-anchor="middle">Then show it on the map</text>
+<rect x="940" y="300" width="50" height="400" rx="14" fill="#e3f0ee"/>
+<rect x="1050" y="300" width="50" height="400" rx="14" fill="#fbe6df"/>
+<rect x="1160" y="300" width="50" height="400" rx="14" fill="#e3f0ee"/>
+<rect x="1270" y="300" width="50" height="400" rx="14" fill="#fbe6df"/>
+<rect x="1380" y="300" width="50" height="400" rx="14" fill="#e3f0ee"/>
+<rect x="900" y="750" width="570" height="40" rx="14" fill="#e3f0ee"/>
+<path d="M940 820V730H1130V270H1350V550" fill="none" stroke="#e86b55" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1350" cy="550" r="30" fill="#183c40"/><circle cx="1350" cy="550" r="11" fill="#fff"/>
+<path d="M1317 572L1007 776" stroke="#087779" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>
+<path d="M973 798L1023 787L1004 757z" fill="#087779"/>
+<circle cx="940" cy="820" r="22" fill="#087779"/>
+<rect x="867" y="860" width="146" height="51" rx="26" fill="#087779"/><text x="940" y="897" font-size="32" text-anchor="middle" fill="#fff">Start</text>
+<rect x="1390" y="524" width="110" height="51" rx="26" fill="#183c40"/><text x="1445" y="561" font-size="32" text-anchor="middle" fill="#fff">End</text>
+</svg>

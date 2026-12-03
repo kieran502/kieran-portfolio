@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="'Figtree Variable', Figtree, sans-serif" font-weight="750" fill="#183c40">
+  <!-- An original illustration of the idea. No real laboratory, document or brain image is shown. -->
+  <rect width="1600" height="1000" fill="#e3f0ee"/>
+<circle cx="80" cy="760" r="260" fill="#087779" opacity=".16"/><circle cx="1530" cy="200" r="230" fill="#e86b55" opacity=".3"/>
+<rect x="90" y="50" width="1420" height="600" rx="30" fill="#fff"/>
+<path d="M150 560V270a130 130 0 0 1 260 0v290z" fill="#b9d3cf"/><path d="M280 140v420M150 340h260" stroke="#fff" stroke-width="12"/><rect x="130" y="556" width="300" height="22" rx="8" fill="#e3f0ee"/>
+<rect x="480" y="200" width="960" height="16" rx="6" fill="#b9d3cf"/>
+<rect x="529" y="82" width="22" height="50" rx="4" fill="#e86b55"/><circle cx="540" cy="158" r="42" fill="#e86b55"/><path d="M514 158a26 26 0 0 0 52 0z" fill="#fff" opacity=".45"/>
+<path d="M636 80h28v38l44 72q5 10-6 10h-104q-11 0-6-10l44-72z" fill="#087779"/><path d="M620 166h60l12 22q2 6-4 6h-76q-6 0 -4-6z" fill="#fff" opacity=".45"/>
+<rect x="747" y="72" width="26" height="30" rx="5" fill="#183c40"/><rect x="728" y="96" width="64" height="104" rx="14" fill="#183c40"/><rect x="740" y="130" width="40" height="34" rx="6" fill="#fff"/>
+<rect x="859" y="82" width="22" height="50" rx="4" fill="#f3b8aa"/><circle cx="870" cy="158" r="42" fill="#f3b8aa"/><path d="M844 158a26 26 0 0 0 52 0z" fill="#fff" opacity=".45"/>
+<path d="M1096 80h28v38l44 72q5 10-6 10h-104q-11 0-6-10l44-72z" fill="#e86b55"/><path d="M1080 166h60l12 22q2 6-4 6h-76q-6 0 -4-6z" fill="#fff" opacity=".45"/>
+<rect x="1217" y="72" width="26" height="30" rx="5" fill="#087779"/><rect x="1198" y="96" width="64" height="104" rx="14" fill="#087779"/><rect x="1210" y="130" width="40" height="34" rx="6" fill="#fff"/>
+<rect x="1329" y="82" width="22" height="50" rx="4" fill="#183c40"/><circle cx="1340" cy="158" r="42" fill="#183c40"/><path d="M1314 158a26 26 0 0 0 52 0z" fill="#fff" opacity=".45"/>
+<rect x="480" y="240" width="380" height="250" rx="24" fill="#fbe6df"/>
+<path d="M660 385l-60-40l-40-6M600 345l-6-30" fill="none" stroke="#183c40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 385l50-50l52-10M710 335l10-24" fill="none" stroke="#183c40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 385l-80 14l-30 30M580 399l-50-6" fill="none" stroke="#183c40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 385l90 36l70 6M750 421l16 26" fill="none" stroke="#183c40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="660" cy="385" r="34" fill="#183c40"/><circle cx="666" cy="381" r="12" fill="#f3b8aa"/>
+<circle cx="560" cy="445" r="18" fill="#e86b55"/>
+<circle cx="583" cy="460" r="11" fill="#e86b55"/>
+<circle cx="790" cy="345" r="16" fill="#e86b55"/>
+<circle cx="810" cy="362" r="10" fill="#e86b55"/>
+<circle cx="530" cy="360" r="13" fill="#e86b55"/>
+<rect x="602" y="261" width="137" height="58" rx="29" fill="#fff"/><text x="670" y="303" font-size="36" text-anchor="middle" fill="#183c40">1906</text>
+<path d="M885 380h70" stroke="#e86b55" stroke-width="14" stroke-linecap="round"/><path d="M950 356l34 24-34 24z" fill="#e86b55"/>
+<rect x="1010" y="240" width="430" height="250" rx="24" fill="#183c40"/>
+<path d="M1110 380L1165 345" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1165 345L1245 352" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1245 352L1300 410" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1300 410L1245 455" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1245 455L1150 450" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1150 450L1110 380" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1205 400L1110 380" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1205 400L1245 352" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1205 400L1245 455" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1245 352L1360 360" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1300 410L1360 360" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<path d="M1150 450L1080 455" stroke="#b9d3cf" stroke-width="9" opacity=".7"/>
+<circle cx="1110" cy="380" r="22" fill="#e86b55"/>
+<circle cx="1165" cy="345" r="19" fill="#f3b8aa"/>
+<circle cx="1245" cy="352" r="21" fill="#087779"/>
+<circle cx="1300" cy="410" r="24" fill="#e86b55"/>
+<circle cx="1245" cy="455" r="19" fill="#f3b8aa"/>
+<circle cx="1150" cy="450" r="21" fill="#087779"/>
+<circle cx="1205" cy="400" r="26" fill="#fff"/>
+<circle cx="1360" cy="360" r="16" fill="#f3b8aa"/>
+<circle cx="1080" cy="455" r="16" fill="#e86b55"/>
+<rect x="1147" y="261" width="157" height="58" rx="29" fill="#fff"/><text x="1225" y="303" font-size="36" text-anchor="middle" fill="#183c40">Today</text>
+<rect x="50" y="640" width="1500" height="36" rx="12" fill="#0f2a2d"/><rect x="90" y="676" width="1420" height="250" fill="#183c40"/><rect x="150" y="926" width="60" height="74" fill="#183c40"/><rect x="1390" y="926" width="60" height="74" fill="#183c40"/>
+<rect x="200" y="606" width="200" height="34" rx="14" fill="#087779"/><path d="M350 606V420q0-60-60-80" fill="none" stroke="#087779" stroke-width="40" stroke-linecap="round"/><rect x="210" y="490" width="170" height="22" rx="8" fill="#e86b55"/><rect x="232" y="478" width="110" height="12" rx="3" fill="#f3b8aa"/><path d="M232 300l64-22 46 150-64 22z" fill="#183c40"/><rect x="214" y="262" width="80" height="34" rx="8" fill="#183c40" transform="rotate(-19 254 279)"/><rect x="268" y="440" width="34" height="30" rx="6" fill="#183c40" transform="rotate(-19 285 455)"/><circle cx="352" cy="520" r="22" fill="#e86b55"/>
+<path d="M560 640V520q80-26 160 0v120q-80-26-160 0z" fill="#fbe6df"/><path d="M720 640V520q80-26 160 0v120q-80-26-160 0z" fill="#f3b8aa"/><path d="M716 522v118" stroke="#e86b55" stroke-width="8"/>
+<path d="M588 552q50-14 104 0M748 552q50-14 104 0" fill="none" stroke="#183c40" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M588 572q50-14 104 0M748 572q50-14 104 0" fill="none" stroke="#183c40" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M588 592q50-14 104 0M748 592q50-14 104 0" fill="none" stroke="#183c40" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M588 612q50-14 104 0M748 612q50-14 104 0" fill="none" stroke="#183c40" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<rect x="1000" y="560" width="300" height="24" rx="8" fill="#087779"/><rect x="1010" y="620" width="280" height="20" rx="6" fill="#087779"/><path d="M1020 584v40M1280 584v40" stroke="#087779" stroke-width="14"/>
+<rect x="1036" y="500" width="28" height="118" rx="14" fill="#e3f0ee"/><rect x="1036" y="560" width="28" height="58" rx="14" fill="#e86b55"/>
+<rect x="1086" y="500" width="28" height="118" rx="14" fill="#e3f0ee"/><rect x="1086" y="560" width="28" height="58" rx="14" fill="#f3b8aa"/>
+<rect x="1136" y="500" width="28" height="118" rx="14" fill="#e3f0ee"/><rect x="1136" y="560" width="28" height="58" rx="14" fill="#b9d3cf"/>
+<rect x="1186" y="500" width="28" height="118" rx="14" fill="#e3f0ee"/><rect x="1186" y="560" width="28" height="58" rx="14" fill="#e86b55"/>
+<rect x="1236" y="500" width="28" height="118" rx="14" fill="#e3f0ee"/><rect x="1236" y="560" width="28" height="58" rx="14" fill="#183c40"/>
+<text x="800" y="830" font-size="66" text-anchor="middle" fill="#fff">Alzheimer’s laboratory</text>
+</svg>

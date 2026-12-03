@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="'Figtree Variable', Figtree, sans-serif" font-weight="750" fill="#183c40">
+  <!-- An original illustration of how the Four Mountains Test works, not the test itself. Option B shows the same four mountains from another viewpoint; each other option changes one mountain. -->
+  <rect width="1600" height="1000" fill="#fbe6df"/>
+<circle cx="1560" cy="900" r="260" fill="#087779" opacity=".14"/>
+<rect x="80" y="110" width="700" height="780" rx="30" fill="#fff"/>
+<text x="430" y="200" font-size="50" text-anchor="middle">Remember this place</text>
+<clipPath id="m0"><rect x="120" y="240" width="620" height="520" rx="36"/></clipPath>
+<g clip-path="url(#m0)"><rect x="120" y="240" width="620" height="520" fill="#e3f0ee"/>
+<circle cx="604" cy="344" r="34" fill="#f3b8aa"/>
+<path d="M318.4 697.6C398.99999999999994 468.28000000000003 560.1999999999999 468.28000000000003 640.8 697.6z" fill="#087779"/>
+<path d="M194.39999999999998 697.6L310.4 381.20000000000005q8-10 16 0L442.4 697.6z" fill="#183c40"/><path d="M284.91999999999996 462.24800000000005L310.4 381.20000000000005q8-10 16 0L351.88 462.24800000000005l-17.360000000000003 14-16.12-14-16.12 14z" fill="#fff" opacity=".85"/>
+<path d="M492.0 697.6L568.88 437.6L616.0 520.8000000000001L663.12 468.8L740.0 697.6z" fill="#e86b55"/>
+<path d="M120.0 708.0L198.8 568.4q8-10 16 0L293.6 708.0z" fill="#f3b8aa"/><path d="M183.364 601.712L198.8 568.4q8-10 16 0L230.23600000000002 601.712l-12.152000000000003 14-11.284000000000002-14-11.284000000000002 14z" fill="#fff" opacity=".85"/>
+<rect x="120" y="687" width="620" height="74" fill="#b9d3cf"/></g>
+<circle cx="372" cy="826" r="26" fill="none" stroke="#e86b55" stroke-width="9"/><path d="M372 812v16l10 8" fill="none" stroke="#e86b55" stroke-width="8" stroke-linecap="round"/><text x="414" y="842" font-size="44">8 seconds</text>
+<text x="1180" y="160" font-size="50" text-anchor="middle">Which is the same place?</text>
+<rect x="850" y="200" width="320" height="300" rx="26" fill="#fff"/>
+<clipPath id="m1"><rect x="860" y="210" width="300" height="220" rx="15"/></clipPath>
+<g clip-path="url(#m1)"><rect x="860" y="210" width="300" height="220" fill="#e3f0ee"/>
+<circle cx="920" cy="254" r="16" fill="#f3b8aa"/>
+<path d="M986.0 403.6L1038.0 277.6q8-10 16 0L1106.0 403.6z" fill="#183c40"/><path d="M1029.8 307.24L1038.0 277.6q8-10 16 0L1062.2 307.24l-8.4 14-7.800000000000001-14-7.800000000000001 14z" fill="#fff" opacity=".85"/>
+<path d="M890.0 403.6L942.0 299.6q8-10 16 0L1010.0 403.6z" fill="#e86b55"/><path d="M933.8 323.3L942.0 299.6q8-10 16 0L966.2 323.3l-8.4 14-7.800000000000001-14-7.800000000000001 14z" fill="#fff" opacity=".85"/>
+<path d="M935.0 408.0C965.0 329.46 1025.0 329.46 1055.0 408.0z" fill="#087779"/>
+<path d="M1076.0 408.0L1110.0 348.0q8-10 16 0L1160.0 408.0z" fill="#f3b8aa"/><path d="M1106.66 359.82L1110.0 348.0q8-10 16 0L1129.34 359.82l-5.880000000000002 14-5.460000000000001-14-5.460000000000001 14z" fill="#fff" opacity=".85"/>
+<rect x="860" y="399" width="300" height="32" fill="#b9d3cf"/></g>
+<text x="1010" y="480" font-size="40" text-anchor="middle" fill="#183c40">A</text>
+<rect x="1180" y="200" width="320" height="300" rx="26" fill="#087779"/>
+<clipPath id="m2"><rect x="1190" y="210" width="300" height="220" rx="15"/></clipPath>
+<g clip-path="url(#m2)"><rect x="1190" y="210" width="300" height="220" fill="#e3f0ee"/>
+<circle cx="1250" cy="254" r="16" fill="#f3b8aa"/>
+<path d="M1316.0 403.6L1368.0 277.6q8-10 16 0L1436.0 403.6z" fill="#183c40"/><path d="M1359.8 307.24L1368.0 277.6q8-10 16 0L1392.2 307.24l-8.4 14-7.800000000000001-14-7.800000000000001 14z" fill="#fff" opacity=".85"/>
+<path d="M1217.0 403.6L1256.06 306.8L1280.0 328.8L1303.94 293.6L1343.0 403.6z" fill="#e86b55"/>
+<path d="M1265.0 408.0C1295.0 329.46 1355.0 329.46 1385.0 408.0z" fill="#087779"/>
+<path d="M1406.0 408.0L1440.0 348.0q8-10 16 0L1490.0 408.0z" fill="#f3b8aa"/><path d="M1436.66 359.82L1440.0 348.0q8-10 16 0L1459.34 359.82l-5.880000000000002 14-5.460000000000001-14-5.460000000000001 14z" fill="#fff" opacity=".85"/>
+<rect x="1190" y="399" width="300" height="32" fill="#b9d3cf"/></g>
+<text x="1340" y="480" font-size="40" text-anchor="middle" fill="#fff">B</text>
+<rect x="850" y="540" width="320" height="300" rx="26" fill="#fff"/>
+<clipPath id="m3"><rect x="860" y="550" width="300" height="220" rx="15"/></clipPath>
+<g clip-path="url(#m3)"><rect x="860" y="550" width="300" height="220" fill="#e3f0ee"/>
+<circle cx="920" cy="594" r="16" fill="#f3b8aa"/>
+<path d="M980.0 743.6L1026.2 629.2H1065.8L1112.0 743.6z" fill="#183c40"/>
+<path d="M887.0 743.6L926.06 646.8000000000001L950.0 668.8000000000001L973.94 633.6L1013.0 743.6z" fill="#e86b55"/>
+<path d="M935.0 748.0C965.0 669.46 1025.0 669.46 1055.0 748.0z" fill="#087779"/>
+<path d="M1076.0 748.0L1110.0 688.0q8-10 16 0L1160.0 748.0z" fill="#f3b8aa"/><path d="M1106.66 699.82L1110.0 688.0q8-10 16 0L1129.34 699.82l-5.880000000000002 14-5.460000000000001-14-5.460000000000001 14z" fill="#fff" opacity=".85"/>
+<rect x="860" y="739" width="300" height="32" fill="#b9d3cf"/></g>
+<text x="1010" y="820" font-size="40" text-anchor="middle" fill="#183c40">C</text>
+<rect x="1180" y="540" width="320" height="300" rx="26" fill="#fff"/>
+<clipPath id="m4"><rect x="1190" y="550" width="300" height="220" rx="15"/></clipPath>
+<g clip-path="url(#m4)"><rect x="1190" y="550" width="300" height="220" fill="#e3f0ee"/>
+<circle cx="1250" cy="594" r="16" fill="#f3b8aa"/>
+<path d="M1316.0 743.6L1368.0 617.6q8-10 16 0L1436.0 743.6z" fill="#183c40"/><path d="M1359.8 647.24L1368.0 617.6q8-10 16 0L1392.2 647.24l-8.4 14-7.800000000000001-14-7.800000000000001 14z" fill="#fff" opacity=".85"/>
+<path d="M1217.0 743.6L1256.06 646.8000000000001L1280.0 668.8000000000001L1303.94 633.6L1343.0 743.6z" fill="#e86b55"/>
+<path d="M1253.0 748.0C1289.0 614.02 1361.0 614.02 1397.0 748.0z" fill="#087779"/>
+<path d="M1406.0 748.0L1440.0 688.0q8-10 16 0L1490.0 748.0z" fill="#f3b8aa"/><path d="M1436.66 699.82L1440.0 688.0q8-10 16 0L1459.34 699.82l-5.880000000000002 14-5.460000000000001-14-5.460000000000001 14z" fill="#fff" opacity=".85"/>
+<rect x="1190" y="739" width="300" height="32" fill="#b9d3cf"/></g>
+<text x="1340" y="820" font-size="40" text-anchor="middle" fill="#183c40">D</text>
+<circle cx="1460" cy="230" r="34" fill="#087779"/><path d="M1445.7 230l9.5 12.9 21.1-24.5" fill="none" stroke="#fff" stroke-width="10.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

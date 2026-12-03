@@ -74,7 +74,7 @@ const hasOutcomes = Boolean(data.outcomes || data.outcomePoints.length);
     <header class="container case-header">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
-          <li><a href="/work/">Selected work</a></li>
+          <li><a href="/work/" data-back-to-work>Selected work</a></li>
           <li aria-current="page">{data.title}</li>
         </ol>
       </nav>
@@ -99,6 +99,7 @@ const hasOutcomes = Boolean(data.outcomes || data.outcomePoints.length);
             ratio="thumb"
             sizes="(min-width: 60rem) 52vw, 100vw"
             eager
+            shared="hero"
           />
         </div>
       </div>
@@ -309,7 +310,7 @@ const hasOutcomes = Boolean(data.outcomes || data.outcomePoints.length);
         <div class="container">
           <div class="section-head">
             <h2 id="related-heading">Related projects</h2>
-            <a class="text-link" href="/work/">
+            <a class="text-link" href="/work/" data-back-to-work>
               View all work <span class="arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
