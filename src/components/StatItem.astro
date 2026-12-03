@@ -3,7 +3,7 @@
 interface Props {
   value: string;
   label: string;
-  context: string;
+  context?: string;
   href?: string;
   linkLabel?: string;
   /** For use on the deep teal background. */
@@ -26,7 +26,7 @@ const { value, label, context, href, linkLabel, inverse = false, countUp = false
     </span>
     <span class="label">{label}</span>
   </p>
-  <p class="context">{context}</p>
+  {context && <p class="context">{context}</p>}
   {
     href && linkLabel && (
       <a class="text-link" href={href}>

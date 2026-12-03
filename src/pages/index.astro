@@ -80,12 +80,6 @@ const projectStats = [
     label: 'units sold across the Mardles product range',
     context: 'I worked on the augmented reality platform throughout the life of the range.',
   },
-  {
-    id: 'ignyte',
-    value: '20+',
-    label: 'countries reached by some Ignyte client deployments',
-    context: 'I conceived and led the configurable learning platform for pharmaceutical teams.',
-  },
 ].flatMap(({ id, ...stat }) => {
   const project = projects.find((entry) => entry.id === id && entry.data.caseStudyReady);
   return project ? [{ ...stat, href: projectUrl(project), linkLabel: `Read about ${project.data.title}` }] : [];
@@ -289,10 +283,11 @@ const stepIcons = [
           inverse
           countUp
           value="£5m+"
-          label="in project value"
-          context="Across projects I managed or oversaw."
+          label="value of the largest project I oversaw"
         />
         {projectStats.map((stat) => <StatItem inverse countUp {...stat} />)}
+        <StatItem inverse countUp value="45+" label="countries where I’ve deployed digital solutions" />
+        <StatItem inverse countUp value="50+" label="major brands I’ve worked with" />
       </div>
     </div>
   </section>
