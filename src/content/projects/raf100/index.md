@@ -13,7 +13,7 @@ caseStudyReady: true
 # The case study has its own page: src/pages/work/raf100.astro holds the copy.
 # Working notes and sources are private: docs/private-notes/raf100-editorial-notes.md
 customCaseStudy: true
-heroImageAlt: A hand holding a phone displaying an RAF100 AR Flypast screen with two fighter jets, against a blue sky
+heroImageAlt: An illustration of the AR Flypast idea. A hand holds up a phone outside Buckingham Palace, and the screen shows a Lancaster and fighter aircraft flying over the palace.
 assetPermissionStatus: approved
 headline: Bringing a centenary flypast to wherever you were
 relatedProjects:
