@@ -1,0 +1,1049 @@
+---
+/**
+ * Costa Express case study. It has its own page (rather than the shared [id].astro template)
+ * so the troubleshooting sequence and reporting platform can each have their own layout.
+ * Headline figures live in src/content/projects/costa/index.md. The accuracy rules and image
+ * sources are kept privately (docs/private-notes/costa-editorial-notes.md, not in the
+ * repository). Read them before changing a figure, caption or credit.
+ */
+import { getImage, Image } from 'astro:assets';
+import { getEntry, getEntries } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import machineImage from '../../content/projects/costa/machine-coop.jpg';
+import arImage from '../../content/projects/costa/app-ar-machine.jpg';
+import trainingImage from '../../content/projects/costa/app-training.jpg';
+import alarmImage from '../../content/projects/costa/fault-1-alarm.jpg';
+import guideImage from '../../content/projects/costa/fault-2-guide.jpg';
+import checkImage from '../../content/projects/costa/fault-3-check.jpg';
+import demoPosterImage from '../../content/projects/costa/app-demo-poster.jpg';
+import demoVideo from '../../content/projects/costa/app-demo.mp4?url';
+
+const project = await getEntry('projects', 'costa');
+if (!project) throw new Error('The costa project entry is missing.');
+const { data } = project;
+const keyFacts = data.classification?.keyFacts ?? [];
+const demoPoster = (await getImage({ src: demoPosterImage, width: 1600, format: 'jpg' })).src;
+
+const related = (await getEntries(data.relatedProjects)).filter(
+  (entry) => entry.data.caseStudyReady && (import.meta.env.DEV || !entry.data.draft),
+);
+
+// The article links back to this page through its own `relatedProjects` setting.
+const machineryArticle = await getEntry(
+  'articles',
+  'how-ar-is-cutting-costs-through-smarter-machinery-maintenance',
+);
+
+const COSTA_RELEASE =
+  'https://www.costa.co.uk/press/press-releases/costa-express-upgrades-more-than-13000-machines-nationwide';
+const PHOTO_PAGE =
+  'https://commons.wikimedia.org/wiki/File:Costa_Express_Machine_and_Hot_Food_Station_Interior_at_Co-op_Food,_Rochester_Riverside,_Kent,_England.jpg';
+const PHOTO_LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/';
+
+const retailers = ['Tesco', 'BP', 'Sainsbury’s', 'Co-op', 'Waterstones'];
+
+const delivery = [
+  {
+    term: 'Product direction',
+    text: 'I worked through the problem with Costa, proposed the product and used callout data to help decide what to cover first.',
+  },
+  {
+    term: 'App and animated guides',
+    text: 'I led the developers, 3D artists and designers who built the app and its animated guides.',
+  },
+  {
+    term: 'Reporting system',
+    text: 'I oversaw the web developers who built the system Costa used to follow training and machine issues.',
+  },
+  {
+    term: 'Development and testing',
+    text: 'I contributed to development and testing, including visits to stores.',
+  },
+  {
+    term: 'Rollout',
+    text: 'I oversaw go-live and helped onboard the first stores across several sites.',
+  },
+  {
+    term: 'Further releases',
+    text: 'I led further releases, including the ability for engineers to send specific animations to staff.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Say what’s wrong',
+    text: 'The app asked staff what they could see, such as the alarm on the screen or which lights were on.',
+    image: alarmImage,
+    alt: 'The app’s Troubleshoot screen. It asks staff to select the alarm shown on the Costa customer screen, with four alarm symbols to choose from.',
+  },
+  {
+    title: 'Follow the guide',
+    text: 'Their answers narrowed down the fault, and the app showed the relevant animation.',
+    image: guideImage,
+    alt: 'A cleaning guide in the app, showing the inside of a 3D Costa Express machine and a countdown at 58.',
+  },
+  {
+    title: 'Check it’s fixed',
+    text: 'The app asked whether the fault had been resolved. Staff who still needed help could contact an engineer.',
+    image: checkImage,
+    alt: 'The app asks, “Has the issue been resolved?”, with a Yes button and a No button.',
+  },
+];
+---
+
+<BaseLayout
+  title="Costa Express case study"
+  description={data.seoDescription ?? data.summary}
+  type="article"
+  wide
+  sansHeadings
+>
+  <article class="costa">
+    <!-- ================= Hero ================= -->
+    <header class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/work/" data-back-to-work>Selected work</a></li>
+            <li aria-current="page">Costa Express</li>
+          </ol>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Costa Express</h1>
+            <p class="headline">{data.headline}</p>
+            <p class="hero-intro">
+              Costa came to Harmony with a problem: machines were out of service, and engineers were
+              being sent to faults that store staff could have fixed. I had already led
+              Intellicare for Sealed Air and programmed most of it. I proposed evolving that product
+              into an app combining training with guided troubleshooting, then led it through
+              design, development, rollout and further releases.
+            </p>
+          </div>
+          <figure class="hero-media">
+            <Image
+              src={machineImage}
+              alt="A Costa Express machine in a Co-op store, beside a hot food cabinet and chilled shelves"
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 60rem) 50vw, 100vw"
+              loading="eager"
+            />
+            <figcaption>
+              A Costa Express machine in a Co-op in Kent, 2025.{' '}
+              <a href={PHOTO_PAGE}>Photo</a> by OathOn,{' '}
+              <a href={PHOTO_LICENCE} rel="license">CC BY-SA 4.0</a>, resized and cropped.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Results ================= -->
+    <section class="results" aria-labelledby="results-heading">
+      <div class="container">
+        <h2 id="results-heading" class="sr-only">Results</h2>
+        <ul class="results-grid" role="list">
+          {
+            keyFacts.map((fact, index) => (
+              <li class:list={['result', { 'result--lead': index === 0 }]}>
+                <p class="result-value">{fact.value}</p>
+                <p class="result-label">{fact.label}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= Problem ================= -->
+    <section class="band" aria-labelledby="problem-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">The problem in stores</p>
+          <h2 id="problem-heading">A long trip for a simple fix</h2>
+        </div>
+        <div class="copy">
+          <p class="lead">
+            An engineer could travel to a store only to find that the syrup had run out or the milk
+            supply hadn’t been connected properly. Meanwhile, the machine was out of service and
+            Costa was losing sales.
+          </p>
+          <p>
+            Store teams also needed a consistent way to learn cleaning, maintenance and other routine
+            tasks across different shifts. Costa Express’s retail partners include:
+          </p>
+          <ul class="retailers" role="list">
+            {retailers.map((name) => <li>{name}</li>)}
+          </ul>
+          <p>
+            The wider estate included more than 8,000 machines across the UK. More recently,{' '}
+            <a href={COSTA_RELEASE}>Costa announced in November 2026</a> that its own upgrade
+            programme had upgraded more than 13,000 machines nationwide.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Brief and proposal ================= -->
+    <section class="band band--white" aria-labelledby="proposal-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Product discovery and proposal</p>
+          <h2 id="proposal-heading">Using callout data to decide what to build first</h2>
+        </div>
+        <div class="copy">
+          <p>
+            I worked through the problem with Costa and analysed its engineer callout data.
+            Instead of starting from scratch, I proposed evolving Intellicare, the product we’d built
+            for Sealed Air. Training and guided troubleshooting would be in the same app, so staff could learn a
+            task and get help when something went wrong.
+          </p>
+          <p class="decision">
+            <strong>How we prioritised</strong>
+            The recurring faults in the data helped us decide what to cover first.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Video ================= -->
+    <section class="demo" aria-labelledby="demo-heading">
+      <div class="container demo-grid">
+        <div>
+          <p class="eyebrow">Video</p>
+          <h2 id="demo-heading">See the app in action</h2>
+        </div>
+        <figure class="demo-video">
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1920"
+            height="1080"
+            poster={demoPoster}
+            aria-labelledby="demo-heading"
+            aria-describedby="demo-caption"
+          >
+            <source src={demoVideo} type="video/mp4" />
+          </video>
+          <figcaption id="demo-caption">
+            A 54-second demo of the app: exploring a 3D machine, replacing the milk, then working
+            through a cleaning issue until the machine can serve coffee again.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= Troubleshooting ================= -->
+    <section class="band band--white" aria-labelledby="fault-heading">
+      <div class="container">
+        <div class="fault-head">
+          <div>
+            <p class="eyebrow">Troubleshooting, step by step</p>
+            <h2 id="fault-heading">From an alarm to the right fix</h2>
+            <p class="fault-intro">
+              The app first recognised the machine model, so staff got the right guides for the
+              machine in front of them.
+            </p>
+          </div>
+          <p class="fault-stat">
+            <span class="fault-stat-value">34%</span>
+            <span>of reported machine errors were diagnosed using the app.</span>
+          </p>
+        </div>
+
+        <ol class="steps" role="list">
+          {
+            steps.map((step, index) => (
+              <li>
+                <Image
+                  src={step.image}
+                  alt={step.alt}
+                  widths={[400, 700, 1000]}
+                  sizes="(min-width: 56rem) 33vw, 100vw"
+                />
+                <h3>
+                  <span class="step-number">{index + 1}</span>
+                  {step.title}
+                </h3>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="source">
+          Screens are from a demo of the app. The guide shown is for a cleaning issue.
+        </p>
+
+        <div class="escalation">
+          <div>
+            <h3><span class="step-number">4</span> Video call an engineer</h3>
+            <p>
+              If staff still needed help, they could video call an engineer, who could guide them
+              through the fix.
+            </p>
+          </div>
+          <div>
+            <p class="release">Added after launch</p>
+            <p>
+              Engineers could send a specific animation in the support chat. A blocked syrup line is
+              a good example: staff could fix it themselves once an engineer pointed them to the
+              right guide.
+            </p>
+          </div>
+        </div>
+
+        <div class="supplies">
+          <h3>Ordering more syrup in the app</h3>
+          <p>
+            Staff could order more syrup directly in the app. Running out of syrup was one of
+            the routine issues that had previously led to engineer callouts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Product evolution ================= -->
+    <section class="band" aria-labelledby="evolution-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Product evolution</p>
+          <h2 id="evolution-heading">From Sealed Air to Costa Express</h2>
+        </div>
+        <div class="copy">
+          <p>
+            I led the Intellicare project for Sealed Air and programmed most of the product. For
+            Costa, we mainly reused our approach and what we’d learned. We also built on the same web
+            system, technology stack and user interface (UI), adapting them all to suit Costa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Delivery ================= -->
+    <section class="band band--white" aria-labelledby="delivery-heading">
+      <div class="container">
+        <p class="eyebrow">Product leadership and delivery</p>
+        <h2 id="delivery-heading">Leading the product from proposal to release</h2>
+        <dl class="delivery">
+          {
+            delivery.map((item) => (
+              <div>
+                <dt>{item.term}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= Training ================= -->
+    <section class="band" aria-labelledby="training-heading">
+      <div class="container training">
+        <div>
+          <p class="eyebrow">Training on their own devices</p>
+          <h2 id="training-heading">Learn a task, then check it at the machine</h2>
+          <div class="copy">
+            <p>
+              With bring your own device (BYOD) training, staff could learn at their own pace on
+              their own phone or tablet, then go back to a procedure when they were at the machine.
+            </p>
+            <p>
+              Interactive 3D showed how each task related to the equipment in front of them. With
+              augmented reality (AR), they could also view a machine at real-world scale through
+              their device’s camera.
+            </p>
+          </div>
+          <figure class="shot shot--wide">
+            <Image
+              src={trainingImage}
+              alt="The app’s Training screen with four completed modules: Know Your Machine, Reboot The Machine, Replace The Milk and Cleaning The Machine"
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 60rem) 45vw, 100vw"
+            />
+            <figcaption>Training modules covered routine tasks, including cleaning and replacing the milk.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot shot--tall">
+          <Image
+            src={arImage}
+            alt="The app’s Know Your Machine training. A 3D Costa Express machine with its doors open appears in a room, with a label pointing to the main on/off switch."
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 60rem) 40vw, 100vw"
+          />
+          <figcaption>A 3D machine placed in a room using AR, with its parts labelled.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= Store testing ================= -->
+    <section class="band band--white" aria-labelledby="testing-heading">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">What changed after store testing</p>
+          <h2 id="testing-heading">Recognising the machine, not what’s around it</h2>
+        </div>
+        <div class="copy">
+          <p>
+            The app used computer vision, which analyses the camera image, to work out which machine
+            was in front of it. I visited stores and scanned machines for the recognition system.
+          </p>
+          <dl class="findings">
+            <div>
+              <dt>More models</dt>
+              <dd>We found more machine models in stores than we’d expected.</dd>
+            </div>
+            <div>
+              <dt>Busy surroundings</dt>
+              <dd>Displays and other items near a machine could interfere with recognition.</dd>
+            </div>
+          </dl>
+          <p class="decision">
+            <strong>What we changed</strong>
+            We changed which visual features the app tracked, so recognition relied on the machine
+            itself.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Reporting platform ================= -->
+    <section class="platform" aria-labelledby="platform-heading">
+      <div class="container">
+        <div class="platform-head">
+          <p class="eyebrow">What Costa could see</p>
+          <h2 id="platform-heading">A secure web platform for training and machine issues</h2>
+        </div>
+        <div class="platform-grid">
+          <div class="platform-card">
+            <h3>Training progress</h3>
+            <p>Costa could track progress by:</p>
+            <ul class="views" role="list">
+              <li>Person</li>
+              <li>Location</li>
+              <li>Machine</li>
+            </ul>
+          </div>
+          <div class="platform-card">
+            <h3>Machine performance</h3>
+            <p>Costa could review:</p>
+            <ul class="views" role="list">
+              <li>Uptime</li>
+              <li>Recurring issues</li>
+            </ul>
+          </div>
+          <div class="platform-card platform-card--use">
+            <h3>Where to help next</h3>
+            <p>
+              Together, this information could help Costa identify where extra training or support
+              might be useful.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      machineryArticle && !machineryArticle.data.draft && (
+        <section class="container related-article" aria-labelledby="related-article-heading">
+          <h2 id="related-article-heading">Related article</h2>
+          <ArticleCard article={machineryArticle} />
+        </section>
+      )
+    }
+
+    <div class="container back">
+      <a class="button button--outline" href="/work/" data-back-to-work>
+        <span class="arrow arrow--back" aria-hidden="true">&larr;</span> Back to Selected work
+      </a>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="related" aria-labelledby="related-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="related-heading">Related case studies</h2>
+            <a class="text-link" href="/work/" data-back-to-work>
+              View all work <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <ul class="related-grid" role="list">
+            {related.map((entry) => (
+              <li>
+                <ProjectCard project={entry} variant="compact" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .costa {
+    --costa: #6d1f37; /* sampled from the app's own header colour */
+    --costa-deep: #4a1325;
+    --costa-soft: #f6e9ec;
+  }
+
+  .costa .eyebrow {
+    color: var(--costa);
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    padding-block: 1.5rem clamp(2.5rem, 2rem + 3vw, 4rem);
+    background: var(--costa-deep);
+    color: #fff;
+  }
+
+  .hero .breadcrumbs,
+  .hero figcaption {
+    color: #ecd5db;
+  }
+
+  .hero a {
+    color: inherit;
+  }
+
+  .hero a:hover {
+    color: #fff;
+  }
+
+  .hero :focus-visible,
+  .platform :focus-visible {
+    outline-color: #fff;
+  }
+
+  .hero-grid {
+    display: grid;
+    align-items: center;
+    gap: 2rem clamp(2rem, 1rem + 4vw, 4.5rem);
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  @media (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hero h1 {
+    color: #f3dfe4;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .headline {
+    margin-top: 0.75rem;
+    font-size: clamp(2.375rem, 1.6rem + 3.2vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .hero-intro {
+    max-width: 35rem;
+    margin-top: 1.5rem;
+    color: #fbf1f3;
+    font-size: 1.125rem;
+  }
+
+  .hero-media {
+    margin: 0;
+  }
+
+  .hero-media :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    border-radius: calc(var(--radius) + 6px);
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  /* ---- Results ---- */
+  .results {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+    background: var(--color-surface);
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    .results-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .result {
+    padding: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .result--lead {
+    border-color: var(--costa);
+    background: var(--costa);
+  }
+
+  .result-value {
+    color: var(--costa);
+    font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.375rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .result-label {
+    margin-top: 0.5rem;
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .result--lead .result-value,
+  .result--lead .result-label {
+    color: #fff;
+  }
+
+  .source {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* ---- Shared sections ---- */
+  .band {
+    padding-block: clamp(3rem, 2.25rem + 3.5vw, 5.5rem);
+  }
+
+  .band--white {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .costa h2 {
+    max-width: 24ch;
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    line-height: 1.08;
+  }
+
+  .split {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  .copy {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .lead {
+    color: var(--color-deep);
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.4375rem);
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .retailers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .retailers li {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid #d9bfc7;
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--costa);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  .decision {
+    padding: 1.1rem 1.35rem;
+    border-left: 4px solid var(--costa);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--costa-soft);
+    color: var(--color-deep);
+  }
+
+  .decision strong {
+    display: block;
+    color: var(--costa);
+  }
+
+  /* ---- Delivery ---- */
+  .delivery,
+  .findings {
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin: 0;
+  }
+
+  .delivery {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .delivery,
+    .findings {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .delivery > div,
+  .findings > div {
+    padding-top: 1rem;
+    border-top: 3px solid var(--costa);
+  }
+
+  dt {
+    color: var(--color-deep);
+    font-size: 1.125rem;
+    font-weight: 750;
+  }
+
+  dd {
+    margin: 0.35rem 0 0;
+  }
+
+  @media (min-width: 64rem) {
+    .delivery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---- Video ---- */
+  .demo {
+    padding-block: clamp(3rem, 2.25rem + 3.5vw, 5.5rem);
+    background: var(--costa-deep);
+    color: #fff;
+  }
+
+  .demo .eyebrow {
+    color: #f0c3ce;
+  }
+
+  .demo h2 {
+    color: #fff;
+  }
+
+  .demo :focus-visible {
+    outline-color: #fff;
+  }
+
+  .demo-grid {
+    display: grid;
+    align-items: center;
+    gap: 1.75rem clamp(2rem, 1rem + 3vw, 4rem);
+  }
+
+  /* Heading beside the video, so the whole player fits on a laptop screen. */
+  @media (min-width: 60rem) {
+    .demo-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    }
+  }
+
+  .demo-video {
+    margin: 0;
+  }
+
+  .demo-video video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .demo figcaption {
+    max-width: 48rem;
+    color: #ecd5db;
+    font-size: 0.9375rem;
+  }
+
+  /* ---- Training ---- */
+  .training {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  @media (min-width: 60rem) {
+    .training {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .training .copy {
+    margin-top: 1.25rem;
+  }
+
+  .shot {
+    margin: 0;
+  }
+
+  .shot--wide {
+    max-width: 34rem;
+    margin-top: 2rem;
+  }
+
+  .shot--tall {
+    max-width: 30rem;
+  }
+
+  .shot :global(img),
+  .steps :global(img) {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* ---- Troubleshooting ---- */
+  .fault-head {
+    display: grid;
+    align-items: end;
+    gap: 1.75rem 3rem;
+  }
+
+  @media (min-width: 56rem) {
+    .fault-head {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+    }
+  }
+
+  .fault-intro {
+    max-width: 38rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .fault-stat {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.1rem 1.35rem;
+    border-radius: var(--radius);
+    background: var(--costa-soft);
+    line-height: 1.4;
+  }
+
+  .fault-stat-value {
+    color: var(--costa);
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .steps {
+    display: grid;
+    gap: 2.25rem 1.5rem;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .costa h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.25rem;
+  }
+
+  .steps h3 {
+    margin-top: 1.1rem;
+  }
+
+  .steps p,
+  .escalation h3 + p {
+    margin-top: 0.5rem;
+  }
+
+  .step-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--costa);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 750;
+  }
+
+  .escalation {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 1rem + 3vw, 4rem);
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--costa-soft);
+  }
+
+  @media (min-width: 56rem) {
+    .escalation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .supplies {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem clamp(2rem, 1rem + 3vw, 4rem);
+    margin-top: 1rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    border: 1px solid #d9bfc7;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 56rem) {
+    .supplies {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .release {
+    margin-bottom: 0.5rem;
+    color: var(--costa);
+    font-weight: 750;
+  }
+
+  /* ---- Reporting platform ---- */
+  .platform {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    background: var(--color-deep);
+    color: #e6f4f2;
+  }
+
+  .platform .eyebrow {
+    color: #f3b8aa;
+  }
+
+  .platform h2,
+  .platform h3 {
+    color: #fff;
+  }
+
+  .platform-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .platform-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .platform-card {
+    padding: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: var(--radius);
+  }
+
+  .platform-card > p {
+    margin-top: 0.6rem;
+  }
+
+  .platform-card--use {
+    border-color: transparent;
+    background: #fff;
+    color: var(--color-text);
+  }
+
+  .platform .platform-card--use h3 {
+    color: var(--color-deep);
+  }
+
+  .views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .views li {
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.13);
+    color: #fff;
+    font-weight: 650;
+  }
+
+  .related-article {
+    padding-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .costa .related-article h2 {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-h3);
+  }
+
+  .back {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .arrow--back {
+    display: inline-block;
+  }
+
+  /* ---- Related ---- */
+  .related {
+    margin-bottom: calc(var(--space-section) * -1);
+    padding-block: var(--space-section);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-sand);
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
