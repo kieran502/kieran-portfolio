@@ -10,6 +10,7 @@ import palaceImage from '../../content/projects/raf100/flypast-palace.jpg';
 import recentImage from '../../content/projects/raf100/screen-recent-flypasts.jpg';
 import redArrowsImage from '../../content/projects/raf100/screen-red-arrows.jpg';
 import collectedImage from '../../content/projects/raf100/screen-collected.jpg';
+import typhoonImage from '../../content/projects/raf100/screen-typhoon-collected.jpg';
 import dashboardImage from '../../content/projects/raf100/screen-dashboard.jpg';
 import collectionImage from '../../content/projects/raf100/screen-collection.jpg';
 import specificationsImage from '../../content/projects/raf100/screen-specifications.jpg';
@@ -35,8 +36,8 @@ const flypastSteps = [
     caption: 'Point the phone at the sky and watch it fly over.',
   },
   {
-    image: collectedImage,
-    alt: 'The augmented reality view headed “London RAF100 Flypast: Centenary Formation plus Red Arrows”. Eurofighter Typhoons fly over trees, and a targeting circle in the middle reads “Eurofighter Typhoon FGR4 Collected”.',
+    image: typhoonImage,
+    alt: 'The augmented reality view headed “London RAF100 Flypast: Centenary Formation plus Red Arrows”. A single Eurofighter Typhoon banks inside a targeting circle in a blue sky, labelled “Eurofighter Typhoon FGR4 Collected”.',
     caption: 'Collect aircraft as they fly over.',
   },
 ];
@@ -78,11 +79,12 @@ const customSteps = [
 
 <IllustratedCaseStudy
   project={project}
-  image={palaceImage}
-  imageAlt="A formation of RAF jets flying over Buckingham Palace and the Victoria Memorial, seen through the RAF100 app on a sunny day."
+  image={collectedImage}
+  imageAlt="The RAF100 app in augmented reality, headed “London RAF100 Flypast: Centenary Formation plus Red Arrows”. Eurofighter Typhoons fly over real trees, and a targeting circle reads “Eurofighter Typhoon FGR4 Collected”."
+  portrait
   problemHeading="The idea"
   role="I led the project and managed delivery day to day at Harmony. I produced the flypast and aircraft capture experiences myself and worked on the app’s interface."
-  caption="A centenary formation over Buckingham Palace, seen through the app."
+  caption="The London centenary formation flying over trees, seen through the app."
 >
   <Fragment slot="problem">
     <p>
@@ -103,6 +105,15 @@ const customSteps = [
         <div>
           <p class="eyebrow">What I produced</p>
           <h2 id="flypast-heading">The flypast and aircraft capture</h2>
+          <figure class="palace">
+            <Image
+              src={palaceImage}
+              alt="A formation of RAF jets flying over Buckingham Palace and the Victoria Memorial, seen through the RAF100 app on a sunny day."
+              widths={[480, 800, 960]}
+              sizes="(min-width: 60rem) 30rem, 100vw"
+            />
+            <figcaption>A centenary formation over Buckingham Palace.</figcaption>
+          </figure>
         </div>
         <div class="copy">
           <p class="lead">
@@ -393,6 +404,27 @@ const customSteps = [
     border-radius: 50%;
     background: var(--color-coral-strong);
     color: #fff;
+    font-size: 0.9375rem;
+  }
+
+  /* The hero text is long, so the phone screen is shown larger than the shared default. */
+  :global(.story .hero-media--portrait) {
+    width: min(100%, 25rem);
+  }
+
+  /* ---- Palace still beside the flypast copy ---- */
+  .palace {
+    margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  }
+
+  .palace :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .palace figcaption {
+    margin-top: 0.75rem;
     font-size: 0.9375rem;
   }
 
