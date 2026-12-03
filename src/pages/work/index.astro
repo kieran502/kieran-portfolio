@@ -76,7 +76,7 @@ const groups = [
       <ul class="grid" role="list" data-grid>
         {
           projects.map((project) => (
-            <li>
+            <li id={`project-${project.id}`}>
               <ProjectCard project={project} variant="compact" />
             </li>
           ))
