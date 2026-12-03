@@ -148,6 +148,10 @@ const managerQuote = {
   cleared: true,
 };
 const shown = testimonials.filter((item) => item.cleared || import.meta.env.DEV);
+
+// Link to the Costa case study only when this build has the page (its files can be held back
+// from the repository, and a copy built without them must not link to a missing page).
+const costaPage = Object.keys(import.meta.glob('./work/costa.astro')).length > 0;
 ---
 
 <BaseLayout
@@ -327,9 +331,13 @@ const shown = testimonials.filter((item) => item.cleared || import.meta.env.DEV)
                 release over the line. On Costa Express, I visited stores to scan machines for the
                 app’s recognition system. I also contributed to development and testing.
               </p>
-              <p>
-                <a class="more" href="/work/costa/">See the Costa Express work</a>
-              </p>
+              {
+                costaPage && (
+                  <p>
+                    <a class="more" href="/work/costa/">See the Costa Express work</a>
+                  </p>
+                )
+              }
             </div>
           </div>
           {/* One panel, so the quote stays with the deadline text when they stack on phones. */}
@@ -444,9 +452,13 @@ const shown = testimonials.filter((item) => item.cleared || import.meta.env.DEV)
             records helped us decide which faults the app should cover first. Locations using the
             app saw 41% fewer engineer callouts.
           </p>
-          <p>
-            <a class="more" href="/work/costa/">Read the Costa Express case study</a>
-          </p>
+          {
+            costaPage && (
+              <p>
+                <a class="more" href="/work/costa/">Read the Costa Express case study</a>
+              </p>
+            )
+          }
         </div>
         <div class="principle">
           <h3>I test the biggest risk early</h3>
