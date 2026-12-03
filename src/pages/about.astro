@@ -561,6 +561,34 @@ const costaPage = Object.keys(import.meta.glob('./work/costa.astro')).length > 0
             <p>I’m also a keen recurve archer.</p>
           </div>
         </div>
+        <div class="hobby hobby--dogs">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <ellipse cx="60" cy="80" rx="24" ry="20"></ellipse>
+            <circle cx="26" cy="52" r="10"></circle>
+            <circle cx="46" cy="30" r="10"></circle>
+            <circle cx="74" cy="30" r="10"></circle>
+            <circle cx="94" cy="52" r="10"></circle>
+          </svg>
+          <div>
+            <h3>My two cockapoos</h3>
+            <p>I have two cockapoos, and they’re a big part of my life outside work.</p>
+          </div>
+        </div>
+        <div class="hobby hobby--food">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="60" cy="60" r="52"></circle>
+            <path d="M60 8v104M15 34l90 52M15 86l90-52"></path>
+            <circle class="topping" cx="60" cy="34" r="6"></circle>
+            <circle class="topping" cx="38" cy="72" r="6"></circle>
+            <circle class="topping" cx="82" cy="72" r="6"></circle>
+          </svg>
+          <div>
+            <h3>Pizza and barbecues</h3>
+            <p>
+              I love cooking, especially making pizza from scratch and firing up the barbecue.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1197,9 +1225,43 @@ const costaPage = Object.keys(import.meta.glob('./work/costa.astro')).length > 0
     fill: var(--color-coral);
   }
 
+  .hobby--dogs {
+    background: var(--color-surface);
+    color: var(--color-deep);
+  }
+
+  .hobby--dogs svg {
+    stroke: var(--color-teal);
+  }
+
+  .hobby--food {
+    background: var(--color-sand);
+    color: var(--color-deep);
+  }
+
+  .hobby--food svg {
+    stroke: var(--color-coral-strong);
+  }
+
+  .hobby--food .topping {
+    fill: var(--color-coral);
+    stroke: none;
+  }
+
   @media (min-width: 60rem) {
+    /* A wide card and a narrow one per row, swapping sides on the second row. */
     .outside {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .hobby--dive,
+    .hobby--food {
+      grid-column: span 3;
+    }
+
+    .hobby--archery,
+    .hobby--dogs {
+      grid-column: span 2;
     }
 
     .hobby {
