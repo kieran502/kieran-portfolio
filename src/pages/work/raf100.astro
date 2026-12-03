@@ -7,9 +7,9 @@ import { getImage, Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
 import palaceImage from '../../content/projects/raf100/flypast-palace.jpg';
+import palaceHero from '../../content/projects/raf100/hero-palace-illustration.png';
 import recentImage from '../../content/projects/raf100/screen-recent-flypasts.jpg';
 import redArrowsImage from '../../content/projects/raf100/screen-red-arrows.jpg';
-import collectedImage from '../../content/projects/raf100/screen-collected.jpg';
 import typhoonImage from '../../content/projects/raf100/screen-typhoon-collected.jpg';
 import dashboardImage from '../../content/projects/raf100/screen-dashboard.jpg';
 import collectionImage from '../../content/projects/raf100/screen-collection.jpg';
@@ -79,12 +79,11 @@ const customSteps = [
 
 <IllustratedCaseStudy
   project={project}
-  image={collectedImage}
-  imageAlt="The RAF100 app in augmented reality, headed “London RAF100 Flypast: Centenary Formation plus Red Arrows”. Eurofighter Typhoons fly over real trees, and a targeting circle reads “Eurofighter Typhoon FGR4 Collected”."
-  portrait
+  image={palaceHero}
+  imageAlt="Illustration of a phone showing historic RAF aircraft flying over Buckingham Palace in augmented reality."
   problemHeading="The idea"
   role="I led the project and managed delivery day to day at Harmony. I produced the flypast and aircraft capture experiences myself and worked on the app’s interface."
-  caption="The London centenary formation flying over trees, seen through the app."
+  caption="Illustration of the RAF100 AR Flypast app at Buckingham Palace, based on Harmony’s promotional artwork."
 >
   <Fragment slot="problem">
     <p>
@@ -405,11 +404,6 @@ const customSteps = [
     background: var(--color-coral-strong);
     color: #fff;
     font-size: 0.9375rem;
-  }
-
-  /* The hero text is long, so the phone screen is shown larger than the shared default. */
-  :global(.story .hero-media--portrait) {
-    width: min(100%, 25rem);
   }
 
   /* ---- Palace still beside the flypast copy ---- */
