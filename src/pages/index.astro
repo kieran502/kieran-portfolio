@@ -20,7 +20,6 @@ const headshot = Object.values(
 )[0]?.default;
 
 const projects = await getProjects();
-const featuredProjects = projects.filter((project) => project.data.featured);
 
 // Showcase: three projects that each tell a different part of the story. Visitors switch
 // between them; each shows one large image, what I did and a link to the case study.
@@ -73,17 +72,24 @@ const showcase = (
 const recentArticles = (await getArticles()).filter((article) => !article.data.draft).slice(0, 3);
 const writingTopics = ['Technology leadership', 'Product delivery', 'Practical AI adoption'];
 
-// Outcome figures are pulled from featured projects, so they always carry their context.
-// Only verified figures appear: the strip sizes itself to however many there are.
-const projectStats = featuredProjects.flatMap((project) =>
-  project.data.stats.map((stat) => ({
-    value: stat.value,
-    label: stat.label,
-    context: stat.context,
-    href: project.data.caseStudyReady ? projectUrl(project) : undefined,
-    linkLabel: `Read the ${project.data.title} case study`,
-  })),
-);
+// Selected figures and wording from the corresponding case studies.
+const projectStats = [
+  {
+    id: 'mardles',
+    value: '1 million+',
+    label: 'units sold across the Mardles product range',
+    context: 'I worked on the augmented reality platform throughout the life of the range.',
+  },
+  {
+    id: 'ignyte',
+    value: '20+',
+    label: 'countries reached by some Ignyte client deployments',
+    context: 'I conceived and led the configurable learning platform for pharmaceutical teams.',
+  },
+].flatMap(({ id, ...stat }) => {
+  const project = projects.find((entry) => entry.id === id && entry.data.caseStudyReady);
+  return project ? [{ ...stat, href: projectUrl(project), linkLabel: `Read about ${project.data.title}` }] : [];
+});
 
 const [featuredResource] = plannedResources;
 const formatLabels = { interactive: 'Interactive tool', pdf: 'PDF download' };
@@ -267,11 +273,26 @@ const stepIcons = [
       <div class="impact-stats">
         <StatItem
           inverse
+          countUp
           value="15+ years"
           label="of digital product and technology delivery experience"
           context="Leading products and multidisciplinary teams for organisations in healthcare, education, aviation, consumer products and enterprise."
         />
-        {projectStats.map((stat) => <StatItem inverse {...stat} />)}
+        <StatItem
+          inverse
+          countUp
+          value="300+"
+          label="projects"
+          context="Work spanning digital products, platforms and interactive experiences."
+        />
+        <StatItem
+          inverse
+          countUp
+          value="£5m+"
+          label="in project value"
+          context="Across projects I managed or oversaw."
+        />
+        {projectStats.map((stat) => <StatItem inverse countUp {...stat} />)}
       </div>
     </div>
   </section>
@@ -856,13 +877,11 @@ const stepIcons = [
 
   .impact-inner {
     display: grid;
-    align-items: center;
     gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
     padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem);
   }
 
   .impact h2 {
-    max-width: 14rem;
     color: #fff;
     font-size: clamp(2rem, 1.6rem + 1.8vw, 2.875rem);
   }
@@ -874,18 +893,20 @@ const stepIcons = [
 
   @media (min-width: 40rem) {
     .impact-stats {
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 64rem) {
-    .impact-inner {
-      grid-template-columns: auto minmax(0, 1fr);
+  @media (min-width: 75rem) {
+    .impact-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   .impact :global(.stat .value) {
+    font-size: clamp(2.25rem, 1.65rem + 1.5vw, 3.25rem);
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
 
   .impact :global(.stat) {
@@ -1119,6 +1140,43 @@ const stepIcons = [
 </style>
 
 <script>
+  const impactCounters = document.querySelectorAll<HTMLElement>('.impact [data-count-up]');
+  if ('IntersectionObserver' in window) {
+    const countObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const counter = entry.target;
+        countObserver.unobserve(counter);
+        if (document.documentElement.dataset.motion !== 'on') continue;
+
+        const finalValue = counter.textContent ?? '';
+        const match = /^(£?)(\d+)(.*)$/.exec(finalValue);
+        if (!match) continue;
+        const [, prefix, number, suffix] = match;
+        const target = Number(number);
+        const decimals = target === 1 ? 1 : 0;
+        const start = performance.now();
+        const duration = 600;
+
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          if (progress >= 1 || document.documentElement.dataset.motion !== 'on') {
+            counter.textContent = finalValue;
+            return;
+          }
+          const eased = 1 - (1 - progress) ** 3;
+          const scale = 10 ** decimals;
+          const current = Math.floor(target * eased * scale) / scale;
+          counter.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.5 });
+
+    impactCounters.forEach((counter) => countObserver.observe(counter));
+  }
+
   // Featured-work showcase: tabs for the three projects. Arrow keys, Home and End move between
   // them (and select), as with standard tabs. The image and text change in place.
   const showcase = document.querySelector<HTMLElement>('[data-showcase]');

@@ -8,14 +8,22 @@ interface Props {
   linkLabel?: string;
   /** For use on the deep teal background. */
   inverse?: boolean;
+  countUp?: boolean;
 }
 
-const { value, label, context, href, linkLabel, inverse = false } = Astro.props;
+const { value, label, context, href, linkLabel, inverse = false, countUp = false } = Astro.props;
 ---
 
 <div class:list={['stat', { 'stat--inverse': inverse }]}>
   <p class="figure">
-    <span class="value">{value}</span>
+    <span class="value">
+      {countUp ? (
+        <>
+          <span class="sr-only">{value}</span>
+          <span aria-hidden="true" data-count-up>{value}</span>
+        </>
+      ) : value}
+    </span>
     <span class="label">{label}</span>
   </p>
   <p class="context">{context}</p>
