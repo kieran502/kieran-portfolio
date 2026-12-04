@@ -42,6 +42,8 @@ const {
 } = Astro.props;
 const { data } = project;
 const hasLead = Astro.slots.has('lead');
+// A page can pass its own `hero` slot to replace the standard title, text and image layout.
+const hasCustomHero = Astro.slots.has('hero');
 const image = pageImage ?? getHeroImage(project);
 if (!image) throw new Error(`${project.id}: hero image not found in the project folder.`);
 
@@ -70,6 +72,8 @@ const related = (await getEntries(data.relatedProjects)).filter(
           With a `lead` slot, the text splits in two so that on phones the image comes straight
           after the short opening, before the project context and role.
         */}
+        {hasCustomHero && <slot name="hero" />}
+        {!hasCustomHero && (
         <div class:list={['hero-grid', { 'hero-grid--lead': hasLead }]}>
           <div class="hero-top">
             <h1>{data.title}</h1>
@@ -132,6 +136,7 @@ const related = (await getEntries(data.relatedProjects)).filter(
             )
           }
         </div>
+        )}
       </div>
     </header>
 
