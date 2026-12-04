@@ -35,12 +35,16 @@ const related = (await getEntries(data.relatedProjects)).filter(
   (entry) => import.meta.env.DEV || !entry.data.draft,
 );
 
-// Videos saved in a project's folder are published as files and shown in a player.
-const videoFiles = import.meta.glob<string>('/src/content/projects/**/*.{mp4,webm}', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-});
+// Videos saved in a project's folder are published as files and shown in a player. Draft
+// folders are left out so their videos never reach a production build.
+const videoFiles = import.meta.glob<string>(
+  ['/src/content/projects/**/*.{mp4,webm}', '!/src/content/projects/draft-*/**'],
+  {
+    query: '?url',
+    import: 'default',
+    eager: true,
+  },
+);
 const videoSrc = data.video?.file
   ? videoFiles[`/src/content/projects/${project.id}/${data.video.file}`]
   : undefined;

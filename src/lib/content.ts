@@ -28,12 +28,30 @@ export async function getArticles(): Promise<Article[]> {
  * or hero.webp in a project's folder is used without any setting in index.md.
  */
 const heroFiles = import.meta.glob<{ default: ImageMetadata }>(
-  '../content/projects/*/hero.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  [
+    '../content/projects/*/hero.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    '!../content/projects/draft-*/**',
+  ],
   { eager: true },
 );
 
+// Draft folders load their hero only under `astro dev`, so a production build never imports it.
+const draftHeroLoaders = import.meta.env.DEV
+  ? import.meta.glob<{ default: ImageMetadata }>(
+      '../content/projects/draft-*/hero.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    )
+  : {};
+const draftHeroFiles = Object.fromEntries(
+  await Promise.all(
+    Object.entries(draftHeroLoaders).map(async ([path, load]) => [path, await load()] as const),
+  ),
+);
+
 const heroByProject = new Map<string, ImageMetadata>(
-  Object.entries(heroFiles).map(([path, module]) => [path.split('/').at(-2) ?? '', module.default]),
+  Object.entries({ ...heroFiles, ...draftHeroFiles }).map(([path, module]) => [
+    path.split('/').at(-2) ?? '',
+    module.default,
+  ]),
 );
 
 /** A project's hero image: an explicit `heroImage` in index.md wins, otherwise the hero.* file. */
