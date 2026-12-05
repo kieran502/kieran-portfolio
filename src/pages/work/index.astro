@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { SECTORS, CAPABILITIES } from '../../content.config';
 import { getProjects } from '../../lib/content';
+import portfolioDrafts from '../../content/portfolio-drafts.json';
 
 // One collection, every card the same size. Default order: projects with a full write-up
 // first (featured ones leading, as on the homepage), then the rest.
@@ -31,6 +32,24 @@ const groups = [
   sansHeadings
 >
   <div class="container">
+    <section data-draft-view hidden aria-labelledby="draft-heading">
+      <header class="intro">
+        <div>
+          <h1 id="draft-heading">Portfolio drafts</h1>
+          <a href="?">Back to selected work</a>
+        </div>
+        <p>{portfolioDrafts.length} projects in progress</p>
+      </header>
+      <ul class="grid" role="list">
+        {portfolioDrafts.map(({ title, summary }) => (
+          <li>
+            <h2>{title}</h2>
+            <p>{summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <div data-published-work>
     <header class="intro">
       <div>
         <p class="eyebrow">Work</p>
@@ -88,10 +107,21 @@ const groups = [
       No projects match both filters.
       <button type="button" class="reset" data-filter-reset>Clear filters</button>
     </p>
+    </div>
   </div>
 </BaseLayout>
 
 <script>
+  if (new URLSearchParams(location.search).get('drafts') === '1') {
+    document.querySelector<HTMLElement>('[data-draft-view]')?.removeAttribute('hidden');
+    document.querySelector<HTMLElement>('[data-published-work]')?.setAttribute('hidden', '');
+    document.title = 'Portfolio drafts | Kieran Sawyer';
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, nofollow';
+    document.head.append(robots);
+  }
+
   const root = document.querySelector<HTMLElement>('[data-filter-root]');
 
   if (root) {
@@ -103,7 +133,7 @@ const groups = [
     const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
     const reset = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
 
-    // The selection lives in the address (?sector=…&capability=…), so Back from a case study,
+    // The selection lives in the address (?sector=.&capability=.), so Back from a case study,
     // a reload or a shared link shows the same results.
     const params = new URLSearchParams(location.search);
     for (const group of Object.keys(state)) {
@@ -347,3 +377,4 @@ const groups = [
     cursor: pointer;
   }
 </style>
+
