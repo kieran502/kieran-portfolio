@@ -14,11 +14,13 @@ const client = new Client(60_000);
 try {
   await client.access({ host, user, password, secure: true });
   // The dedicated cPanel account must be rooted at the live domain's document root.
-  await client.cd('/');
   const existing = await client.list();
   const filenames = new Set(existing.map((entry) => entry.name));
-  if (filenames.has('.kieran-portfolio-review') || !filenames.has('index.html')) {
-    throw new Error('The FTPS account must point to the existing live portfolio folder.');
+  if (filenames.has('.kieran-portfolio-review')) {
+    throw new Error('The FTP login folder contains the review site marker.');
+  }
+  if (!filenames.has('index.html')) {
+    throw new Error('The FTP login folder has no index.html.');
   }
 
   let homepage = '';
@@ -41,4 +43,5 @@ try {
 } finally {
   client.close();
 }
+
 
