@@ -1,177 +1,221 @@
 [
   {
+    "id": "360-web-tours",
     "title": "360 Web Tours in VR",
     "summary": "Interactive 360\u00b0 web tours that combine high-resolution 360 photography or video with CGI content, explored in a browser or a VR headset."
   },
   {
+    "id": "allergan",
     "title": "Allergan",
     "summary": "An augmented reality medical training app that demonstrated BOTOX injection procedures for migraine and facial treatments on a 3D head, with voice-over and skin, nerve and muscle views."
   },
   {
+    "id": "andersen-ev",
     "title": "Andersen EV charge points",
     "summary": "A WebXR viewer on Andersen EV\u2019s website that let customers customise the A3 charger and see it in augmented reality, following an earlier A2 project."
   },
   {
+    "id": "anglian-water",
     "title": "Anglian Water",
     "summary": "An augmented reality \u201cwishing well\u201d, made with Artisan Creative, that told Anglian Water\u2019s water stewardship story through explanations, field data, videos and illustrations."
   },
   {
+    "id": "ar-infrastructure",
     "title": "AR infrastructure visualisation for field teams",
     "summary": "An augmented reality app for a government client that let authorised utility and roadworks teams see underground pipes, cables and service routes before starting work."
   },
   {
+    "id": "bp",
     "title": "BP",
     "summary": "An augmented and virtual reality app, made with Designworks, that showed how three new BP processes would look and operate, triggered by custom-made models."
   },
   {
+    "id": "brittany-ferries",
     "title": "Brittany Ferries",
     "summary": "An onboard virtual reality experience for Brittany Ferries passengers, showing the underwater world beneath the ships."
   },
   {
+    "id": "carlton-books",
     "title": "Carlton Books",
     "summary": "Augmented reality for Carlton Books\u2019 Digital Magic series, letting readers explore the solar system and deep space from the page."
   },
   {
+    "id": "case-station",
     "title": "Case Station",
     "summary": "Augmented reality product previews for custom phone case designer Case Station, so customers could see a case before buying it."
   },
   {
+    "id": "cbbc-technobabble",
     "title": "CBBC: Technobabble",
     "summary": "A live augmented reality demonstration for CBBC\u2019s Technobabble that projected the presenter into an AR environment as virtual avatars, using a depth camera."
   },
   {
+    "id": "centrica-webxr",
     "title": "Centrica Business Solutions WebXR",
     "summary": "A browser-based WebXR experience that let prospective clients explore Centrica Business Solutions\u2019 range of sustainable energy services."
   },
   {
+    "id": "craftis",
     "title": "Craftis",
     "summary": "An augmented reality colouring app in which QR codes triggered activities that brought children\u2019s colouring to life with animation and sound."
   },
   {
+    "id": "crosscountry-journeymaker",
     "title": "CrossCountry Journeymaker",
     "summary": "An app for CrossCountry Trains with augmented reality activities, games, colouring and facts about places along the route, to entertain and teach young travellers."
   },
   {
+    "id": "crytek-film-engine",
     "title": "Crytek: Film Engine",
     "summary": "An augmented reality poster campaign for the launch of Crytek\u2019s Film Engine, in which a 3D robot emerged from the logo when the poster was scanned."
   },
   {
+    "id": "cummins",
     "title": "Cummins",
     "summary": "A product launch and sales app, made with creative partner Artisan, that let users visualise, compare and explore Cummins products in augmented reality."
   },
   {
+    "id": "dan-leno",
     "title": "Dan Leno",
     "summary": "A digital performance by the Victorian entertainer Dan Leno, recreated from wax recordings of his act, an actor\u2019s motion capture and lip-syncing software."
   },
   {
+    "id": "delta-air-lines",
     "title": "Delta Air Lines",
     "summary": "An event virtual reality experience that simulated first-class travel, with custom seating and interactive touches such as a virtual cookie."
   },
   {
+    "id": "discovar",
     "title": "DiscovAR 4D colouring books",
     "summary": "Four interactive colouring books, made with Alive Lab, whose app projected children\u2019s colouring onto 3D scenes with a personalised alien explorer and facts about the natural world."
   },
   {
+    "id": "discover-shuttleworth",
     "title": "Discover Shuttleworth",
     "summary": "An augmented reality app for the Shuttleworth Collection, with 12 interactive stations where a motion-captured guide told the story of flight."
   },
   {
+    "id": "evonic-fires",
     "title": "Evonic Fires",
     "summary": "An app-free WebXR tool that helped sales teams show customers Evonic\u2019s electric fires, colours and surrounds, animated as if lit, in their own homes."
   },
   {
+    "id": "ferinject",
     "title": "Ferinject mixed reality experience",
     "summary": "A three-stage mixed reality event experience that explained Ferinject\u2019s science, from a 3D augmented reality introduction to a virtual reality view of controlled iron delivery."
   },
   {
+    "id": "fred-perry",
     "title": "Fred Perry",
     "summary": "A Spark AR portal on Facebook that took Fred Perry\u2019s followers onto the brand\u2019s black and gold tennis courts, with personalised tennis balls and a selfie mode."
   },
   {
+    "id": "gsk",
     "title": "GlaxoSmithKline",
     "summary": "A packaging-activated app, made with Parker Williams, for a GSK range of nutritional proteins, showing product information, comparisons and advice in one place."
   },
   {
+    "id": "grenade",
     "title": "Grenade app challenge",
     "summary": "An augmented reality fitness challenge in which motion-captured 3D fitness professionals demonstrated ten exercises for users to try to beat."
   },
   {
+    "id": "hdf5-data-visualisation",
     "title": "HDF5 data visualisation tool",
     "summary": "A Unity WebGL tool that turned uploaded HDF5 datasets into 3D models in real time, with key values shown through vertex colouring."
   },
   {
+    "id": "high-chelmer",
     "title": "High Chelmer: Fashion Download",
     "summary": "A one-off shopping centre event that combined an app with live presenters, so shoppers could try on clothes while watching a virtual catwalk."
   },
   {
+    "id": "fife-footsteps-of-kings",
     "title": "In the Footsteps of Kings",
     "summary": "A county-wide augmented reality trail for Fife\u2019s tourism board, made with AliveLab, in which Jess the Jester led families through the region\u2019s history with games and puzzles."
   },
   {
+    "id": "invisible-worlds",
     "title": "Invisible Worlds",
     "summary": "A geolocation app for walkers at Alderley Edge, made in partnership with the University of Lincoln, that revealed hidden content along the route."
   },
   {
+    "id": "jaguar-land-rover",
     "title": "Jaguar Land Rover",
     "summary": "An augmented reality app for Jaguar Land Rover\u2019s technician recruitment campaign that let apprentices customise a car, look under the bonnet and share the result."
   },
   {
+    "id": "knebworth-house",
     "title": "Knebworth House",
     "summary": "A virtual reality experience to engage visitors with the history of Knebworth House and promote the reopening of its Watchman\u2019s Tower."
   },
   {
+    "id": "mablethorpe-histories",
     "title": "Mablethorpe Histories",
     "summary": "An augmented reality and geolocation history hunt for visitors to Mablethorpe, made with the University of Lincoln, with a map to follow and characters to collect."
   },
   {
+    "id": "millennium-mats",
     "title": "Millennium Mats",
     "summary": "An augmented reality tool that let businesses preview their own branding on floor mats at real-world scale before ordering."
   },
   {
+    "id": "mymall",
     "title": "MyMall",
     "summary": "A Christmas shopping experience created for JLL in 2015 to draw shoppers into physical shopping centres with interactive, location-based features."
   },
   {
+    "id": "nissan-part-e-van",
     "title": "Nissan Part-e van",
     "summary": "An interactive augmented reality feature on the screens of Nissan\u2019s electric party van, delivered with the agency L3 in five weeks for its launch."
   },
   {
+    "id": "party-masks",
     "title": "Party Masks",
     "summary": "An augmented reality selfie app with twenty animated characters to try on, record and share."
   },
   {
+    "id": "rigby-and-rigby",
     "title": "Rigby and Rigby",
     "summary": "An architectural augmented reality app for viewing a proposed development before construction, with information points that open full CGI renders. It later grew into a 360\u00b0 property viewer."
   },
   {
+    "id": "sealed-air-intellicare",
     "title": "Sealed Air: Intellicare",
     "summary": "An augmented reality product-recognition training platform for Sealed Air (Diversey Care) products, designed to cut the cost of supporting them."
   },
   {
+    "id": "slendertone",
     "title": "Slendertone Connect Abs launch",
     "summary": "A global product launch in which ambassador Alex Crockford appeared in a mixed reality virtual gym on Samsung Gear VR headsets, delivered in four weeks."
   },
   {
+    "id": "sumitomo-demag",
     "title": "Sumitomo Demag",
     "summary": "A smartphone augmented reality app that let Sumitomo Demag show its large manufacturing machines to clients without moving them."
   },
   {
+    "id": "synthetic-dataset-generation",
     "title": "Synthetic dataset generation tool",
     "summary": "A Unity tool that generated large sets of synthetic images of at-home finger-prick blood test kits, to train image recognition systems."
   },
   {
+    "id": "brain-on-hololens",
     "title": "The Brain on HoloLens",
     "summary": "An augmented reality anatomy app for HoloLens showing the human head from skin to brain, with a VR mode that shows how neurons work."
   },
   {
+    "id": "unseen",
     "title": "Unseen",
     "summary": "A series of immersive 360\u00b0 films made with the modern slavery charity Unseen, to educate the public about modern slavery."
   },
   {
+    "id": "zen",
     "title": "Zen",
     "summary": "A calming virtual reality experience that built on Harmony\u2019s earlier work with 3D sound and motion chairs."
   },
   {
+    "id": "zoggs",
     "title": "Zoggs AR virtual try-on",
     "summary": "A cross-platform augmented reality try-on for Zoggs\u2019 Predator and Predator Flex goggles, delivered as a mobile app and in the browser."
   }
