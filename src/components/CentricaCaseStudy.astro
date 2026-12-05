@@ -1,0 +1,185 @@
+---
+const technologies = [
+  { id: 'solar', title: 'Commercial solar', question: 'Where could it fit?', text: 'Putting solar panels on the roof of a recognisable site gives the product a setting. The visitor can select the label to explore the solution in more detail.', view: 'Rooftop generation', image: 'large-organisation.jpg' },
+  { id: 'heat', title: 'Heat pumps', question: 'What would change on site?', text: 'The scene places heating equipment alongside the buildings it serves. A camera move brings the visitor closer before the information panel explains the technology.', view: 'Heating the buildings', image: 'public-sector.jpg' },
+  { id: 'chp', title: 'Combined heat and power', question: 'How does this belong in the wider site?', text: 'CHP sits within the same environment as the other technologies. Visitors can explore it in context, then move back out to compare another solution.', view: 'Heat and electricity together', image: 'large-organisation.jpg' },
+  { id: 'storage', title: 'Battery storage', question: 'How do the parts connect?', text: 'Storage appears as part of the energy estate. The interactive labels provide a route into the detail without filling the whole scene with technical copy.', view: 'Managing energy on site', image: 'public-sector.jpg' },
+];
+const prompts = [
+  { title: 'My role and ownership', intro: 'Your contribution', prompt: 'What did you personally own? Add your involvement in the concept, technical direction, development, client conversations and delivery. Include the team size and who you worked with.' },
+  { title: 'The decisions behind the experience', intro: 'A concrete example', prompt: 'Which decision did you make that changed the result? For example, choosing the browser approach, organising the customer journeys, simplifying the model or handling mobile performance. What was the trade-off?' },
+  { title: 'Delivery and launch', intro: 'How it reached users', prompt: 'Add the project dates, approximate delivery time, where the experience was used and how it was launched. Explain any changes in the 2024 update and your role in ongoing support.' },
+  { title: 'Results and lessons', intro: 'What happened afterwards', prompt: 'Add any usage figures, client feedback, sales-team response or repeat work that you can evidence. What did you learn, and what would you do differently? A specific qualitative result is useful too.' },
+];
+---
+<div class="centrica-case">
+  <div class="case-top">
+    <a href="?drafts=1">← All portfolio drafts</a>
+    <span class="draft-label">Draft case study · Your details to add</span>
+  </div>
+
+  <header class="case-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Centrica Business Solutions · Interactive 3D</p>
+      <h1>Making energy solutions easier to explore.</h1>
+      <p class="hero-lede">A browser-based experience that puts sustainable energy technology into the places businesses recognise.</p>
+      <p>Prospective clients could explore Centrica’s services in a 3D site, select a technology and find out how it could fit into their energy plans.</p>
+      <a class="primary-link" href="#centrica-demo">Try the original experience <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="hero-visual">
+      <img src="../demos/centrica/large-organisation.jpg" alt="The original Centrica 3D industrial site with labelled energy technologies." width="1400" height="850" loading="lazy" />
+      <figcaption>The original experience, restored from the archived project files.</figcaption>
+    </figure>
+  </header>
+
+  <nav class="case-nav" aria-label="Centrica case study sections">
+    <a href="#centrica-challenge">The challenge</a>
+    <a href="#centrica-demo">Live demo</a>
+    <a href="#centrica-design">Explore the approach</a>
+    <a href="#centrica-contribution">My contribution</a>
+  </nav>
+
+  <section class="case-section challenge" id="centrica-challenge">
+    <div><p class="eyebrow">The challenge</p><h2>A broad offer.<br />A practical question.</h2></div>
+    <div class="challenge-copy">
+      <p class="question">“What could this look like at a site like ours?”</p>
+      <p>Centrica’s services span generation, heating, storage and energy management. A prospective client needs to understand where those technologies fit and which ones are worth a closer look.</p>
+      <p>The experience gives that conversation a visual starting point. Visitors explore a setting, choose an area of interest and open the supporting information when they need it.</p>
+    </div>
+  </section>
+
+  <section class="demo-section" id="centrica-demo" aria-labelledby="centrica-demo-heading">
+    <div class="section-heading">
+      <div><p class="eyebrow">Try it for yourself</p><h2 id="centrica-demo-heading">Explore the original 3D site.</h2></div>
+      <p>Choose Large Organisation or Public Sector, then select a label to move closer and open the solution details.</p>
+    </div>
+    <div class="demo-stage">
+      <div class="demo-cover" data-centrica-cover>
+        <img src="../demos/centrica/public-sector.jpg" alt="Preview of the Centrica public sector scene." width="1400" height="850" loading="lazy" />
+        <div class="launch-panel">
+          <h3>See the project in action</h3>
+          <p>The 3D scene loads when you launch it.</p>
+          <button class="primary-link" type="button" data-centrica-launch>Launch interactive demo <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div data-centrica-frame></div>
+    </div>
+    <div class="demo-footer">
+      <p>Archived project demonstration. The product information reflects the original experience.</p>
+      <a href="../demos/centrica/" target="_blank" rel="noopener" data-centrica-demo-url>Open demo in a new tab ↗</a>
+    </div>
+    <noscript><p>Open the demo in a new tab to explore it. The 3D experience requires JavaScript.</p></noscript>
+  </section>
+
+  <section class="case-section design-section" id="centrica-design">
+    <div class="section-heading">
+      <div><p class="eyebrow">Explore the approach</p><h2>Give the technology a setting.</h2></div>
+      <p>Select a technology to see how the experience makes it easier to explain.</p>
+    </div>
+    <div class="technology-buttons" role="group" aria-label="Choose an energy technology">
+      {technologies.map((item, index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`centrica-panel-${item.id}`} data-centrica-tech={item.id}>{item.title}</button>)}
+    </div>
+    {technologies.map((item, index) => (
+      <div class="technology-panel" id={`centrica-panel-${item.id}`} data-centrica-panel={item.id} hidden={index !== 0}>
+        <div class="technology-image"><img src={`../demos/centrica/${item.image}`} alt={`Centrica’s 3D site, showing the setting for ${item.title.toLowerCase()}.`} width="1400" height="850" loading="lazy" /></div>
+        <div class="technology-copy"><p class="eyebrow">{item.view}</p><h3>{item.question}</h3><p>{item.text}</p><a href="#centrica-demo">Explore it in the demo ↑</a></div>
+      </div>
+    ))}
+    <div class="design-notes">
+      <details><summary>A route into the detail</summary><p>The labels act as entry points. Selecting one moves the camera towards the equipment and opens a panel with an explanation, imagery and links to the relevant Centrica service.</p></details>
+      <details><summary>A setting for each audience</summary><p>The archived version includes Large Organisation and Public Sector views. Each starts with a different part of the site, with its own equipment labels and camera positions.</p></details>
+      <details><summary>Delivered through the browser</summary><p>The experience combines a 3D model with familiar web controls. The restored demo can be opened directly from this page, with all its scene files served alongside the portfolio.</p></details>
+    </div>
+  </section>
+
+  <section class="case-section contribution-section" id="centrica-contribution">
+    <div><p class="eyebrow">My contribution</p><h2>The story behind the build.</h2><p class="contribution-intro">The sections below are ready for your project details. They will become the account of what you led, the choices you made and what happened after launch.</p></div>
+    <div class="prompt-list">
+      {prompts.map((item,index) => <details class="info-prompt" open={index === 0}><summary><span>{item.title}</span><span class="needed">Kieran to add</span></summary><div class="prompt-content"><p class="eyebrow">{item.intro}</p><p>{item.prompt}</p></div></details>)}
+    </div>
+  </section>
+
+  <aside class="next-project">
+    <div><p class="eyebrow">More of my work</p><h2>Technology with a practical job to do.</h2></div>
+    <a href="costa/">Costa Express <span>Helping store teams resolve machine faults ↗</span></a>
+    <a href="ignyte/">Ignyte <span>Building and running a learning platform ↗</span></a>
+  </aside>
+</div>
+
+<script>
+  const demoLink = document.querySelector<HTMLAnchorElement>('[data-centrica-demo-url]');
+  const launch = document.querySelector<HTMLButtonElement>('[data-centrica-launch]');
+  launch?.addEventListener('click', () => {
+    if (!demoLink) return;
+    const frame = document.createElement('iframe');
+    frame.src = demoLink.href;
+    frame.title = 'Centrica Business Solutions interactive 3D demonstration';
+    frame.allow = 'fullscreen; xr-spatial-tracking';
+    frame.setAttribute('allowfullscreen', '');
+    frame.style.cssText = 'display:block;width:100%;height:680px;max-height:80dvh;min-height:480px;border:0;background:#f5f6f5';
+    document.querySelector('[data-centrica-frame]')?.replaceChildren(frame);
+    document.querySelector<HTMLElement>('[data-centrica-cover]')?.setAttribute('hidden', '');
+    frame.focus();
+  });
+  const technologyButtons = document.querySelectorAll<HTMLButtonElement>('[data-centrica-tech]');
+  technologyButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      technologyButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll<HTMLElement>('[data-centrica-panel]').forEach(panel => {
+        panel.hidden = panel.dataset.centricaPanel !== button.dataset.centricaTech;
+      });
+    });
+  });
+</script>
+
+<style>
+  .centrica-case{--case-teal:#087779;--case-ink:#163a3b;--case-coral:#e86b55;--case-pale:#eaf2ed;max-width:1280px;margin:0 auto;padding:24px 0 70px;color:#243b3b}
+  .centrica-case [hidden]{display:none!important}
+  .case-top{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:.85rem;margin-bottom:35px}
+  .case-top a{color:var(--case-teal)}.draft-label{border:1px solid #d7c2a3;border-radius:8px;padding:6px 12px;background:#fbf3e4}
+  .case-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+  .eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--case-teal);margin:0 0 14px}
+  h1,h2,h3{font-family:'Figtree Variable',sans-serif;letter-spacing:-.04em;line-height:1.08;color:var(--case-ink);text-wrap:balance}
+  h1{font-size:clamp(2.8rem,5.3vw,4.7rem);margin:0 0 24px;max-width:12ch}
+  h2{font-size:clamp(2rem,3.4vw,3.15rem);margin:0 0 22px}
+  h3{font-size:1.65rem;margin:0 0 18px}
+  p{line-height:1.65}.hero-lede{font-size:1.3rem;line-height:1.45;max-width:36ch}.hero-copy>p:not(.eyebrow){max-width:48ch}
+  .primary-link{display:inline-flex;gap:22px;justify-content:space-between;align-items:center;border:0;border-radius:10px;background:var(--case-teal);color:white;padding:15px 21px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+  .primary-link:hover{background:#075d5e}.hero-copy .primary-link{margin-top:12px}
+  .hero-visual{margin:0;transform:rotate(1.5deg);background:var(--case-pale);border:1px solid #cdded6;border-radius:24px;overflow:hidden;padding:20px 0 0}
+  .hero-visual img{display:block;width:100%;height:auto;aspect-ratio:1.3;object-fit:cover;object-position:center}
+  figcaption{font-size:.8rem;line-height:1.5;padding:16px 22px}
+  .case-nav{display:flex;flex-wrap:wrap;gap:10px 28px;border-block:1px solid #cad7d1;margin:48px 0 0;padding:19px 0}
+  .case-nav a{color:var(--case-ink);font-weight:650;font-size:.95rem;text-decoration:none}.case-nav a:hover{text-decoration:underline}
+  .case-section{padding:72px 0;scroll-margin-top:90px}.challenge{display:grid;grid-template-columns:1fr 1.3fr;gap:64px}
+  .challenge-copy{max-width:66ch}.question{font-size:1.8rem;line-height:1.35;font-weight:600;letter-spacing:-.025em;margin-top:0;color:var(--case-teal)}
+  .demo-section{scroll-margin-top:90px;background:var(--case-pale);border-radius:24px;padding:36px}
+  .section-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:25px}
+  .section-heading>p{max-width:38ch;margin-bottom:22px}.section-heading h2{max-width:20ch}
+  .demo-stage{background:white;border:1px solid #c5d8d0;border-radius:16px;overflow:hidden}
+  .demo-cover{position:relative}.demo-cover>img{width:100%;height:auto;max-height:560px;object-fit:cover;display:block;filter:brightness(.92)}
+  .launch-panel{position:absolute;inset:auto 24px 24px;background:#fffef9;padding:22px 26px;border-radius:14px;width:fit-content;box-shadow:0 4px 25px #173a3b20}
+  .launch-panel h3{margin-bottom:6px}.launch-panel p{margin:0 0 16px}
+  .demo-footer{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:16px;font-size:.8rem}
+  .demo-footer p{max-width:65ch;margin:0}.demo-footer a{color:var(--case-teal);white-space:nowrap}
+  .technology-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .technology-buttons button{padding:11px 17px;border:1px solid #b5cbc1;border-radius:30px;background:transparent;color:var(--case-ink);font:inherit;font-weight:650;cursor:pointer}
+  .technology-buttons button[aria-pressed=true]{background:var(--case-teal);border-color:var(--case-teal);color:white}
+  .technology-panel{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid #d3dfd8;border-radius:20px;overflow:hidden;background:white}
+  .technology-image{background:#f1f4f1;display:flex;align-items:center}.technology-image img{width:100%;height:auto}
+  .technology-copy{padding:40px}.technology-copy h3{font-size:2rem}.technology-copy a{color:var(--case-teal)}
+  .design-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .design-notes details{padding:20px;background:#f0eee8;border-radius:12px}.design-notes summary{font-weight:700;cursor:pointer;line-height:1.4}.design-notes p{font-size:.95rem;margin-bottom:0}
+  .contribution-section{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;border-top:1px solid #cad7d1}
+  .contribution-intro{max-width:42ch}.prompt-list{display:grid;gap:14px;align-content:start}
+  .info-prompt{background:#fbf3e4;border:1px dashed #c4aa83;border-radius:14px;overflow:hidden}
+  .info-prompt summary{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:20px;cursor:pointer;font-weight:700}
+  .info-prompt summary::after{content:'+';font-size:1.3rem}.info-prompt[open] summary::after{content:'−'}
+  .needed{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;font-weight:500;margin-left:auto}
+  .prompt-content{padding:0 20px 10px}.prompt-content .eyebrow{color:#77542c;margin-bottom:8px}
+  .next-project{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px;border-top:1px solid #cad7d1;padding-top:40px;align-items:center}
+  .next-project h2{font-size:1.7rem}.next-project>a{border:1px solid #cad7d1;border-radius:12px;padding:24px;color:var(--case-teal);font-weight:700;text-decoration:none;font-size:1.2rem}.next-project span{display:block;font-size:.9rem;font-weight:400;margin-top:9px;line-height:1.5}
+  :is(a,button,summary):focus-visible{outline:3px solid var(--case-coral);outline-offset:5px}
+  @media(max-width:900px){.case-hero{grid-template-columns:1fr}.hero-visual{transform:none}.hero-visual img{aspect-ratio:1.8}.challenge,.contribution-section{gap:30px;grid-template-columns:1fr}.section-heading{display:block}.section-heading>p{max-width:65ch}.design-notes{grid-template-columns:1fr}.technology-panel{grid-template-columns:1fr}.next-project{grid-template-columns:1fr 1fr}.next-project>div{grid-column:1/-1}}
+  @media(max-width:560px){.case-top{display:block}.draft-label{display:inline-block;margin-top:18px}.case-section{padding:45px 0}.case-hero{gap:24px}h1{font-size:3rem}.demo-section{padding:22px 14px;margin-inline:-8px}.demo-cover>img{min-height:380px;object-fit:cover}.launch-panel{inset:auto 12px 12px;padding:18px}.launch-panel h3{font-size:1.4rem}.primary-link{font-size:.95rem}.demo-footer{display:block}.demo-footer a{display:inline-block;margin-top:12px}.technology-copy{padding:25px}.technology-buttons{gap:8px}.technology-buttons button{font-size:.85rem;padding:10px 13px}.info-prompt summary{flex-wrap:wrap;font-size:.95rem}.needed{margin-left:0}.next-project{grid-template-columns:1fr}.question{font-size:1.5rem}}
+</style>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Centrica interactive demo | Kieran Sawyer</title>
+<link rel="stylesheet" href="./centrica-3d.css"><link rel="stylesheet" href="./utilities.css"><link rel="stylesheet" href="./demo.css">
+<script>self.ModelViewerElement={dracoDecoderLocation:"./vendor/draco/"};</script>
+<script type="module" src="./vendor/model-viewer.min.js"></script></head><body>
+<p class="demo-note">Centrica Business Solutions · Portfolio demonstration of the archived experience</p>
+<div id="loading" role="status">Loading the 3D site…</div>
+<section class="mx-auto flex flex-col relative h-full"
+         id="model-viewer-container"
+         style="max-width: 1590px">
+    <div class="bg-gray-300" id="model-menu-container">
+        <ul class="flex justify-center mx-auto h-12" id="model-menu" style="max-width: 1000px">
+            <li class="w-1/3">
+                <button class="menu-item w-full text-center h-full bg-white px-1 invisible" data-field="30deg" data-orbit="163.9deg 75deg 75m"
+                        data-target="219m 5.41m -175m"
+                        id="large-organisation-menu"
+                        onclick="modelMenuSelect('large-organisation-menu')">
+                    <p>Large Organisation</p>
+                </button>
+            </li>
+            <li class="w-1/3">
+                <button class="menu-item w-full text-center h-full bg-gray-300 px-1 invisible" data-field="30deg" data-orbit="0deg 70deg 120m"
+                        data-target="155m 5m -10m"
+                        id="public-sector-menu"
+                        onclick="modelMenuSelect('public-sector-menu')">
+                    <p>Public Sector</p>
+                </button>
+            </li>
+
+        </ul>
+    </div>
+    <div class=" flex-1 h-full w-full">
+        <model-viewer loading="eager" aria-label="Centrica interactive energy site" autoplay camera-orbit="163.9deg 75deg 75m" camera-target="219m 5.41m -175m"
+                      class="h-full w-full"
+                      
+                      field-of-view="30deg"
+                      id="viewer"
+                      interpolation-decay="300"
+                      min-camera-orbit="auto auto 1cm"
+                      
+                      shadow-intensity="1"
+                      src="./assets/hydrogen_geometry.glb">
+            <button class="large-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark  py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 0m 0m" data-orbit="210deg 75deg 20m"
+                    data-position="200m 5.5m -170m"
+                    data-target="200m 3m -170m"
+                    id="large-organisation-chp"
+                    onclick="loadModule(1)"
+                    slot="hotspot-0"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Combined Heat &amp; Power &lpar;CHP&rpar;
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="large-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 0m 0m" data-orbit="120deg 0deg 20m"
+                    data-position="242m 12m -150m"
+                    data-target="220m 10m -150m"
+                    id="large-organisation-solar"
+                    onclick="loadModule(2)"
+                    slot="hotspot-1"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Commercial Solar Panels
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="large-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 0m 0m" data-orbit="120deg 60deg 15m"
+                    data-position="228m 1m -175m"
+                    data-target="227m 1m -175m"
+                    id="large-organisation-heat-pumps"
+                    onclick="loadModule(3)"
+                    slot="hotspot-2"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Heat Pumps
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="large-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 0m 0m" data-orbit="190deg 70deg 10m"
+                    data-position="210m -1m -177m"
+                    data-target="210m -1m -177m"
+                    id="large-organisation-operations"
+                    onclick="loadModule(4)"
+                    slot="hotspot-3"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Operations and Maintenance
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 0m 0m" data-orbit="172deg 100deg 20m"
+                    data-position="175m 15m -90m"
+                    data-target="165m 20m -90m"
+                    id="large-organisation-energy-supply"
+                    onclick="loadModule(5)"
+                    slot="hotspot-4"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Microgrids
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="5m 0m 10m" data-orbit="90deg 70deg 20m"
+                    data-position="202m 4.5m -21m"
+                    data-target="202m 5m -23m"
+                    id="public-sector-chp"
+                    onclick="loadModule(6)"
+                    slot="hotspot-5"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Combined Heat &amp; Power &lpar;CHP&rpar;
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 50m 5m" data-orbit="0deg 0deg 25m"
+                    data-position="150m 15.5m -35m"
+                    data-target="150m 15.5m -30m"
+                    id="public-sector-solar"
+                    onclick="loadModule(7)"
+                    slot="hotspot-6"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Commercial Solar Panels
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="-5m 0m 5m" data-orbit="270deg 45deg 10m"
+                    data-position="100m 3m -25m"
+                    data-target="100m 2m -25m"
+                    id="public-sector-heat-pumps"
+                    onclick="loadModule(8)"
+                    slot="hotspot-7"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Heat Pumps
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <div class="w-0 h-0 hotspot" data-normal="-1m 0m 10m"
+                 data-position="192m 0m -11m"
+                 slot="hotspot-8">
+                <button class="public-hotspot relative float-right w-max invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-orbit="00deg 75deg 5m"
+                        data-target="194m 0m -9m"
+                        id="public-sector-operations"
+                        onclick="loadModule(9)"
+                        style="font-family: fsjoey-regular,Arial,sans-serif;">
+                    Operations and Maintenance
+                    <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+                </button>
+            </div>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="0m 0m 10m" data-orbit="345deg 70deg 10m"
+                    data-position="101m 2m -5m"
+                    data-target="99m 0m -5m"
+                    id="public-sector-battery"
+                    onclick="loadModule(10)"
+                    slot="hotspot-9"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Battery Storage
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <div class="w-0 h-0 hotspot" data-normal="0m 0m 1m"
+                 data-position="148m -1m 25m"
+                 slot="hotspot-10">
+                <button class="public-hotspot relative float-right w-max invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-orbit="0deg 90deg 10m" data-target="149m -1m 25m"
+                        id="public-sector-vehicale-chargers"
+                        onclick="loadModule(11)"
+                        slot="hotspot-10"
+                        style="font-family: fsjoey-regular,Arial,sans-serif;">
+                    Electric Vehicle (EV) Chargers
+                    <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+                </button>
+            </div>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-normal="0m 0m 10m" data-orbit="0deg 30deg 11m" data-position="198m -3m 0m"
+                    data-target="197m 0m -1.5m"
+                    id="public-sector-neat-networks"
+                    onclick="loadModule(12)"
+                    slot="hotspot-11"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Heat Networks
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-normal="0m 0m 1m" data-orbit="310deg 90deg 10m" data-position="130m 13m -20m"
+                    data-target="130m 13m -20m"
+                    id="public-sector-energy-efficiency"
+                    onclick="loadModule(13)"
+                    slot="hotspot-12"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Energy Efficiency
+                <img alt="" class="h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="land-hotspot invisible hotspot bg-cbs-red-light text-cbs-white border-3 md:border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-normal="-10m 0m 1m" data-orbit="270deg 20deg 10m" data-position="70m 3m -150m"
+                    data-target="70m 3m -150m"
+                    id="landowner-solar"
+                    onclick="loadModule(15)"
+                    slot="hotspot-14"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Ground Mount Solar PV
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="land-hotspot invisible hotspot bg-cbs-red-light text-cbs-white border-3 md:border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-normal="-10m 0m 1m" data-orbit="230deg 90deg 10m" data-position="30m 1m -135m"
+                    data-target="30m 0m -137m"
+                    id="landowner-battery"
+                    onclick="loadModule(16)"
+                    slot="hotspot-15"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Battery Storage Assets
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <div class="w-0 h-0 hotspot" data-normal="-10m 0m 1m"
+                 data-position="32.5m 0.5m -149m"
+                 slot="hotspot-16">
+                <button class="land-hotspot relative float-right w-max invisible hotspot bg-cbs-red-light text-cbs-white border-3 md:border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark  py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-orbit="220deg 70deg 10m" data-target="32.5m 0.5m -149m"
+                        id="landowner-operations"
+                        onclick="loadModule(17)"
+                        style="font-family: fsjoey-regular,Arial,sans-serif;">
+                    Operations and Maintenance
+                    <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+                </button>
+            </div>
+            <button class="large-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark  py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="192m 8.5m -170m" data-orbit="210deg 70deg 20m"
+                    data-position="192m 8.5m -170m"
+                    data-target="192m 6m -175m"
+                    id="large-organisation-trigeneration"
+                    onclick="loadModule(18)"
+                    slot="hotspot-17"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Trigeneration
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="public-hotspot invisible hotspot bg-cbs-red-light text-cbs-white md:border-3 border-solid border-cbs-red hover:bg-cbs-red-dark hover:border-cbs-red-dark  py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6" data-field="30deg" data-normal="5m 0m 10m" data-orbit="90deg 70deg 20m"
+                    data-position="202m 7.5m -25m"
+                    data-target="202m 5m -25m"
+                    id="public-sector-trigeneration"
+                    onclick="loadModule(19)"
+                    slot="hotspot-18"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                Trigeneration
+                <img alt="" class="h-3 lg:h-6 inline" src="./assets/white_notail_arrow_cta.svg">
+            </button>
+            <button class="hidden bg-cbs-red-light text-cbs-white hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6 absolute top-40 right-1" data-field="30deg" data-orbit="46deg 75deg 120m"
+                    data-target="175m 0m -50m"
+                    id="public-sector-right"
+                    onclick="publicRight()"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                <img alt="" class="h-5" src="./assets/white_arrow.svg"/>
+            </button>
+            <button class="hidden bg-cbs-red-light text-cbs-white hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6 absolute top-40 left-1" data-field="30deg" data-orbit="300deg 75deg 120m"
+                    data-target="130m 0m -40m"
+                    id="public-sector-left"
+                    onclick="publicLeft()"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                <img alt="" class="h-5 rotate-180" src="./assets/white_arrow.svg"/>
+            </button>
+            <button class="hidden bg-cbs-red-light text-cbs-white hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6 absolute top-40 right-1 z-20" data-field="30deg" data-orbit="195deg 75deg 75m"
+                    data-target="200m 5.41m -175m"
+                    id="large-org-right"
+                    onclick="largOrgRight()"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                <img alt="" class="h-3 w-3" src="./assets/white_arrow.svg"/>
+            </button>
+            <button class="hidden bg-cbs-red-light text-cbs-white hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6 absolute top-40 left-1" data-field="30deg" data-orbit="50deg 82deg 85m"
+                    data-target="219m 5.41m -175m"
+                    id="large-org-left"
+                    onclick="largeOrgLeft()"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                <img alt="" class="h-3 w-3 rotate-180" src="./assets/white_arrow.svg"/>
+            </button>
+            <button class="hidden bg-cbs-red-light text-cbs-white hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6 absolute top-40 right-1 z-20" data-field="30deg" data-orbit="-105deg 85deg 150m"
+                    data-target="130m 0.0m -110m"
+                    id="land-right"
+                    onclick="landRight()"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                <img alt="" class="h-3 w-3" src="./assets/white_arrow.svg"/>
+            </button>
+            <button class="hidden bg-cbs-red-light text-cbs-white hover:bg-cbs-red-dark hover:border-cbs-red-dark py-1 px-2 rounded-full text-xs leading-3 lg:text-base lg:leading-6 absolute top-40 left-1" data-field="30deg" data-orbit="-112deg 85deg 150m"
+                    data-target="130m 0.0m -112m"
+                    id="land-left"
+                    onclick="landLeft()"
+                    style="font-family: fsjoey-regular,Arial,sans-serif;">
+                <img alt="" class="h-3 w-3 rotate-180" src="./assets/white_arrow.svg"/>
+            </button>
+            <div class="absolute top-1 left-1 z-50 max-w-sm sm:max-w-md overflow-hidden"
+                 style="">
+                <div class="hidden h-full border border-black bg-transparent grid overflow-hidden" id="module" role="dialog" aria-label="Energy solution details"
+                     style="grid-template-columns: 1fr; grid-template-rows: repeat(3, min-content) 1fr;">
+                    <div class="bg-white module-close-container flex w-full max-h-max">
+                        <button type="button" aria-label="Close solution details" class="block ml-auto cursor-pointer pt-3 pr-3 max-h-max" id="close"
+                             onclick="closeAndReset()">
+                            <img alt="" class="h-2" src="./assets/close.png">
+                        </button>
+                    </div>
+                    <div class="col-start-1 bg-white px-5 sm:px-10 after:content-[''] after:absolute after:bg-cbs-white after:rounded-full after:-z-10 relative after:absolute" id="module-content">
+                        <div class="block text-cbs-red font-family-medium overflow-hidden mb-1 md:mb-2 text-xl lg:text-2xl" id="module-header">
+                        </div>
+                        <div class="text-cbs-grey-xlight text-sm font-semibold" id="module-body">
+                        </div>
+                        <div class="flex justify-center">
+                            <a class="overflow-hidden group  inline-block bg-cbs-red-light text-cbs-white border-2 border-solid border-cbs-red hover:bg-cbs-white group-hover:text-cbs-red font-family-bold text-center rounded-xl text-sm xl:text-base lg:whitespace-nowrap my-3 pl-10 pr-9  menu-cta-btn" href="#" id="module-cta" target="_blank" rel="noopener noreferrer">
+                                View solution
+                            </a>
+                        </div>
+                    </div>
+                    <div class="z-30 mb-2 px-5 sm:px-10 col-start-1 row-start-3 w-full" id="support-services">
+                        <div class="text-cbs-red font-semibold text-lg">
+                            <p>Supporting Services</p>
+                        </div>
+                        <div id="supporting-body">
+                            <ul class="text-sm">
+                                <li class="leading-3.5 pb-1">
+                                    <a class="overflow-hidden group  inline-block"
+                                       href="https://www.centricabusinesssolutions.com/energy-solutions/financing" target="_blank" rel="noopener noreferrer">
+                                        <p>Financing</p>
+                                    </a>
+                                    <svg class="h-2 inline" viewBox="0 0 100 100">
+                                        <path class="arrow"
+                                              d="M 10,50 L 60,100 L 70,90 L 30,50  L 70,10 L 60,0 Z" transform="translate(100, 100) rotate(180) ">
+                                        </path>
+                                    </svg>
+                                </li>
+                                <li class="leading-3.5 pb-1">
+                                    <a class="overflow-hidden group inline-block"
+                                       href="https://www.centricabusinesssolutions.com/energy-solutions/net-zero-pathway-consultancy" target="_blank" rel="noopener noreferrer">
+                                        <p>Net Zero Consultancy</p>
+                                    </a>
+                                    <svg class="h-2 inline" viewBox="0 0 100 100">
+                                        <path class="arrow"
+                                              d="M 10,50 L 60,100 L 70,90 L 30,50  L 70,10 L 60,0 Z" transform="translate(100, 100) rotate(180) ">
+                                        </path>
+                                    </svg>
+                                </li>
+                                <li class="leading-3.5 pb-1 hide-on-microgrid">
+                                    <a class="overflow-hidden group inline-block"
+                                       href="https://www.centricabusinesssolutions.com/energy-solutions/energy-insights-solutions" target="_blank" rel="noopener noreferrer">
+                                        <p>Panoramic Power: Energy Intelligence Platform</p>
+                                    </a>
+                                    <svg class="h-2 inline" viewBox="0 0 100 100">
+                                        <path class="arrow"
+                                              d="M 10,50 L 60,100 L 70,90 L 30,50  L 70,10 L 60,0 Z" transform="translate(100, 100) rotate(180) ">
+                                        </path>
+                                    </svg>
+                                </li>
+                                <li class="leading-3.5 pb-1 hide-on-microgrid">
+                                    <a class="overflow-hidden group inline-block"
+                                       href="https://www.centricabusinesssolutions.com/energy-solutions/chp-units-combined-heat-and-power/biomethane-chp" target="_blank" rel="noopener noreferrer">
+                                        <p>Biomethane CHP</p>
+                                    </a>
+                                    <svg class="h-2 inline" viewBox="0 0 100 100">
+                                        <path class="arrow"
+                                              d="M 10,50 L 60,100 L 70,90 L 30,50  L 70,10 L 60,0 Z" transform="translate(100, 100) rotate(180) ">
+                                        </path>
+                                    </svg>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="-z-40 overflow-hidden relative bg-cbs-red col-start-1 row-start-3 row-end-5" id=model-image-container style="height:23rem;">
+                        <div class="overflow-hidden absolute w-full rounded-full bottom-5" id="images-outer">
+                            <div class="" id="images"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </model-viewer>
+    </div>
+</section>
+<p id="load-error" hidden>The 3D scene could not load. <button onclick="location.reload()">Try again</button></p>
+<script src="./model_viewer.js"></script><script src="./demo.js"></script>
+</body></html>
