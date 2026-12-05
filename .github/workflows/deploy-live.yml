@@ -1,0 +1,38 @@
+name: Deploy live portfolio
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload to kieran.sawyertech.uk (leave unchecked to test only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live-portfolio
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- --site https://kieran.sawyertech.uk
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+      - run: node scripts/deploy-live.mjs
+        env:
+          CPANEL_FTPS_HOST: ${{ secrets.CPANEL_FTPS_HOST }}
+          CPANEL_FTPS_USER: ${{ secrets.CPANEL_FTPS_USER }}
+          CPANEL_FTPS_PASSWORD: ${{ secrets.CPANEL_FTPS_PASSWORD }}
+          UPLOAD_LIVE_SITE: ${{ inputs.upload }}
+
