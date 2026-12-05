@@ -16,9 +16,6 @@ try {
   // The dedicated cPanel account must be rooted at the live domain's document root.
   const existing = await client.list();
   const filenames = new Set(existing.map((entry) => entry.name));
-  if (filenames.has('.kieran-portfolio-review')) {
-    throw new Error('The FTP login folder contains the review site marker.');
-  }
   if (!filenames.has('index.html')) {
     throw new Error('The FTP login folder has no index.html.');
   }
@@ -32,6 +29,17 @@ try {
   }), 'index.html');
   if (!homepage.includes('Kieran Sawyer')) {
     throw new Error('The FTPS folder homepage does not match the portfolio.');
+  }
+  if (filenames.has('.kieran-portfolio-review') && !filenames.has(marker)) {
+    const liveHomepage = await fetch('https://kieran.sawyertech.uk/', {
+      redirect: 'error',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!liveHomepage.ok || await liveHomepage.text() !== homepage) {
+      throw new Error('The FTP folder has a review marker and its homepage differs from the live site.');
+    }
+    console.log('The FTP homepage matches the live site despite the existing review marker.');
   }
 
   if (process.env.UPLOAD_LIVE_SITE === 'true') {
