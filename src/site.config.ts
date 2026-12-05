@@ -14,6 +14,7 @@ export const site = {
 /** Top navigation, in display order. Contact is rendered separately as a button. */
 export const nav = [
   { label: 'Work', href: '/work/' },
+  { label: 'How I work', href: '/how-i-work/' },
   { label: 'Writing', href: '/writing/' },
   { label: 'Resources', href: '/resources/' },
   { label: 'About', href: '/about/' },

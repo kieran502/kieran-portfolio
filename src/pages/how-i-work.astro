@@ -1,0 +1,2658 @@
+---
+/**
+ * How I work: Kieran's approach to product leadership, delivery and change, shown through
+ * interactive diagrams and links to the evidence, not as a methodology guide.
+ *
+ * DRAFT FOR LOCAL REVIEW (December 2026). Not approved for publication yet.
+ *
+ * EDITORIAL NOTES (not shown on the site)
+ * - Sources: generic CV (30 November 2026), the live Ignyte, Costa, Coggi and NCC case studies,
+ *   and the About page. Claims must match those pages.
+ * - Costa: always "41% fewer engineer callouts at locations using the app".
+ * - Ignyte: "£3m+ in revenue in 18 months". 20+ countries applies to SOME client deployments
+ *   (see the Ignyte notes), not to Ignyte as a whole. The CV also says "more than 16 countries".
+ * - Underground utilities AR: the case study is still a draft, so it isn't linked. The wording
+ *   matches the About page. The result of the on-site test isn't stated anywhere yet.
+ * - Takeda: Kieran's brief calls it an employee engagement project that won an award. The CV
+ *   lists "Takeda's medical application", Silver, PM Society Digital Awards 2020. Confirm
+ *   whether these are the same project before naming the award. Marked "To confirm".
+ * - Rveal: no information on the site, in the CV or in the private notes. Marked as needed.
+ * - ISO 27001: the CV lists Lead Auditor certification. Anything beyond that is unconfirmed.
+ * - Interactive examples (the weighing scale, the breakdown, the translator) are illustrations
+ *   of thinking, labelled as such. They mustn't be presented as client work.
+ * - Testimonials are cleared for the About page only, so none are used here.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+
+const areas = [
+  { id: 'understand', short: 'Understand the problem', summary: 'Start with what the business is trying to achieve, and who it affects.' },
+  { id: 'direction', short: 'Set direction and priorities', summary: 'Decide what matters most, on evidence, and keep revisiting it.' },
+  { id: 'deliverable', short: 'Turn strategy into work', summary: 'Break big goals into work a team can understand, build and test.' },
+  { id: 'people', short: 'Bring people together', summary: 'Win support, explain trade-offs and keep everyone pointing the same way.' },
+  { id: 'responsibly', short: 'Deliver responsibly', summary: 'Security, accessibility and compliance from the start, not at the end.' },
+  { id: 'change', short: 'Make change work', summary: 'Prepare the people, the training and the support, not just the launch.' },
+  { id: 'measure', short: 'Measure and improve', summary: 'Judge success by outcomes, then feed what we learn back in.' },
+];
+
+/** Positions round the loop, as percentages of the map. */
+const ringPoint = (i: number, r: number) => {
+  const angle = (-90 + (i * 360) / areas.length) * (Math.PI / 180);
+  return { x: 50 + r * Math.cos(angle), y: 50 + r * Math.sin(angle) };
+};
+const nodes = areas.map((area, i) => ({ ...area, n: i + 1, ...ringPoint(i, 39) }));
+/** Faint cross-links: the areas feed each other, not just the next one round. */
+const chords: [number, number][] = [
+  [0, 4],
+  [1, 6],
+  [3, 1],
+  [3, 5],
+  [2, 4],
+  [0, 3],
+];
+/** The small locator shown beside each area heading. */
+const miniDots = areas.map((_, i) => {
+  const p = ringPoint(i, 38);
+  return { cx: p.x * 0.44, cy: p.y * 0.44 };
+});
+const mini = (current: number) =>
+  `<svg class="mini" viewBox="0 0 44 44" aria-hidden="true" focusable="false">` +
+  `<circle cx="22" cy="22" r="16.7" fill="none" stroke="#087779" stroke-width="1.5" opacity="0.35"/>` +
+  miniDots
+    .map((d, i) =>
+      i === current
+        ? `<circle cx="${d.cx}" cy="${d.cy}" r="5" fill="#e86b55"/>`
+        : `<circle cx="${d.cx}" cy="${d.cy}" r="2.6" fill="#087779"/>`,
+    )
+    .join('') +
+  `</svg>`;
+
+// ---- 2. Prioritisation scale ----
+const levels = ['Low', 'Medium', 'High'];
+const weighFactors = [
+  { key: 'value', label: 'Value', hint: 'What does it do for users and the business?', initial: 3 },
+  { key: 'effort', label: 'Effort', hint: 'Build, test and support it, for years.', initial: 2 },
+  { key: 'risk', label: 'Risk', hint: 'How sure are we it will work?', initial: 3 },
+  { key: 'deps', label: 'Dependencies', hint: 'What has to happen first?', initial: 1 },
+];
+const verdicts = [
+  { key: 'unjustified', text: 'Hard to justify on what we know now. I’d look for stronger evidence of value, or leave it out.' },
+  { key: 'filler', text: 'Cheap, but not worth much. Fine to fit in, as long as it doesn’t crowd out work that matters more.' },
+  { key: 'test', text: 'Promising, but uncertain. I’d test the riskiest assumption with something small before committing a full budget.' },
+  { key: 'sequence', text: 'Worth doing, but it relies on other work. I’d plan it after its dependencies, or tackle those first.' },
+  { key: 'stage', text: 'Valuable, but a big investment. I’d split it into stages so value arrives earlier and we can change course.' },
+  { key: 'bring-forward', text: 'Strong candidate: real value for modest effort and risk. Probably one to bring forward.' },
+  { key: 'depends', text: 'A reasonable candidate. Where it ranks depends on what else is competing for the same team.' },
+];
+const initialVerdict = 'test';
+// Same geometry as the script below: costs heavier than value tip the beam to the right.
+const scaleGeometry = (value: number, costs: number) => {
+  const angle = Math.max(-18, Math.min(18, (costs - value * 3) * 3));
+  const rad = (angle * Math.PI) / 180;
+  return {
+    angle,
+    left: { x: 160 - 120 * Math.cos(rad), y: 50 - 120 * Math.sin(rad) },
+    right: { x: 160 + 120 * Math.cos(rad), y: 50 + 120 * Math.sin(rad) },
+  };
+};
+const initial = Object.fromEntries(weighFactors.map((f) => [f.key, f.initial])) as Record<string, number>;
+const scale = scaleGeometry(initial.value, initial.effort + initial.risk + initial.deps);
+
+// ---- 3. From objective to acceptance criteria (illustrative) ----
+const breakdown = [
+  {
+    level: 'Business objective',
+    text: 'New starters spend less time in classroom training, without lowering the standard they reach.',
+    check: 'Is it an outcome we can measure? Who benefits?',
+  },
+  {
+    level: 'Epic',
+    text: 'Self-paced theory, completed before the practical course.',
+    check: 'Big enough to matter, small enough to plan.',
+  },
+  {
+    level: 'Feature',
+    text: 'A trainer view of each learner’s progress.',
+    check: 'What does someone actually get from it?',
+  },
+  {
+    level: 'User story',
+    text: 'As a trainer, I want to see which learners have finished the theory modules, so that I can plan the practical session around what they already know.',
+    check: 'Who, what and why, in words the whole team understands.',
+  },
+  {
+    level: 'Acceptance criteria',
+    list: [
+      'When a learner has finished every theory module, the trainer sees them marked as complete.',
+      'When a learner has started but not finished, the trainer sees which modules are left.',
+      'Trainers only see learners on their own courses.',
+    ],
+    check: 'Could a tester say, without asking, whether it’s done?',
+  },
+];
+const readyChecks = [
+  'The team understands the problem, not just the task',
+  'Acceptance criteria are clear and testable',
+  'Dependencies are known and planned for',
+  'Developers have looked at it and sized it',
+  'Security and data questions have been asked',
+];
+
+// ---- 4. Translator (illustrative) ----
+const translations = [
+  {
+    topic: 'Technical debt',
+    engineer: 'The booking module has accumulated a lot of technical debt. We should refactor it before adding new features.',
+    plain: 'The booking part of the system has become hard to change safely. A few weeks tidying it now makes every future change there quicker and less risky.',
+  },
+  {
+    topic: 'Security',
+    engineer: 'We need a penetration test and a DPIA signed off before go-live.',
+    plain: 'Before launch, an independent team will try to break in, and we’ll document how we handle personal data. Users are protected, and your approval process will usually ask for both.',
+  },
+  {
+    topic: 'Scope',
+    engineer: 'SSO adds an integration dependency on the client’s identity provider, so it carries schedule risk.',
+    plain: 'Letting staff log in with their work account means relying on your IT team’s setup. If that takes longer, launch moves, so we should agree now whether it’s essential for day one.',
+  },
+];
+
+// ---- 5. Threads through delivery ----
+const stages = ['Discover', 'Design', 'Build', 'Test', 'Launch', 'Support'];
+const threads = ['Security', 'Privacy', 'Accessibility', 'Compliance'];
+
+// ---- 6. Making change work ----
+const journey = [
+  {
+    title: 'Get ready',
+    text: 'Who will support it? What changes in people’s day? What needs to be in place before anyone uses it?',
+    example: 'On Ignyte, onboarding and support had to work for organisations across many countries, each with its own security reviews and approval processes.',
+    link: { href: '/work/ignyte/#ownership', label: 'Running Ignyte at scale' },
+  },
+  {
+    title: 'Start small',
+    text: 'Where it makes sense, pilot with a few sites or teams first, and fix what they find before going wider.',
+    example: 'On Costa Express, I oversaw go-live and helped onboard the first stores across several sites.',
+    link: { href: '/work/costa/', label: 'The Costa Express case study' },
+  },
+  {
+    title: 'Equip and train',
+    text: 'The equipment, the training and the confidence to use them. Technology adoption is as much about people as technology.',
+    example: 'For NCC, I built a portable VR classroom kit and trained NCC staff to use it, so one trainer could guide a whole class through a real caravan siting.',
+    link: { href: '/work/ncc-siting-training/', label: 'The NCC training case study' },
+  },
+  {
+    title: 'Roll out in phases',
+    text: 'Phase the rollout when the audience, regions or risk call for it, so support keeps pace with demand.',
+    example: 'On Ignyte, I led demonstrations, onboarding and the rollout of more than 120 courses across the UK, US and EMEA.',
+    link: { href: '/work/ignyte/', label: 'The Ignyte case study' },
+  },
+  {
+    title: 'Business as usual',
+    text: 'Hand over cleanly, with ownership, support and a plan for what happens next.',
+    example: 'I led Ignyte for four years, maintaining the platform and leading further releases after launch. At Harmony, Sealed Air’s training and support products stayed in use for around three to five years.',
+    link: { href: '/writing/your-app-has-launched-who-is-looking-after-it-now/', label: 'Who looks after an app after launch?' },
+  },
+];
+
+// ---- 7. Measure ----
+const outputsOutcomes = {
+  outputs: ['Features released', 'Courses published', 'App downloads', 'Tickets closed'],
+  outcomes: ['Fewer engineer callouts', 'Less time in the classroom', 'Revenue and renewals', 'Problems people can now fix themselves'],
+};
+const underperformance = [
+  'Do people know it exists?',
+  'Can they get to it easily?',
+  'Does it solve their actual problem?',
+  'Is it easy enough to use?',
+];
+
+const principles = [
+  { text: 'Understand the problem before choosing the solution.', area: 'understand' },
+  { text: 'Outcomes matter more than outputs.', area: 'measure' },
+  { text: 'Priorities should be based on evidence, not who shouts loudest.', area: 'direction' },
+  { text: 'Validate expensive assumptions early.', area: 'understand' },
+  { text: 'Security and quality are ongoing responsibilities.', area: 'responsibly' },
+  { text: 'A successful launch does not automatically mean a successful product.', area: 'measure' },
+  { text: 'Technology only delivers value when people can use it effectively.', area: 'change' },
+  { text: 'Leadership is about influence, not just authority.', area: 'people' },
+];
+const areaName = (id: string) => areas.find((a) => a.id === id)?.short ?? '';
+
+// Related reading: only articles that exist and are published.
+const articleIds = [
+  'your-app-has-launched-who-is-looking-after-it-now',
+  'using-ai-doesnt-mean-your-business-has-transformed',
+  'eu-cyber-resilience-act-what-it-means-for-your-digital-product',
+  'where-should-you-start-with-ai-in-your-business',
+];
+const articles = (await Promise.all(articleIds.map((id) => getEntry('articles', id)))).filter(
+  (entry) => entry && !entry.data.draft,
+);
+
+const caseStudies = [
+  { href: '/work/ignyte/', title: 'Ignyte', text: 'From an idea to a platform with £3m+ in revenue in 18 months.', tone: 'deep' },
+  { href: '/work/costa/', title: 'Costa Express', text: '41% fewer engineer callouts at locations using the app.', tone: 'coral' },
+  { href: '/work/coggi-gosh/', title: 'Coggi', text: 'A children’s wellbeing app, taken through its NHS DTAC assessment.', tone: 'teal' },
+  { href: '/work/ncc-siting-training/', title: 'NCC siting training', text: 'A portable VR classroom, and the training to use it.', tone: 'sand' },
+];
+---
+
+<BaseLayout
+  title="How I work"
+  description="How Kieran Sawyer approaches product leadership, technology delivery and digital change: understanding the problem, setting priorities, bringing people together and measuring what matters."
+  contactEyebrow="Let’s talk"
+  contactText="If you need someone to work out what to build, bring people with you and make sure it makes a difference, I’d be happy to talk."
+  wide
+  sansHeadings
+>
+  <!-- ================= Opening ================= -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">How I work</p>
+        <h1 id="hero-heading">Good technology starts with understanding the problem.</h1>
+        <p class="lead">
+          My approach combines technical understanding, commercial thinking and collaboration. I
+          focus on what a business is trying to achieve, find the right problems to solve and make
+          sure the technology we deliver makes a measurable difference.
+        </p>
+        <p>
+          I’ve developed it over years of leading teams, building products and delivering technology
+          across healthcare, learning, retail and enterprise. I don’t follow one framework. I adapt
+          the approach to the business, the product and the people involved.
+        </p>
+        <div class="actions">
+          <a class="button button--accent" href="#approach">
+            Explore the approach <span class="arrow" aria-hidden="true">&darr;</span>
+          </a>
+          <a class="button button--outline" href="#principles">Principles I work by</a>
+        </div>
+      </div>
+      <figure class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 320" focusable="false">
+          <circle class="hero-ring" cx="160" cy="160" r="118"></circle>
+          <circle class="hero-ring hero-ring--dash" cx="160" cy="160" r="80"></circle>
+          {
+            nodes.map((node) => (
+              <circle class:list={['hero-dot', { 'hero-dot--start': node.n === 1 }]} cx={node.x * 3.2} cy={node.y * 3.2} r={node.n === 1 ? 14 : 9} />
+            ))
+          }
+          <path class="hero-loop" d="M 110 70 A 100 100 0 0 0 64 120" marker-end="url(#hero-arrow)"></path>
+          <defs>
+            <marker id="hero-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#e86b55"></path>
+            </marker>
+          </defs>
+          <text class="hero-q" x="160" y="152" text-anchor="middle">What are we</text>
+          <text class="hero-q" x="160" y="178" text-anchor="middle">trying to achieve?</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= Core approach map ================= -->
+  <section id="approach" class="band band--white" aria-labelledby="approach-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">The approach</p>
+        <h2 id="approach-heading">Seven areas, not seven steps</h2>
+        <p>
+          These overlap and repeat. A project can start at any point, and what I learn in one area
+          often sends me back to another. Select an area to see how it works in practice.
+        </p>
+      </div>
+
+      <div class="map" data-map>
+        <div class="map-ring">
+          <svg class="map-lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="39" class="map-circle"></circle>
+            {
+              chords.map(([a, b]) => (
+                <line x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} class="map-chord" />
+              ))
+            }
+          </svg>
+          <div class="map-centre" aria-hidden="true">
+            <p class="map-centre-label" data-map-label>Start with the outcome</p>
+            <p class="map-centre-text" data-map-text>Then come back to it, again and again.</p>
+          </div>
+          <ol class="map-nodes" role="list">
+            {
+              nodes.map((node) => (
+                <li style={`--x:${node.x}%;--y:${node.y}%`}>
+                  <a href={`#${node.id}`} data-summary={node.summary}>
+                    <span class="map-num">{node.n}</span>
+                    <span class="map-name">{node.short}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <p class="map-note">
+          <span class="loop-icon" aria-hidden="true">&#8635;</span> Measuring impact feeds straight back
+          into understanding the next problem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1. Understand ================= -->
+  <section id="understand" class="area band" aria-labelledby="understand-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(0)} />
+        <p class="area-num">01</p>
+        <h2 id="understand-heading">Understand the problem</h2>
+        <ul class="practices" role="list">
+          <li>Start with business objectives and the outcome we want</li>
+          <li>Understand user needs and day-to-day operational challenges</li>
+          <li>Challenge assumptions, including the solution we were asked for</li>
+          <li>Combine what people tell us with what the data shows</li>
+          <li>Validate ideas before committing significant resources</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card validate">
+          <p class="card-label">In practice: test the expensive assumption first</p>
+          <ol class="validate-steps" role="list">
+            <li>
+              <span class="step-tag">The assumption</span>
+              <p>Underground pipes could be shown accurately enough, in the right place, on site.</p>
+            </li>
+            <li>
+              <span class="step-tag">The cheap test</span>
+              <p>An augmented reality prototype, tried on site.</p>
+            </li>
+            <li>
+              <span class="step-tag">The decision</span>
+              <p>Only then decide whether to commit to a fuller build.</p>
+            </li>
+          </ol>
+          <p class="card-foot">Underground utilities AR prototype for field teams.</p>
+        </div>
+        <div class="card evidence">
+          <div class="evidence-mix" aria-hidden="true">
+            <span class="ev ev--qual">What people tell us</span>
+            <span class="ev-plus">+</span>
+            <span class="ev ev--quant">What the data shows</span>
+          </div>
+          <p>
+            On Costa Express, I analysed engineer callout data alongside conversations with Costa.
+            The recurring faults told us which problems the app should cover first.
+          </p>
+          <a class="more" href="/work/costa/">Using callout data to decide what to build</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. Direction ================= -->
+  <section id="direction" class="area band band--teal" aria-labelledby="direction-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(1)} />
+        <p class="area-num">02</p>
+        <h2 id="direction-heading">Set direction and priorities</h2>
+        <ul class="practices" role="list">
+          <li>Align the roadmap with business strategy</li>
+          <li>Weigh each opportunity: value, effort, risk and dependencies</li>
+          <li>Balance quick improvements with longer-term investment</li>
+          <li>Count security, maintenance and technical debt as real costs</li>
+          <li>Change the roadmap when new information arrives</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card weigh" data-weigh>
+          <p class="card-label">Try it: weigh an opportunity</p>
+          <div class="weigh-grid">
+            <svg class="scale" viewBox="0 0 320 260" role="img" aria-labelledby="scale-title" focusable="false">
+              <title id="scale-title">A balance weighing value against effort, risk and dependencies</title>
+              <path class="scale-base" d="M120 240 h80 l-12 -10 h-56 z"></path>
+              <line class="scale-post" x1="160" y1="50" x2="160" y2="232"></line>
+              <g class="scale-beam" style={`transform: rotate(${scale.angle}deg)`} data-beam>
+                <line x1="40" y1="50" x2="280" y2="50"></line>
+              </g>
+              <circle class="scale-pivot" cx="160" cy="50" r="7"></circle>
+              <g class="pan" style={`transform: translate(${scale.left.x}px, ${scale.left.y}px)`} data-pan="left">
+                <line class="pan-string" x1="0" y1="0" x2="-30" y2="78"></line>
+                <line class="pan-string" x1="0" y1="0" x2="30" y2="78"></line>
+                <text class="pan-label" y="104" text-anchor="middle">Value</text>
+                <rect class="blk blk--value" x="-22" width="44" y={78 - initial.value * 24} height={initial.value * 24} rx="3" data-blk="value"></rect>
+                <path class="pan-tray" d="M-38 78 h76 l-8 8 h-60 z"></path>
+              </g>
+              <g class="pan" style={`transform: translate(${scale.right.x}px, ${scale.right.y}px)`} data-pan="right">
+                <line class="pan-string" x1="0" y1="0" x2="-30" y2="78"></line>
+                <line class="pan-string" x1="0" y1="0" x2="30" y2="78"></line>
+                <text class="pan-label" y="104" text-anchor="middle">Cost and risk</text>
+                <rect class="blk blk--effort" x="-22" width="44" rx="3" data-blk="effort"></rect>
+                <rect class="blk blk--risk" x="-22" width="44" rx="3" data-blk="risk"></rect>
+                <rect class="blk blk--deps" x="-22" width="44" rx="3" data-blk="deps"></rect>
+                <path class="pan-tray" d="M-38 78 h76 l-8 8 h-60 z"></path>
+              </g>
+            </svg>
+            <form class="weigh-controls" data-weigh-form>
+              {
+                weighFactors.map((factor) => (
+                  <fieldset class={`factor factor--${factor.key}`}>
+                    <legend>
+                      <span class="swatch" aria-hidden="true" />
+                      {factor.label}
+                      <span class="factor-hint">{factor.hint}</span>
+                    </legend>
+                    <div class="seg seg--small">
+                      {levels.map((label, i) => (
+                        <label>
+                          <input type="radio" name={factor.key} value={i + 1} checked={factor.initial === i + 1} />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ))
+              }
+            </form>
+          </div>
+          <div class="verdict" aria-live="polite">
+            {
+              verdicts.map((v) => (
+                <p data-verdict={v.key} hidden={v.key !== initialVerdict}>
+                  {v.text}
+                </p>
+              ))
+            }
+          </div>
+          <p class="card-foot">
+            A simplified illustration. Real decisions also weigh strategy, timing and the people
+            involved.
+          </p>
+        </div>
+
+        <div class="card example">
+          <p class="card-label">In practice: Ignyte</p>
+          <p>
+            Some clients wanted features every organisation could use; others had very specific
+            requests. I weighed each one against development effort, commercial value, technical
+            complexity and ongoing support, and favoured work that could become part of the shared
+            product.
+          </p>
+          <blockquote class="pull">
+            A feature that appears straightforward to build can become expensive if it needs years of
+            maintenance.
+          </blockquote>
+          <a class="more" href="/work/ignyte/#decisions">How I made Ignyte’s product decisions</a>
+        </div>
+        <div class="card needed">
+          <p><span class="placeholder-tag">Details needed</span><strong>Rveal</strong></p>
+          <p>
+            Your brief suggests Rveal as a second example here. There’s no information about it on the
+            site, in your CV or in the notes yet. What was the product, your role, and one
+            prioritisation decision you made?
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. Strategy into work ================= -->
+  <section id="deliverable" class="area band" aria-labelledby="deliverable-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(2)} />
+        <p class="area-num">03</p>
+        <h2 id="deliverable-heading">Turn strategy into deliverable work</h2>
+        <ul class="practices" role="list">
+          <li>Break large objectives into epics, features and user stories</li>
+          <li>Write clear, testable acceptance criteria</li>
+          <li>Keep the backlog relevant, prioritised and well refined</li>
+          <li>Make sure upcoming work is understood and ready</li>
+          <li>Work with developers on dependencies and complexity</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card breakdown" data-breakdown>
+          <p class="card-label">Try it: from objective to acceptance criteria</p>
+          <fieldset class="seg seg--steps">
+            <legend class="sr-only">Show the breakdown down to</legend>
+            {
+              breakdown.map((item, i) => (
+                <label>
+                  <input type="radio" name="breakdown" value={i + 1} checked={i === 0} />
+                  <span>{item.level}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <ol class="levels" role="list">
+            {
+              breakdown.map((item, i) => (
+                <li class="level" style={`--depth:${i}`}>
+                  <p class="level-name">{item.level}</p>
+                  {item.text && <p class="level-text">{item.text}</p>}
+                  {item.list && (
+                    <ul class="ac" role="list">
+                      {item.list.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="level-check">
+                    <span aria-hidden="true">?</span> {item.check}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="breakdown-foot">
+            <button type="button" class="button button--outline button--small" data-breakdown-next hidden>
+              Break it down <span class="arrow" aria-hidden="true">&darr;</span>
+            </button>
+            <p class="card-foot">An illustrative example, not a client project.</p>
+          </div>
+        </div>
+        <div class="card ready">
+          <p class="card-label">Before it’s ready for a sprint</p>
+          <ul class="ticks" role="list">
+            {readyChecks.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="card-foot">
+            The last check is the one that saves the most trouble later. That third criterion above,
+            about who can see what, is a security decision hiding in a user story.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. People ================= -->
+  <section id="people" class="area band band--coral" aria-labelledby="people-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(3)} />
+        <p class="area-num">04</p>
+        <h2 id="people-heading">Bring people together</h2>
+        <ul class="practices" role="list">
+          <li>Build strong relationships with stakeholders</li>
+          <li>Understand competing priorities and perspectives</li>
+          <li>Explain technical ideas in plain language</li>
+          <li>Use evidence to support decisions and challenge assumptions</li>
+          <li>Influence without relying on management authority</li>
+          <li>Be open about trade-offs</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card story">
+          <p class="card-label">In practice: Takeda <span class="placeholder-tag">To confirm</span></p>
+          <ol class="story-steps" role="list">
+            <li>
+              <span class="story-dot" aria-hidden="true"></span>
+              <h3>No team of my own yet</h3>
+              <p>An employee engagement project, before I had a technical team.</p>
+            </li>
+            <li>
+              <span class="story-dot" aria-hidden="true"></span>
+              <h3>Win support first</h3>
+              <p>I gained the support of the client services team.</p>
+            </li>
+            <li>
+              <span class="story-dot" aria-hidden="true"></span>
+              <h3>Deliver</h3>
+              <p>The resulting solution was a success.</p>
+            </li>
+            <li>
+              <span class="story-dot story-dot--award" aria-hidden="true"></span>
+              <h3>Recognised</h3>
+              <p>It won an award.</p>
+            </li>
+          </ol>
+          <p class="placeholder-copy">
+            To confirm: your CV lists Silver at the 2020 PM Society Digital Awards for “Takeda’s
+            medical application”. Is that this project? It would also help to know what the problem
+            was and how you won the client services team over.
+          </p>
+        </div>
+
+        <div class="card translate" data-translate>
+          <div class="translate-head">
+            <p class="card-label">Try it: the same point, two audiences</p>
+            <fieldset class="seg seg--small">
+              <legend class="sr-only">Show the version for</legend>
+              <label>
+                <input type="radio" name="audience" value="engineer" />
+                <span>Engineers</span>
+              </label>
+              <label>
+                <input type="radio" name="audience" value="plain" checked />
+                <span>Decision-makers</span>
+              </label>
+            </fieldset>
+          </div>
+          <dl class="translations">
+            {
+              translations.map((item) => (
+                <div>
+                  <dt>{item.topic}</dt>
+                  <dd class="say say--engineer">“{item.engineer}”</dd>
+                  <dd class="say say--plain">“{item.plain}”</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="card-foot">Illustrative examples.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. Responsibly ================= -->
+  <section id="responsibly" class="area band" aria-labelledby="responsibly-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(4)} />
+        <p class="area-num">05</p>
+        <h2 id="responsibly-heading">Deliver responsibly</h2>
+        <ul class="practices" role="list">
+          <li>Work iteratively and check progress regularly</li>
+          <li>Consider security, privacy, accessibility and compliance throughout</li>
+          <li>Spot risks and dependencies early</li>
+          <li>Balance technical quality with commercial needs</li>
+          <li>Avoid unnecessary complexity and premature investment</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card threads" data-threads>
+          <div class="translate-head">
+            <p class="card-label">Throughout, not at the end</p>
+            <fieldset class="seg seg--small">
+              <legend class="sr-only">Show when quality and compliance are considered</legend>
+              <label>
+                <input type="radio" name="threads" value="end" />
+                <span>Left to the end</span>
+              </label>
+              <label>
+                <input type="radio" name="threads" value="throughout" checked />
+                <span>Built in</span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="thread-chart" role="img" aria-label="Security, privacy, accessibility and compliance run through every stage of delivery, from discovery to support, rather than being checked only before launch.">
+            <div class="thread-stages" aria-hidden="true">
+              {stages.map((stage) => <span>{stage}</span>)}
+            </div>
+            {
+              threads.map((thread) => (
+                <div class="thread" aria-hidden="true">
+                  <span class="thread-name">{thread}</span>
+                  <span class="thread-line" />
+                </div>
+              ))
+            }
+          </div>
+          <p class="thread-caption thread-caption--end">
+            Left to the end, problems surface just before launch, when they’re most expensive to fix.
+          </p>
+          <p class="thread-caption thread-caption--throughout">
+            Built in, they shape decisions from discovery onwards and keep going after launch.
+          </p>
+        </div>
+
+        <div class="proof">
+          <a class="proof-card" href="/work/coggi-gosh/">
+            <span class="proof-tag">NHS DTAC</span>
+            <span class="proof-title">Coggi</span>
+            <span>I managed the evidence and responses for Coggi’s NHS DTAC assessment. Coggi met the criteria.</span>
+          </a>
+          <a class="proof-card" href="/work/ignyte/#technology">
+            <span class="proof-tag">Pharmaceutical learning</span>
+            <span class="proof-title">Ignyte</span>
+            <span>Each client brought its own checks, from security assessments and penetration testing to GDPR and German Works Council involvement.</span>
+          </a>
+          <div class="proof-card proof-card--static">
+            <span class="proof-tag">Information security</span>
+            <span class="proof-title">ISO 27001 Lead Auditor</span>
+            <span>I’m a certified ISO 27001 Lead Auditor, so I know what good information security governance looks like and how it’s checked.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. Change ================= -->
+  <section id="change" class="area band band--teal" aria-labelledby="change-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(5)} />
+        <p class="area-num">06</p>
+        <h2 id="change-heading">Make change work in practice</h2>
+        <ul class="practices" role="list">
+          <li>Think about operational readiness from the start</li>
+          <li>Pilot where it makes sense</li>
+          <li>Provide good onboarding, training and support</li>
+          <li>Phase rollouts when needed</li>
+          <li>Prepare for the move into business as usual</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card journey" data-journey>
+          <p class="card-label">A launch is the middle of the story. Select a stage.</p>
+          <fieldset class="journey-track">
+            <legend class="sr-only">Stage of the rollout</legend>
+            {
+              journey.map((stage, i) => (
+                <label>
+                  <input type="radio" name="journey" value={i + 1} checked={i === 2} />
+                  <span class="journey-dot">{i + 1}</span>
+                  <span class="journey-title">{stage.title}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+          <div class="journey-panels">
+            {
+              journey.map((stage) => (
+                <div class="journey-panel">
+                  <h3>{stage.title}</h3>
+                  <p>{stage.text}</p>
+                  <p class="journey-example">{stage.example}</p>
+                  <a class="more" href={stage.link.href}>{stage.link.label}</a>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. Measure ================= -->
+  <section id="measure" class="area band" aria-labelledby="measure-heading">
+    <div class="container area-grid">
+      <div class="area-head">
+        <Fragment set:html={mini(6)} />
+        <p class="area-num">07</p>
+        <h2 id="measure-heading">Measure impact and improve</h2>
+        <ul class="practices" role="list">
+          <li>Agree meaningful success measures early</li>
+          <li>Measure business outcomes, not just delivery outputs</li>
+          <li>Review usage, adoption and performance</li>
+          <li>Combine feedback with data</li>
+          <li>Understand why something underperforms before reacting</li>
+          <li>Use what we learn to set the next priorities</li>
+        </ul>
+      </div>
+      <div class="area-body">
+        <div class="card oo" data-oo>
+          <div class="translate-head">
+            <p class="card-label">What counts as success?</p>
+            <fieldset class="seg seg--small">
+              <legend class="sr-only">Show</legend>
+              <label>
+                <input type="radio" name="oo" value="outputs" />
+                <span>Outputs</span>
+              </label>
+              <label>
+                <input type="radio" name="oo" value="outcomes" checked />
+                <span>Outcomes</span>
+              </label>
+            </fieldset>
+          </div>
+          <ul class="oo-list oo-list--outputs" role="list">
+            {outputsOutcomes.outputs.map((item) => <li>{item}</li>)}
+          </ul>
+          <ul class="oo-list oo-list--outcomes" role="list">
+            {outputsOutcomes.outcomes.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="oo-caption oo-caption--outputs">Easy to count. Proof the team was busy, not that anything changed.</p>
+          <p class="oo-caption oo-caption--outcomes">Harder to measure, but this is what the business actually wanted.</p>
+        </div>
+
+        <div class="stats">
+          <a class="stat stat--coral" href="/work/costa/">
+            <span class="stat-value">41%</span>
+            <span class="stat-label">fewer engineer callouts at locations using the Costa Express app</span>
+          </a>
+          <a class="stat stat--deep" href="/work/ignyte/">
+            <span class="stat-value">£3m+</span>
+            <span class="stat-label">revenue from Ignyte within 18 months</span>
+          </a>
+          <a class="stat stat--teal" href="/work/ignyte/#ownership">
+            <span class="stat-value">20+</span>
+            <span class="stat-label">countries reached by some Ignyte client deployments</span>
+          </a>
+        </div>
+
+        <div class="card diagnose">
+          <p class="card-label">If something underperforms, I ask before I react</p>
+          <ol class="diagnose-list" role="list">
+            {underperformance.map((q) => <li>{q}</li>)}
+          </ol>
+          <p class="card-foot">
+            Each answer points to a different fix, and only one of them is “build more features”.
+          </p>
+        </div>
+
+        <a class="loop-back" href="#understand">
+          <span class="loop-icon" aria-hidden="true">&#8635;</span>
+          <span>
+            <strong>And round again.</strong> What we learn becomes the starting point for
+            understanding the next problem.
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Principles ================= -->
+  <section id="principles" class="band band--deep principles-band" aria-labelledby="principles-heading">
+    <div class="container">
+      <p class="eyebrow eyebrow--light">What stays the same</p>
+      <h2 id="principles-heading">Principles I work by</h2>
+      <ol class="principles" role="list">
+        {
+          principles.map((item, i) => (
+            <li class="principle" data-reveal>
+              <span class="principle-num">{String(i + 1).padStart(2, '0')}</span>
+              <p>{item.text}</p>
+              <a href={`#${item.area}`}>
+                <span class="sr-only">See: </span>
+                {areaName(item.area)} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= Where next ================= -->
+  <section class="band band--white band--last" aria-labelledby="next-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">See it in the work</p>
+        <h2 id="next-heading">The evidence behind the approach</h2>
+      </div>
+      <ul class="cases" role="list">
+        {
+          caseStudies.map((item) => (
+            <li>
+              <a class={`case case--${item.tone}`} href={item.href}>
+                <span class="case-title">{item.title}</span>
+                <span class="case-text">{item.text}</span>
+                <span class="case-more">
+                  Read the case study <span class="arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        articles.length > 0 && (
+          <div class="reading">
+            <h3>Related writing</h3>
+            <ul role="list">
+              {articles.map((article) => (
+                <li>
+                  <a class="more" href={`/writing/${article!.id}/`}>{article!.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <p class="about-link">
+        Want the career story behind this? <a class="more" href="/about/">Read about me</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // ---- Map: show each area's summary in the centre on hover or focus ----
+  const map = document.querySelector<HTMLElement>('[data-map]');
+  if (map) {
+    const label = map.querySelector<HTMLElement>('[data-map-label]')!;
+    const text = map.querySelector<HTMLElement>('[data-map-text]')!;
+    const defaults = [label.textContent, text.textContent];
+    for (const link of map.querySelectorAll<HTMLAnchorElement>('.map-nodes a')) {
+      const show = () => {
+        label.textContent = link.querySelector('.map-name')?.textContent ?? '';
+        text.textContent = link.dataset.summary ?? '';
+        map.classList.add('is-active');
+      };
+      const reset = () => {
+        [label.textContent, text.textContent] = defaults;
+        map.classList.remove('is-active');
+      };
+      link.addEventListener('mouseenter', show);
+      link.addEventListener('focus', show);
+      link.addEventListener('mouseleave', reset);
+      link.addEventListener('blur', reset);
+    }
+  }
+
+  // ---- Weigh an opportunity ----
+  const weigh = document.querySelector<HTMLElement>('[data-weigh]');
+  if (weigh) {
+    const form = weigh.querySelector<HTMLFormElement>('[data-weigh-form]')!;
+    const beam = weigh.querySelector<SVGGElement>('[data-beam]')!;
+    const panLeft = weigh.querySelector<SVGGElement>('[data-pan="left"]')!;
+    const panRight = weigh.querySelector<SVGGElement>('[data-pan="right"]')!;
+    const block = (key: string) => weigh.querySelector<SVGRectElement>(`[data-blk="${key}"]`)!;
+
+    const read = (key: string) => Number(new FormData(form).get(key) ?? 2);
+
+    const verdictFor = (v: number, e: number, r: number, d: number) => {
+      if (v === 1 && e >= 2) return 'unjustified';
+      if (v === 1) return 'filler';
+      if (r === 3) return 'test';
+      if (d === 3) return 'sequence';
+      if (e === 3) return 'stage';
+      if (v === 3 && e === 1 && r === 1) return 'bring-forward';
+      return 'depends';
+    };
+
+    const update = () => {
+      const v = read('value');
+      const e = read('effort');
+      const r = read('risk');
+      const d = read('deps');
+
+      const angle = Math.max(-18, Math.min(18, (e + r + d - v * 3) * 3));
+      const rad = (angle * Math.PI) / 180;
+      beam.style.transform = `rotate(${angle}deg)`;
+      panLeft.style.transform = `translate(${160 - 120 * Math.cos(rad)}px, ${50 - 120 * Math.sin(rad)}px)`;
+      panRight.style.transform = `translate(${160 + 120 * Math.cos(rad)}px, ${50 + 120 * Math.sin(rad)}px)`;
+
+      const value = block('value');
+      value.setAttribute('height', String(v * 24));
+      value.setAttribute('y', String(78 - v * 24));
+      // The three costs stack upwards from the tray, effort at the bottom.
+      let top = 78;
+      for (const [key, level] of [['effort', e], ['risk', r], ['deps', d]] as const) {
+        const h = level * 8;
+        top -= h;
+        block(key).setAttribute('y', String(top));
+        block(key).setAttribute('height', String(h - 1));
+      }
+
+      const key = verdictFor(v, e, r, d);
+      for (const p of weigh.querySelectorAll<HTMLElement>('[data-verdict]')) {
+        p.hidden = p.dataset.verdict !== key;
+      }
+    };
+
+    form.addEventListener('change', update);
+    update();
+  }
+
+  // ---- Break it down: step to the next level ----
+  const breakdown = document.querySelector<HTMLElement>('[data-breakdown]');
+  if (breakdown) {
+    const next = breakdown.querySelector<HTMLButtonElement>('[data-breakdown-next]')!;
+    const radios = [...breakdown.querySelectorAll<HTMLInputElement>('input[name="breakdown"]')];
+    const sync = () => {
+      const i = radios.findIndex((r) => r.checked);
+      next.hidden = i >= radios.length - 1;
+    };
+    next.addEventListener('click', () => {
+      const i = radios.findIndex((r) => r.checked);
+      const target = radios[Math.min(i + 1, radios.length - 1)];
+      target.checked = true;
+      sync();
+      if (target === radios[radios.length - 1]) target.focus();
+    });
+    for (const r of radios) r.addEventListener('change', sync);
+    sync();
+  }
+</script>
+
+<style>
+  /* ---- Shared ---- */
+  .band {
+    padding-block: clamp(3rem, 2.25rem + 3.5vw, 5.5rem);
+  }
+
+  .band--white {
+    background: var(--color-surface);
+  }
+
+  .band--teal {
+    background: var(--color-teal-soft);
+  }
+
+  .band--coral {
+    background: var(--color-coral-soft);
+  }
+
+  .band--deep {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .band--last {
+    margin-bottom: calc(var(--space-section) * -1);
+  }
+
+  .section-intro {
+    max-width: 44rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .section-intro p:not(.eyebrow) {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: 1.125rem;
+  }
+
+  .more {
+    color: var(--color-deep);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .more:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  .band--white .card,
+  .area:not(.band--teal):not(.band--coral) .card {
+    border: 1px solid var(--color-border);
+    box-shadow: none;
+  }
+
+  .card-label {
+    color: var(--color-teal);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .band--coral .card-label {
+    color: var(--color-coral-strong);
+  }
+
+  .card-foot {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .card h3 {
+    font-size: 1.125rem;
+  }
+
+  /* Segmented controls: real radio buttons, so they work without JavaScript. */
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-sand);
+  }
+
+  .seg label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .seg input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .seg span {
+    display: block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    color: var(--color-deep);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    line-height: 1.3;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .seg input:checked + span {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .seg label:hover input:not(:checked) + span {
+    background: rgb(24 60 64 / 0.08);
+  }
+
+  .seg input:focus-visible + span {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  .seg--small span {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .translate-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgb(8 119 121 / 0.1), transparent 70%),
+      var(--color-coral-soft);
+  }
+
+  .hero-grid {
+    display: grid;
+    align-items: center;
+    gap: 2rem clamp(2rem, 1rem + 5vw, 6rem);
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 46rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  }
+
+  .lead {
+    color: var(--color-deep);
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .hero .button--outline {
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+  }
+
+  .hero .button--outline:hover {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .hero .eyebrow {
+    color: var(--color-coral-strong);
+  }
+
+  .hero-art {
+    display: none;
+    margin: 0;
+  }
+
+  .hero-art svg {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .hero-ring {
+    fill: none;
+    stroke: var(--color-teal);
+    stroke-width: 3;
+  }
+
+  .hero-ring--dash {
+    stroke: var(--color-coral);
+    stroke-dasharray: 4 8;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+
+  .hero-dot {
+    fill: var(--color-surface);
+    stroke: var(--color-teal);
+    stroke-width: 3;
+  }
+
+  .hero-dot--start {
+    fill: var(--color-coral);
+    stroke: var(--color-coral);
+  }
+
+  .hero-loop {
+    fill: none;
+    stroke: var(--color-coral);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .hero-q {
+    fill: var(--color-deep);
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  :global(:root[data-motion='on']) .hero-ring--dash {
+    animation: spin 60s linear infinite;
+    transform-origin: 160px 160px;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    .hero-art {
+      display: block;
+    }
+  }
+
+  /* ---- Approach map ---- */
+  .map-ring {
+    position: relative;
+  }
+
+  .map-lines,
+  .map-centre {
+    display: none;
+  }
+
+  .map-nodes {
+    display: grid;
+    gap: 0.5rem;
+    counter-reset: none;
+  }
+
+  .map-nodes a {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-deep);
+    font-weight: 650;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .map-nodes a:hover,
+  .map-nodes a:focus-visible {
+    border-color: var(--color-teal);
+    background: var(--color-teal-soft);
+  }
+
+  .map-num {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: #fff;
+    font-weight: 750;
+  }
+
+  .map-nodes li:first-child .map-num {
+    background: var(--color-coral-strong);
+  }
+
+  .map-note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .loop-icon {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-coral-soft);
+    color: var(--color-coral-strong);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  @media (min-width: 52rem) {
+    .map-ring {
+      width: min(100%, 44rem);
+      aspect-ratio: 1;
+      margin-inline: auto;
+    }
+
+    .map-lines {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .map-circle {
+      fill: none;
+      stroke: var(--color-teal);
+      stroke-width: 0.5;
+    }
+
+    .map-chord {
+      stroke: var(--color-coral);
+      stroke-width: 0.25;
+      stroke-dasharray: 0.8 1.2;
+      opacity: 0.55;
+    }
+
+    .map-centre {
+      display: grid;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40%;
+      aspect-ratio: 1;
+      place-content: center;
+      gap: 0.5rem;
+      padding: 1.5rem;
+      border-radius: 50%;
+      background: var(--color-coral-soft);
+      text-align: center;
+      transform: translate(-50%, -50%);
+      transition: background-color 0.2s ease;
+    }
+
+    .map.is-active .map-centre {
+      background: var(--color-teal-soft);
+    }
+
+    .map-centre-label {
+      color: var(--color-deep);
+      font-size: clamp(1.05rem, 0.8rem + 0.6vw, 1.35rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .map-centre-text {
+      color: var(--color-text);
+      font-size: 0.9688rem;
+      line-height: 1.45;
+    }
+
+    .map-nodes {
+      display: block;
+    }
+
+    .map-nodes li {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 11rem;
+      transform: translate(-50%, -50%);
+    }
+
+    .map-nodes a {
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: center;
+    }
+
+    .map-nodes a:hover,
+    .map-nodes a:focus-visible {
+      background: transparent;
+    }
+
+    .map-num {
+      width: 3.25rem;
+      height: 3.25rem;
+      border: 4px solid var(--color-surface);
+      box-shadow: 0 0 0 2px var(--color-teal);
+      font-size: 1.125rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .map-nodes li:first-child .map-num {
+      box-shadow: 0 0 0 2px var(--color-coral-strong);
+    }
+
+    .map-nodes a:hover .map-num,
+    .map-nodes a:focus-visible .map-num {
+      background: var(--color-deep);
+      transform: scale(1.12);
+    }
+
+    .map-name {
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--color-surface);
+      font-size: 0.9688rem;
+    }
+
+    .map-nodes a:hover .map-name {
+      text-decoration: underline;
+      text-decoration-color: var(--color-coral);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+    }
+
+    .map-note {
+      justify-content: center;
+    }
+  }
+
+  /* ---- Area sections ---- */
+  .area-grid {
+    display: grid;
+    gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
+  }
+
+  @media (min-width: 62rem) {
+    .area-grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+
+    .area-head {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+  }
+
+  .area-head {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .area-head :global(.mini) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .area-num {
+    color: var(--color-coral-strong);
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .area-head h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  }
+
+  .practices {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .practices li {
+    position: relative;
+    padding-left: 1.6rem;
+    line-height: 1.45;
+  }
+
+  .practices li::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2.5px solid var(--color-teal);
+    border-radius: 50%;
+  }
+
+  .area-body {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .pull {
+    margin: 0;
+    padding-left: 1.25rem;
+    border-left: 4px solid var(--color-coral);
+    color: var(--color-deep);
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  /* 1. Validate */
+  .validate-steps {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .validate-steps li {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-teal-soft);
+  }
+
+  .validate-steps li:last-child {
+    background: var(--color-coral-soft);
+  }
+
+  .step-tag {
+    color: var(--color-teal);
+    font-size: 0.8125rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .validate-steps li:last-child .step-tag {
+    color: var(--color-coral-strong);
+  }
+
+  @media (min-width: 40rem) {
+    .validate-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .validate-steps li:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 50%;
+      right: -0.7rem;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 50%;
+      background: var(--color-deep);
+      color: #fff;
+      font-size: 0.8rem;
+      transform: translateY(-50%);
+    }
+  }
+
+  .evidence-mix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ev {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .ev--qual {
+    background: var(--color-coral-soft);
+    color: var(--color-deep);
+  }
+
+  .ev--quant {
+    background: var(--color-teal-soft);
+    color: var(--color-deep);
+  }
+
+  .ev-plus {
+    color: var(--color-muted);
+    font-weight: 700;
+  }
+
+  /* 2. Weigh */
+  .weigh-grid {
+    display: grid;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  @media (min-width: 44rem) {
+    .weigh-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  .scale {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .scale-base {
+    fill: var(--color-deep);
+  }
+
+  .scale-post {
+    stroke: var(--color-deep);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .scale-beam {
+    transform-box: view-box;
+    transform-origin: 160px 50px;
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .scale-beam line {
+    stroke: var(--color-deep);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .scale-pivot {
+    fill: var(--color-coral);
+  }
+
+  .pan {
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .pan-string {
+    stroke: var(--color-muted);
+    stroke-width: 1.5;
+  }
+
+  .pan-tray {
+    fill: var(--color-deep);
+  }
+
+  .pan-label {
+    fill: var(--color-deep);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .blk--value {
+    fill: var(--color-teal);
+  }
+
+  .blk--effort {
+    fill: #c9b994;
+  }
+
+  .blk--risk {
+    fill: var(--color-coral);
+  }
+
+  .blk--deps {
+    fill: #5d7d86;
+  }
+
+  .weigh-controls {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .factor {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .factor legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    margin-bottom: 0.35rem;
+    padding: 0;
+    color: var(--color-deep);
+    font-weight: 750;
+  }
+
+  .factor-hint {
+    flex-basis: 100%;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 450;
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+  }
+
+  .factor--value .swatch {
+    background: var(--color-teal);
+  }
+
+  .factor--effort .swatch {
+    background: #c9b994;
+  }
+
+  .factor--risk .swatch {
+    background: var(--color-coral);
+  }
+
+  .factor--deps .swatch {
+    background: #5d7d86;
+  }
+
+  .verdict {
+    padding: 1rem 1.2rem;
+    border-left: 4px solid var(--color-coral);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-bg);
+    color: var(--color-deep);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .needed {
+    border: 1px dashed var(--color-coral-strong);
+    background: #fdf5f2;
+    box-shadow: none;
+  }
+
+  /* 3. Breakdown */
+  .seg--steps {
+    border-radius: var(--radius-sm);
+  }
+
+  .seg--steps span {
+    border-radius: 6px;
+    font-size: 0.875rem;
+  }
+
+  .levels {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .level {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    margin-left: calc(var(--depth) * clamp(0.5rem, 0.2rem + 1.2vw, 1.25rem));
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--color-teal);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-teal-soft);
+    transition: background-color 0.2s ease;
+  }
+
+  .level-name {
+    color: var(--color-teal);
+    font-size: 0.8125rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .level-text {
+    color: var(--color-deep);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .level-check {
+    color: var(--color-muted);
+    font-size: 0.9063rem;
+    line-height: 1.45;
+  }
+
+  .level-check span {
+    display: inline-grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0.25rem;
+    border-radius: 50%;
+    background: var(--color-deep);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .ac {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .ac li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--color-deep);
+    font-weight: 550;
+    line-height: 1.45;
+  }
+
+  .ac li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-coral-strong);
+    font-weight: 800;
+  }
+
+  /* Show the breakdown down to the chosen level; the deepest one shown is highlighted. */
+  .breakdown:has(input[value='1']:checked) .level:nth-child(n + 2),
+  .breakdown:has(input[value='2']:checked) .level:nth-child(n + 3),
+  .breakdown:has(input[value='3']:checked) .level:nth-child(n + 4),
+  .breakdown:has(input[value='4']:checked) .level:nth-child(n + 5) {
+    display: none;
+  }
+
+  .breakdown:has(input[value='1']:checked) .level:nth-child(1),
+  .breakdown:has(input[value='2']:checked) .level:nth-child(2),
+  .breakdown:has(input[value='3']:checked) .level:nth-child(3),
+  .breakdown:has(input[value='4']:checked) .level:nth-child(4),
+  .breakdown:has(input[value='5']:checked) .level:nth-child(5) {
+    border-left-color: var(--color-coral);
+    background: var(--color-coral-soft);
+  }
+
+  :global(:root[data-motion='on']) .level {
+    animation: drop-in 0.35s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .breakdown-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .ticks {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .ticks li {
+    position: relative;
+    padding-left: 2rem;
+    line-height: 1.45;
+  }
+
+  .ticks li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  /* 4. People */
+  .story-steps {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .story-steps li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding-left: 2rem;
+  }
+
+  .story-dot {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--color-coral);
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+
+  .story-dot--award {
+    background: var(--color-coral);
+  }
+
+  .story-steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.4rem;
+    bottom: -0.9rem;
+    left: 0.43rem;
+    width: 2px;
+    background: var(--color-coral-soft);
+  }
+
+  @media (min-width: 44rem) {
+    .story-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .story-steps li {
+      padding: 1.75rem 0 0;
+    }
+
+    .story-steps li:not(:last-child)::after {
+      top: 0.43rem;
+      right: -1rem;
+      bottom: auto;
+      left: 1.25rem;
+      width: auto;
+      height: 2px;
+    }
+  }
+
+  .translations {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+  }
+
+  .translations div {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+  }
+
+  .translations dt {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .say {
+    margin: 0;
+    color: var(--color-deep);
+    font-size: 1.0313rem;
+    line-height: 1.5;
+  }
+
+  .say--engineer {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.9375rem;
+  }
+
+  .translate:has(input[value='plain']:checked) .say--engineer,
+  .translate:has(input[value='engineer']:checked) .say--plain {
+    display: none;
+  }
+
+  /* 5. Threads */
+  .thread-chart {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  /* Phones: each thread's name sits above its line, so the six stages get the full width. */
+  .thread-stages,
+  .thread {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.2rem 0;
+  }
+
+  .thread-stages span {
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .thread-name {
+    grid-column: 1 / -1;
+  }
+
+  .thread .thread-line {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 36rem) {
+    .thread-stages,
+    .thread {
+      grid-template-columns: 6.5rem repeat(6, minmax(0, 1fr));
+    }
+
+    .thread-stages span {
+      font-size: 0.8125rem;
+    }
+
+    .thread-stages span:first-child {
+      grid-column: 2;
+    }
+
+    .thread-name {
+      grid-column: 1;
+    }
+
+    .thread .thread-line {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .thread-name {
+    color: var(--color-deep);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .thread-line {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-teal);
+    transform-origin: left;
+    transition:
+      clip-path 0.5s cubic-bezier(0.2, 0, 0, 1),
+      background-color 0.3s ease;
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+
+  .thread:nth-child(3) .thread-line {
+    background: #2a8e8f;
+  }
+
+  .thread:nth-child(4) .thread-line {
+    background: #4aa3a0;
+  }
+
+  .thread:nth-child(5) .thread-line {
+    background: #5d7d86;
+  }
+
+  /* "Left to the end": only the test-and-launch stretch is coloured, in coral. */
+  .threads:has(input[value='end']:checked) .thread-line {
+    background: var(--color-coral);
+    clip-path: inset(0 16.66% 0 50% round 999px);
+  }
+
+  .thread-caption {
+    color: var(--color-deep);
+    font-weight: 600;
+  }
+
+  .threads:has(input[value='end']:checked) .thread-caption--throughout,
+  .threads:has(input[value='throughout']:checked) .thread-caption--end {
+    display: none;
+  }
+
+  .proof {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .proof {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .proof-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-teal);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    line-height: 1.5;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  a.proof-card:hover {
+    color: var(--color-text);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .proof-card--static {
+    border-top-color: var(--color-coral);
+  }
+
+  .proof-tag {
+    color: var(--color-teal);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .proof-card--static .proof-tag {
+    color: var(--color-coral-strong);
+  }
+
+  .proof-title {
+    color: var(--color-deep);
+    font-size: 1.1875rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  /* 6. Journey */
+  .journey-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .journey-track::before {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    right: 10%;
+    left: 10%;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-teal-soft);
+  }
+
+  .journey-track label {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .journey-track input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .journey-dot {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--color-teal);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-teal);
+    font-weight: 800;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+
+  .journey-title {
+    color: var(--color-deep);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .journey-track label:hover .journey-dot {
+    transform: scale(1.08);
+  }
+
+  .journey-track input:checked ~ .journey-dot {
+    border-color: var(--color-coral-strong);
+    background: var(--color-coral-strong);
+    color: #fff;
+  }
+
+  .journey-track input:focus-visible ~ .journey-dot {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 40rem) {
+    .journey-title {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .journey-panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+  }
+
+  .journey-panel + .journey-panel {
+    margin-top: 0.75rem;
+  }
+
+  .journey-example {
+    padding-left: 1rem;
+    border-left: 4px solid var(--color-coral);
+    color: var(--color-deep);
+    font-weight: 600;
+  }
+
+  /* With :has support, only the chosen stage's panel shows. */
+  .journey:has(input:checked) .journey-panel {
+    display: none;
+  }
+
+  .journey:has(input[value='1']:checked) .journey-panel:nth-child(1),
+  .journey:has(input[value='2']:checked) .journey-panel:nth-child(2),
+  .journey:has(input[value='3']:checked) .journey-panel:nth-child(3),
+  .journey:has(input[value='4']:checked) .journey-panel:nth-child(4),
+  .journey:has(input[value='5']:checked) .journey-panel:nth-child(5) {
+    display: grid;
+    margin-top: 0;
+  }
+
+  /* 7. Measure */
+  .oo-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .oo-list li {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-weight: 650;
+  }
+
+  .oo-list--outputs li {
+    border: 1.5px dashed var(--color-muted);
+    color: var(--color-muted);
+  }
+
+  .oo-list--outcomes li {
+    background: var(--color-teal);
+    color: #fff;
+  }
+
+  .oo-caption {
+    color: var(--color-deep);
+    font-weight: 600;
+  }
+
+  .oo:has(input[value='outcomes']:checked) :is(.oo-list--outputs, .oo-caption--outputs),
+  .oo:has(input[value='outputs']:checked) :is(.oo-list--outcomes, .oo-caption--outcomes) {
+    display: none;
+  }
+
+  .stats {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .stat {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    line-height: 1.4;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+
+  .stat:hover {
+    transform: translateY(-3px);
+  }
+
+  .stat-value {
+    font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.9688rem;
+    font-weight: 550;
+  }
+
+  .stat--coral {
+    background: var(--color-coral-soft);
+    color: var(--color-deep);
+  }
+
+  .stat--coral .stat-value {
+    color: var(--color-coral-strong);
+  }
+
+  .stat--deep,
+  .stat--deep:hover {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .stat--teal {
+    background: var(--color-teal-soft);
+    color: var(--color-deep);
+  }
+
+  .stat--teal .stat-value {
+    color: var(--color-teal);
+  }
+
+  .stat--coral:hover,
+  .stat--teal:hover {
+    color: var(--color-deep);
+  }
+
+  .diagnose-list {
+    display: grid;
+    gap: 0.5rem;
+    counter-reset: q;
+  }
+
+  @media (min-width: 40rem) {
+    .diagnose-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .diagnose-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-deep);
+    font-weight: 600;
+    line-height: 1.35;
+    counter-increment: q;
+  }
+
+  .diagnose-list li::before {
+    content: counter(q);
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-coral-soft);
+    color: var(--color-coral-strong);
+    font-weight: 800;
+  }
+
+  .loop-back {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border: 2px dashed var(--color-coral);
+    border-radius: var(--radius);
+    color: var(--color-deep);
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .loop-back:hover {
+    background: var(--color-coral-soft);
+    color: var(--color-deep);
+  }
+
+  .loop-back .loop-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.5rem;
+  }
+
+  /* ---- Principles ---- */
+  .principles-band {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .principles-band::before {
+    content: '';
+    position: absolute;
+    top: -12rem;
+    right: -10rem;
+    width: 32rem;
+    height: 32rem;
+    border: 3rem solid rgb(232 107 85 / 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .eyebrow--light {
+    color: #f3a593;
+  }
+
+  .principles-band h2 {
+    color: #fff;
+  }
+
+  .principles {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  }
+
+  @media (min-width: 40rem) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .principles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .principle {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.05);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .principle:hover {
+    border-color: var(--color-coral);
+    background: rgb(255 255 255 / 0.09);
+  }
+
+  .principle-num {
+    color: var(--color-coral);
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  .principle p {
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  /* Every other principle gets the coral treatment, so the grid has rhythm. */
+  .principle:nth-child(4n + 1),
+  .principle:nth-child(4n + 4) {
+    background: rgb(232 107 85 / 0.14);
+  }
+
+  .principle a {
+    color: #bfe0dd;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .principle a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  /* ---- Where next ---- */
+  .cases {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .cases {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cases {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .case {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    color: var(--color-deep);
+    line-height: 1.45;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+
+  .case:hover {
+    color: var(--color-deep);
+    transform: translateY(-3px);
+  }
+
+  .case-title {
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .case-more {
+    color: var(--color-coral-strong);
+    font-weight: 700;
+  }
+
+  .case--deep,
+  .case--deep:hover {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  .case--deep .case-more {
+    color: #f3a593;
+  }
+
+  .case--coral {
+    background: var(--color-coral-soft);
+  }
+
+  .case--teal {
+    background: var(--color-teal-soft);
+  }
+
+  .case--sand {
+    background: var(--color-sand);
+  }
+
+  .reading {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .reading h3 {
+    font-size: 1.25rem;
+  }
+
+  .reading ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 48rem) {
+    .reading ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 2rem;
+    }
+  }
+
+  .about-link {
+    margin-top: 2rem;
+    color: var(--color-muted);
+  }
+</style>

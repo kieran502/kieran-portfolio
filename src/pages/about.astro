@@ -479,6 +479,11 @@ const costaPage = Object.keys(import.meta.glob('./work/costa.astro')).length > 0
           </p>
         </div>
       </div>
+      <p class="how-more">
+        <a class="button button--outline" href="/how-i-work/">
+          See my full approach <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </p>
     </div>
   </section>
 
@@ -1170,6 +1175,10 @@ const costaPage = Object.keys(import.meta.glob('./work/costa.astro')).length > 0
     .principles {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+
+  .how-more {
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
   .nowrap {

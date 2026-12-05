@@ -299,6 +299,9 @@ const stepIcons = [
       <div class="approach-intro">
         <p class="eyebrow">My approach</p>
         <h2 id="approach-heading">How I work.</h2>
+        <a class="text-link approach-more" href="/how-i-work/">
+          My full approach <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </div>
       <ol class="approach" role="list">
         {
@@ -916,6 +919,10 @@ const stepIcons = [
   }
 
   /* ---------- How I work ---------- */
+  .approach-more {
+    margin-top: 1.25rem;
+  }
+
   .approach-band {
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
