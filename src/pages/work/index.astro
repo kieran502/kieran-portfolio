@@ -130,6 +130,9 @@ const groups = [
 
 <script>
   const draftParams = new URLSearchParams(location.search);
+  if (draftParams.get('drafts') === '1' && draftParams.get('project') === 'sealed-air-intellicare') {
+    location.replace(new URL('./sealed-air-revoflow/', location.href).href);
+  }
   if (draftParams.get('drafts') === '1') {
     document.querySelector<HTMLElement>('[data-draft-view]')?.removeAttribute('hidden');
     document.querySelector<HTMLElement>('[data-published-work]')?.setAttribute('hidden', '');
