@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CentricaCaseStudy from '../../components/CentricaCaseStudy.astro';
+import { getEntry } from 'astro:content';
+
+const project = await getEntry('projects', 'centrica-webxr');
+if (!project) throw new Error('The Centrica WebXR entry is missing.');
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary} wide sansHeadings>
+  <div class="container">
+    <CentricaCaseStudy />
+  </div>
+</BaseLayout>

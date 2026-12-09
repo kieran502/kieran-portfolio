@@ -50,11 +50,6 @@
     "summary": "A live augmented reality demonstration for CBBC\u2019s Technobabble that projected the presenter into an AR environment as virtual avatars, using a depth camera."
   },
   {
-    "id": "centrica-webxr",
-    "title": "Centrica Business Solutions WebXR",
-    "summary": "Prospective clients could use WebXR to explore Centrica\u2019s sustainable energy services directly in their browser."
-  },
-  {
     "id": "craftis",
     "title": "Craftis",
     "summary": "An augmented reality colouring app in which QR codes triggered activities that brought children\u2019s colouring to life with animation and sound."
