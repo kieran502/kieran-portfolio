@@ -1,0 +1,10 @@
+import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
+const source = new URL('../src/content/projects/intellibot/video-parts/', import.meta.url);
+const target = new URL('../public/media/intellibot/', import.meta.url);
+const files = (await readdir(source)).filter(f => /^part-\d\d\.b64$/.test(f)).sort();
+if (files.length !== 10) throw new Error('Intellibot video chunks missing');
+const data = Buffer.from((await Promise.all(files.map(f => readFile(new URL(f,source),'utf8')))).join(''), 'base64');
+if (data.length !== 7016283 || data.toString('ascii',4,8) !== 'ftyp') throw new Error('Intellibot video integrity check failed');
+await mkdir(target,{recursive:true});
+await writeFile(new URL('demo.mp4',target),data);
+console.log('Intellibot video prepared:',data.length,'bytes');

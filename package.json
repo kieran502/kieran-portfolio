@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "node scripts/prepare-intellibot.mjs && astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "deploy:review": "node scripts/deploy-review.mjs",
