@@ -1,0 +1,30 @@
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {inflateRawSync} from 'node:zlib';
+const archive=new URL('../Andersen-EV-portfolio-preview.zip',import.meta.url);
+const target=new URL('../public/media/andersen-ev/',import.meta.url);
+const zip=await readFile(archive);
+let e=zip.length-22;
+while(e>=Math.max(0,zip.length-65557)&&zip.readUInt32LE(e)!==0x06054b50)e--;
+if(e<Math.max(0,zip.length-65557))throw new Error('Invalid Andersen ZIP');
+let p=zip.readUInt32LE(e+16);
+const count=zip.readUInt16LE(e+10);
+let written=0;
+for(let i=0;i<count;i++){
+ if(zip.readUInt32LE(p)!==0x02014b50)throw new Error('Invalid ZIP entry');
+ const method=zip.readUInt16LE(p+10),size=zip.readUInt32LE(p+20),expected=zip.readUInt32LE(p+24),n=zip.readUInt16LE(p+28),x=zip.readUInt16LE(p+30),c=zip.readUInt16LE(p+32),offset=zip.readUInt32LE(p+42);
+ const path=zip.toString('utf8',p+46,p+46+n);
+ p+=46+n+x+c;
+ if(!path.startsWith('andersen-preview/')||path.endsWith('/'))continue;
+ const rel=path.slice('andersen-preview/'.length);
+ if(!rel||rel.split('/').some(s=>s==='..'||s==='.')||rel.includes('\\')||rel.includes(':')||rel.startsWith('/'))throw new Error('Unsafe archive entry');
+ if(zip.readUInt32LE(offset)!==0x04034b50)throw new Error('Invalid local entry');
+ const start=offset+30+zip.readUInt16LE(offset+26)+zip.readUInt16LE(offset+28);
+ const compressed=zip.subarray(start,start+size);
+ const data=method===0?compressed:method===8?inflateRawSync(compressed):null;
+ if(!data||data.length!==expected)throw new Error('Invalid compressed entry '+rel);
+ const file=new URL(rel.split('/').map(encodeURIComponent).join('/'),target);
+ await mkdir(new URL('./',file),{recursive:true});
+ await writeFile(file,data);written++;
+}
+if(!written)throw new Error('Andersen archive empty');
+console.log('Prepared Andersen EV assets:',written);
