@@ -4,7 +4,6 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { SECTORS, CAPABILITIES } from '../../content.config';
 import { getProjects } from '../../lib/content';
 import portfolioDrafts from '../../content/portfolio-drafts.json';
-import CentricaCaseStudy from '../../components/CentricaCaseStudy.astro';
 
 // One collection, every card the same size. Default order: projects with a full write-up
 // first (featured ones leading, as on the homepage), then the rest.
@@ -51,7 +50,6 @@ const groups = [
       </ul>
       {portfolioDrafts.map(({ title, summary, id }) => (
         <article data-draft-project={id} hidden>
-          {id === 'centrica-webxr' ? <CentricaCaseStudy /> : <Fragment>
           <p><a href="?drafts=1">All portfolio drafts</a></p>
           <h1>{title}</h1>
           <p>{summary}</p>
@@ -62,7 +60,6 @@ const groups = [
             <dt>What I delivered</dt><dd>To write</dd>
             <dt>Results</dt><dd>To write</dd>
           </dl>
-          </Fragment>}
         </article>
       ))}
     </section>
@@ -145,9 +142,7 @@ const groups = [
       document.querySelector('[data-draft-view]')?.setAttribute('aria-label', 'Portfolio draft');
       document.querySelector('[data-draft-view]')?.removeAttribute('aria-labelledby');
       project.hidden = false;
-      document.title = project.dataset.draftProject === 'centrica-webxr'
-        ? 'Centrica Business Solutions WebXR | Kieran Sawyer'
-        : `${project.querySelector('h1')?.textContent} | Portfolio drafts`;
+      document.title = `${project.querySelector('h1')?.textContent} | Portfolio drafts`;
     }
     const robots = document.createElement('meta');
     robots.name = 'robots';
