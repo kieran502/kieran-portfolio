@@ -180,11 +180,7 @@ const stages = [
         <article><h3>10 November 2023</h3><p>New masks and colouring activities.</p></article>
         <article><h3>31 July 2024</h3><p>Customisable trains, quizzes and new games.</p></article>
       </div>
-      <div class="store-proof">
-        <div><strong>1,000+</strong><span>Android downloads</span></div>
-        <p>The public Google Play listing displayed a 1,000+ downloads band when checked on 24 December 2026. This is an Android-only lower bound, not a measure of total downloads, active users or learning outcomes. The release dates above are from Apple’s version history.</p>
-      </div>
-      <p class="evidence-note">I do not have the internal usage figures or measured educational outcomes available to publish, so I have not attributed numerical improvements to the project.</p>
+      <p class="evidence-note">Release dates are from Apple’s version history.</p>
       <nav class="store-links" aria-label="Find the JourneyMaker app">
         <a class="button button--outline" href={apple} target="_blank" rel="noopener noreferrer">Apple App Store <span aria-hidden="true">↗</span></a>
         <a class="button button--outline" href={google} target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
@@ -262,9 +258,6 @@ const stages = [
   .release-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0;}
   .release-grid article{border-inline-start:3px solid #599f95;padding:.5rem 1rem;}
   .release-grid h3{font-size:1.25rem;margin-bottom:.5rem;}
-  .store-proof{display:grid;grid-template-columns:minmax(10rem,.4fr) 1fr;gap:1.75rem;align-items:center;background:#fff;padding:1.5rem;border-radius:.75rem;margin-top:2rem;}
-  .store-proof strong{display:block;font-size:clamp(2.35rem,4vw,3.4rem);line-height:1;color:var(--color-deep);}
-  .store-proof span{display:block;font-weight:700;margin-top:.35rem;}
   .store-links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1.75rem;}
   .source-credit a{text-underline-offset:.2rem;}
   @media(max-width: 56rem){
@@ -276,8 +269,7 @@ const stages = [
     .journey-tabs button{font-size:.77rem;padding-inline:0;}
     .journey-tabs li:not(:last-child)::after{width:calc(100% - 2rem);}
     .stage{padding:.8rem;}
-    .activity-grid,.offline-flow,.release-grid,.store-proof{grid-template-columns:1fr;gap:1rem;}
+    .activity-grid,.offline-flow,.release-grid{grid-template-columns:1fr;gap:1rem;}
     .offline-flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-1.12rem;right:50%;}
-    .store-proof{padding:1.2rem;}
   }
 </style>
