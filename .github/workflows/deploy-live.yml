@@ -1,6 +1,8 @@
 name: Deploy live portfolio
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       upload:
@@ -34,5 +36,5 @@ jobs:
           CPANEL_FTPS_HOST: ${{ secrets.CPANEL_FTPS_HOST }}
           CPANEL_FTPS_USER: ${{ secrets.CPANEL_FTPS_USER }}
           CPANEL_FTPS_PASSWORD: ${{ secrets.CPANEL_FTPS_PASSWORD }}
-          UPLOAD_LIVE_SITE: ${{ inputs.upload }}
+          UPLOAD_LIVE_SITE: ${{ github.event_name == 'push' || inputs.upload }}
 
