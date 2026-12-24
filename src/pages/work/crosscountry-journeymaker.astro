@@ -1,0 +1,283 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import IllustratedCaseStudy from '../../components/IllustratedCaseStudy.astro';
+import routes from '../../content/projects/crosscountry-journeymaker/route-selection.jpg';
+import facts from '../../content/projects/crosscountry-journeymaker/station-facts.jpg';
+import quiz from '../../content/projects/crosscountry-journeymaker/station-quiz.jpg';
+import train from '../../content/projects/crosscountry-journeymaker/train-customisation.jpg';
+import colouring from '../../content/projects/crosscountry-journeymaker/colouring-screen.jpg';
+import arColouring from '../../content/projects/crosscountry-journeymaker/ar-colouring.png';
+import puzzle from '../../content/projects/crosscountry-journeymaker/stem-puzzle.png';
+import posterImage from '../../content/projects/crosscountry-journeymaker/colouring-ar-poster.jpg';
+import arClip from '../../content/projects/crosscountry-journeymaker/colouring-to-ar.mp4?url';
+
+const project = await getEntry('projects', 'crosscountry-journeymaker');
+if (!project) throw new Error('CrossCountry JourneyMaker content entry missing.');
+const poster = (await getImage({ src: posterImage, width: 1280, format: 'jpg' })).src;
+const role = 'I led the product direction, client relationship and delivery of the redevelopment with a six-person core team. I coordinated UI design, 3D production, development and content rather than writing the code myself.';
+const apple = 'https://apps.apple.com/gb/app/crosscountry-journeymaker/id6449780071';
+const google = 'https://play.google.com/store/apps/details?hl=en_GB&id=com.CrossCountry.CrossCountryJourneymaker';
+const client = 'https://www.crosscountrytrains.co.uk/tickets-savings/crosscountry-trains-app';
+const harmony = 'https://www.harmony.co.uk/portfolio/crosscountry-journeymaker';
+const stages = [
+  { label: 'Choose a route', title: 'Make the journey the starting point', image: routes, alt: 'Original app route selection with the Birmingham to Manchester journey available and five other routes listed, two marked Coming Soon.', text: 'Choose a CrossCountry journey and explore its stations. The routes gave children something to discover beyond the individual games, with additional routes available to unlock as they progressed.' },
+  { label: 'Discover', title: 'Learn about the places along the line', image: facts, alt: 'Birmingham New Street fact card describing the station and city, with three short facts above an unlock button.', text: 'Each stop had facts and a short introduction to the area. I researched and assembled content using CrossCountry’s existing destination information, further research and AI-assisted research.' },
+  { label: 'Collect', title: 'Answer questions and earn rewards', image: quiz, alt: 'Original quiz asking how many stations there are in Birmingham city centre, with four possible answers.', text: 'Quizzes reinforced the facts. Children could collect station stamps in their map and passport book, earning points to spend on train upgrades.' },
+  { label: 'Build', title: 'Make a train of your own', image: train, alt: 'A red and gold steam locomotive paired with a purple carriage, with train upgrade controls on the right.', text: 'Points unlocked interchangeable locomotives and carriages spanning the past, present and future. Children could change the colours, parts, power or range and sounds, then explore and capture their creations in augmented reality.' },
+];
+---
+
+<IllustratedCaseStudy project={project} caption="Original JourneyMaker map artwork." role={role} problemHeading="The starting point">
+  <p slot="lead">CrossCountry wanted a way to entertain young passengers, particularly on longer journeys, while helping families discover the places served by its trains.</p>
+  <div slot="problem">
+    <p>There was already an app with a handful of simple games and digital colouring. The challenge was giving children a reason to keep coming back rather than spending a few minutes on each activity and moving on. Over approximately eight to ten weeks, we substantially overhauled the product, retaining and improving existing functionality while redesigning the interface and connecting the activities.</p>
+  </div>
+
+  <section class="band band--white journey" aria-labelledby="journey-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Product concept</p>
+        <h2 id="journey-heading">Make it a journey, not a menu of games.</h2>
+        <p>I pitched a system that connected learning about places and completing puzzles to rewards and train customisation. The client liked the idea, and it became the structure for the next iteration. Learning about each route earned rewards that could be spent customising trains, giving children a reason to explore the next route.</p>
+      </div>
+      <div class="experience" data-explorer>
+        <ol class="journey-tabs" role="list" aria-label="Explore the steps in JourneyMaker">
+          {stages.map((stage, i) => (
+            <li>
+              <button type="button" data-stage={i} aria-controls={`stage-${i}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="stop-marker" aria-hidden="true">{i + 1}</span><span>{stage.label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div class="stage-panels">
+          {stages.map((stage,i) => (
+            <article id={`stage-${i}`} class="stage" data-stage-panel={i}>
+              <figure>
+                <Image src={stage.image} alt={stage.alt} widths={[480, 800, 1200, 1536]} sizes="(min-width: 64rem) 55vw, 100vw" />
+                <figcaption>Original app screen</figcaption>
+              </figure>
+              <div class="stage-copy">
+                <h3>{stage.title}</h3>
+                <p>{stage.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="loop-footer">
+        <p><strong>Explore → Learn → Earn → Customise → Explore again</strong><br/>The rewards gave the learning activities a purpose and a reason to return.</p>
+        <button type="button" class="button button--outline" data-next-stage>Next stop</button>
+      </div>
+      <p class="evidence-note">These are screens from the released application. The steps above explain the product; they are not a playable recreation of the game.</p>
+    </div>
+  </section>
+
+  <section class="band activities" aria-labelledby="learning-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Learning through play</p>
+        <h2 id="learning-heading">Different activities, different skills.</h2>
+        <p>I wanted the entertainment to have an educational purpose without feeling like school. The mix included literacy through facts and questions, numeracy through points and upgrades, geography through the map, and logical thinking through STEM-inspired challenges.</p>
+      </div>
+      <div class="activity-grid">
+        <figure><Image src={puzzle} alt="Original app STEM puzzle: a set of connected controls on a train driver's console." widths={[340,526]} sizes="(min-width: 48rem) 33vw, 100vw" /><figcaption><strong>Problem-solving.</strong> Games and puzzles asked children to work through a challenge.</figcaption></figure>
+        <figure><Image src={colouring} alt="An original digital colouring page showing a train approaching a castle, partly coloured." widths={[480,800,1200]} sizes="(min-width: 48rem) 33vw, 100vw" /><figcaption><strong>Creative play.</strong> Digital colouring remained part of the experience.</figcaption></figure>
+        <figure><Image src={arColouring} alt="An augmented reality scene with a colourful tree, bees and flowers placed on the floor." widths={[340,526]} sizes="(min-width: 48rem) 33vw, 100vw" /><figcaption><strong>Augmented reality.</strong> Children could see their colouring come to life in 3D and use selfie filters.</figcaption></figure>
+      </div>
+      <div class="clip-section">
+        <div>
+          <h3>See a coloured scene come to life</h3>
+          <p>This short clip from the original project recording shows how a child could colour an illustration and then place its animated 3D counterpart into the surrounding space.</p>
+          <p class="evidence-note">Archive footage of the earlier colouring feature, 18 seconds, with no sound.</p>
+        </div>
+        <video controls playsinline preload="none" poster={poster} width="1280" height="592" aria-label="Original JourneyMaker colouring to augmented reality demonstration">
+          <source src={arClip} type="video/mp4"/>
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="offline-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Technical decisions</p>
+        <h2 id="offline-heading">It had to work between stations, even without a signal.</h2>
+        <p>Mobile connectivity on a moving train is unpredictable. The app’s activities were built to run offline, rather than stopping when there was no connection. External website links naturally needed internet access.</p>
+      </div>
+      <ol class="offline-flow" aria-label="Offline application and anonymous reporting">
+        <li><span class="node">Play on device</span><p>Activities continue without an internet connection. Anonymous statistics are retained locally.</p></li>
+        <li><span class="node">Connection returns</span><p>The app sends the queued statistics when an internet connection is available.</p></li>
+        <li><span class="node">Review usage</span><p>A web dashboard helps the team see installs, interactions and unlocks, and identify popular features.</p></li>
+      </ol>
+      <p class="after-flow">I introduced this reporting approach so we could make more informed product decisions without collecting identifiable information about children.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="decisions-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Product decisions</p>
+        <h2 id="decisions-heading">What needed to change, and why.</h2>
+        <p>Expand each decision to see how I approached the redevelopment.</p>
+      </div>
+      <div class="decision-grid">
+        <details open><summary>Consistent design</summary><p>The previously approved interface used inconsistent colours for similar actions and did not fully align with CrossCountry’s brand guidelines. I explained the usability and brand implications, secured client agreement to change it, and worked with the UI designer to deliver the redesign.</p></details>
+        <details><summary>Better colouring in AR</summary><p>One of the most challenging technical tasks was improving the mapping of photographs of children’s colouring onto the 3D augmented reality models, so their artwork wrapped around the models more accurately.</p></details>
+        <details><summary>Performance by design</summary><p>My experience with mobile and AR development helped us set realistic model sizes and processing requirements before production, reducing unexpected performance issues across devices.</p></details>
+        <details><summary>Room for the next release</summary><p>The route, question and reward structure was designed to accommodate future locations and activities, creating a practical route to expand the experience rather than rebuilding it each time.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="role-heading">
+    <div class="container leadership">
+      <div>
+        <p class="eyebrow">My contribution</p>
+        <h2 id="role-heading">Taking the product idea into delivery.</h2>
+        <p>I worked directly with the client to shape the direction, pitched the collect-and-customise concept, and led a six-person core team across UI, 3D design, development and content.</p>
+        <p>That included sourcing the information about destinations, specifying how the experience should work, managing 3D and development delivery, and keeping CrossCountry involved through feedback as the app evolved.</p>
+      </div>
+      <dl class="role-details">
+        <div><dt>Product direction</dt><dd>Defined the learning and reward system, and the experience for children and families.</dd></div>
+        <div><dt>Technical leadership</dt><dd>Directed development, including offline play and anonymous reporting.</dd></div>
+        <div><dt>Content and creative production</dt><dd>Researched destination facts, briefed the 3D team and oversaw delivery of the visual material.</dd></div>
+        <div><dt>Client and launch support</dt><dd>Managed feedback, both iOS and Android releases, store submissions and listing updates, and supported the PR launch with app renders and videos.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="business-heading">
+    <div class="container business">
+      <div>
+        <p class="eyebrow">Commercial thinking</p>
+        <h2 id="business-heading">Build something worth extending.</h2>
+        <p>As well as the passenger experience, I wanted the app to give CrossCountry a reason to add new content. The map included planned future routes, creating a reason for families to return and a structure for future work as the client chose to expand the product.</p>
+        <p>The ongoing versions generated several times the original project value for Harmony, alongside recurring annual support fees. I developed the relationship beyond the original engagement by identifying future opportunities that also made sense for the client.</p><p>We also kept CrossCountry’s catering offer in mind. Food facts, supporting visuals and a link to the onboard menu made it accessible to families without turning children’s activities into a sales experience.</p>
+      </div>
+      <figure class="expansion-image">
+        <Image src={routes} alt="JourneyMaker route menu with Reading to Bournemouth and Cardiff to Cheltenham marked Coming Soon." widths={[480,800,1200,1536]} sizes="(min-width: 60rem) 45vw, 100vw"/>
+        <figcaption>Two of the planned routes shown as Coming Soon in the original release screenshot.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band releases" aria-labelledby="outcome-heading">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Delivery and outcome</p>
+        <h2 id="outcome-heading">A free app for families, with room to grow.</h2>
+        <p>JourneyMaker was released on iOS and Android. CrossCountry was very pleased with the relaunch, particularly the connected story, educational purpose and greater replayability. The team continued supporting the product with security and app store updates, new routes and locations, and additional functionality. We also supported their external PR team with product visuals and videos for social media.</p>
+      </div>
+      <div class="release-grid outcomes">
+        <article><h3>8–10 weeks</h3><p>Approximate redevelopment period.</p></article>
+        <article><h3>6 people</h3><p>Core multidisciplinary delivery team.</p></article>
+        <article><h3>Several times</h3><p>Original project value generated by ongoing versions, plus annual support revenue.</p></article>
+      </div>
+      <div class="release-grid">
+        <article><h3>16 August 2023</h3><p>First iOS release.</p></article>
+        <article><h3>10 November 2023</h3><p>New masks and colouring activities.</p></article>
+        <article><h3>31 July 2024</h3><p>Customisable trains, quizzes and new games.</p></article>
+      </div>
+      <div class="store-proof">
+        <div><strong>1,000+</strong><span>Android downloads</span></div>
+        <p>The public Google Play listing displayed a 1,000+ downloads band when checked on 24 December 2026. This is an Android-only lower bound, not a measure of total downloads, active users or learning outcomes. The release dates above are from Apple’s version history.</p>
+      </div>
+      <p class="evidence-note">I do not have the internal usage figures or measured educational outcomes available to publish, so I have not attributed numerical improvements to the project.</p>
+      <nav class="store-links" aria-label="Find the JourneyMaker app">
+        <a class="button button--outline" href={apple} target="_blank" rel="noopener noreferrer">Apple App Store <span aria-hidden="true">↗</span></a>
+        <a class="button button--outline" href={google} target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={client} target="_blank" rel="noopener noreferrer">CrossCountry’s app information <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="source-credit">Original screenshots and artwork from the project, including <a href={harmony} target="_blank" rel="noopener noreferrer">Harmony Studios’ published case study</a>. The video is original archived project footage, hosted here.</p>
+    </div>
+  </section>
+</IllustratedCaseStudy>
+
+<script>
+  const groups = document.querySelectorAll<HTMLElement>('[data-explorer]');
+  for (const group of groups) {
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-stage]'));
+    const panels = Array.from(group.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+    let active = 0;
+    const setStage = (index: number) => {
+      active = index;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+    };
+    buttons.forEach((button, i) => {
+      button.addEventListener('click', () => setStage(i));
+    });
+    document.querySelector<HTMLButtonElement>("[data-next-stage]")?.addEventListener("click", () => setStage((active + 1) % buttons.length));
+    setStage(0);
+  }
+</script>
+
+<style>
+  .loop-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.25rem;flex-wrap:wrap;}
+  .loop-footer p{margin:0;}
+  .decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;align-items:start;}
+  .decision-grid details{background:white;border:1px solid #c6d9d1;border-radius:.75rem;padding:1.2rem;}
+  .decision-grid summary{cursor:pointer;font-weight:750;color:var(--color-deep);}
+  .decision-grid details p{margin-top:.8rem;}
+  .outcomes{margin-bottom:1.5rem;}
+  .section-intro {max-width: 49rem; margin-bottom: 2rem;}
+  .section-intro > p:last-child{margin-top: 1rem;}
+  h3 {font-size:clamp(1.25rem,1rem + .65vw,1.65rem); line-height:1.2;}
+  .experience {border:1px solid var(--color-line, #d8e4de); border-radius:var(--radius,1rem); padding:clamp(1rem, 3vw, 2rem);background:#eef4ef;}
+  .journey-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;list-style:none;margin:0;padding:0 0 1.5rem;}
+  .journey-tabs li{position:relative;}
+  .journey-tabs li:not(:last-child)::after{content:"";position:absolute;top:1.15rem;left:calc(50% + 1.2rem);width:calc(100% - 1.4rem);border-top:2px solid #bbcfc7;pointer-events:none;}
+  .journey-tabs button{width:100%;border:0;background:transparent;color:var(--color-deep);font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:0 .3rem;}
+  .stop-marker{height:2.3rem;width:2.3rem;border-radius:50%;border:2px solid #8eada7;background:#fff;color:#276960;display:grid;place-items:center;font-size:.92rem;position:relative;z-index:1;}
+  .journey-tabs button[aria-pressed=true] .stop-marker{background:var(--color-deep);border-color:var(--color-deep);color:white;}
+  .journey-tabs button[aria-pressed=true] span:last-child{color:var(--color-deep);text-decoration:underline;text-underline-offset:.28rem;}
+  .stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:2rem;background:white;border-radius:calc(var(--radius,1rem) * .85);padding:clamp(1rem,2vw,1.7rem);}
+  .stage + .stage {margin-top:1rem;}
+  .stage[hidden]{display:none;}
+  .stage-copy h3{margin-bottom:.8rem;}
+  figure{margin:0;min-width:0;}
+  figure img{display:block;width:100%;height:auto;border-radius:.55rem;}
+  figcaption{margin-top:.65rem;font-size:.88rem;line-height:1.5;color:var(--color-muted);}
+  .evidence-note,.source-credit{font-size:.88rem;line-height:1.55;color:var(--color-muted);margin-top:1rem;}
+  .activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
+  .activity-grid figure img{aspect-ratio:2.16;object-fit:contain;background:#fff;}
+  .activity-grid strong{display:block;color:var(--color-deep);font-size:1rem;}
+  .clip-section{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;gap:clamp(1.5rem,3vw,3rem);border-top:1px solid #ccdcd7;padding-top:2rem;margin-top:2.5rem;}
+  .clip-section h3{margin-bottom:.8rem;}
+  .clip-section video{display:block;width:100%;height:auto;background:var(--color-deep);border-radius:.75rem;}
+  .offline-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;}
+  .offline-flow li{position:relative;padding:1.4rem;border-top:3px solid #599f95;background:#eef4ef;border-radius:.75rem;}
+  .offline-flow li:not(:last-child)::after{content:"→";position:absolute;right:-1.22rem;top:1.15rem;font-size:1.2rem;color:#337a71;}
+  .node{display:block;font-size:1.2rem;line-height:1.3;font-weight:700;margin-bottom:.6rem;color:var(--color-deep);}
+  .after-flow{max-width:49rem;margin-top:1.5rem;}
+  .leadership,.business{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.75rem,3vw,4rem);align-items:center;}
+  .leadership p:not(.eyebrow),.business p:not(.eyebrow){margin-top:1rem;}
+  .role-details{margin:0;}
+  .role-details div{border-block-end:1px solid #c6d9d1;padding:1rem 0;}
+  .role-details div:first-child{padding-top:0;}
+  .role-details dt{font-weight:750;font-size:1.05rem;color:var(--color-deep);}
+  .role-details dd{margin:.35rem 0 0;}
+  .release-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0;}
+  .release-grid article{border-inline-start:3px solid #599f95;padding:.5rem 1rem;}
+  .release-grid h3{font-size:1.25rem;margin-bottom:.5rem;}
+  .store-proof{display:grid;grid-template-columns:minmax(10rem,.4fr) 1fr;gap:1.75rem;align-items:center;background:#fff;padding:1.5rem;border-radius:.75rem;margin-top:2rem;}
+  .store-proof strong{display:block;font-size:clamp(2.35rem,4vw,3.4rem);line-height:1;color:var(--color-deep);}
+  .store-proof span{display:block;font-weight:700;margin-top:.35rem;}
+  .store-links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1.75rem;}
+  .source-credit a{text-underline-offset:.2rem;}
+  @media(max-width: 56rem){
+    .stage,.clip-section,.leadership,.business{grid-template-columns:1fr;gap:1.25rem;}
+    .activity-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media(max-width: 36rem){
+    .journey-tabs{gap:.25rem;padding-bottom:1rem;}
+    .journey-tabs button{font-size:.77rem;padding-inline:0;}
+    .journey-tabs li:not(:last-child)::after{width:calc(100% - 2rem);}
+    .stage{padding:.8rem;}
+    .activity-grid,.offline-flow,.release-grid,.store-proof{grid-template-columns:1fr;gap:1rem;}
+    .offline-flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-1.12rem;right:50%;}
+    .store-proof{padding:1.2rem;}
+  }
+</style>
