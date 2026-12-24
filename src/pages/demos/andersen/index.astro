@@ -1,0 +1,44 @@
+---
+/* The archived 2024 A2/A3 portfolio demo, served with local models and viewer code. */
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Andersen EV interactive charger configurator</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    import '@google/model-viewer';
+  </script>
+  <script is:inline defer src="./config.js"></script>
+  <script is:inline defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="demo" aria-label="Interactive charger configurator">
+      <div class="stage">
+        <model-viewer id="viewer" ar ar-placement="wall" ar-modes="webxr quick-look scene-viewer" camera-controls interaction-prompt="none" touch-action="pan-y" environment-image="neutral" shadow-intensity="1" camera-orbit="20deg 90deg 1.235m" field-of-view="26deg" alt="Interactive Andersen electric vehicle charger">
+          <button slot="ar-button" class="ar">View on your wall in AR</button>
+        </model-viewer>
+        <p id="status" role="status">Loading A3 3D model…</p>
+        <p class="hint">Drag to rotate · Pinch or scroll to zoom</p>
+      </div>
+      <div class="controls">
+        <p class="eyebrow">Try the original models</p>
+        <div class="switch" role="group" aria-label="Charger model">
+          <button type="button" data-model="A3" aria-pressed="true">A3</button>
+          <button type="button" data-model="A2" aria-pressed="false">A2</button>
+        </div>
+        <h1>Choose your finishes</h1>
+        <fieldset><legend>Body colour <span id="body-label"></span></legend><div class="swatches" id="body"></div></fieldset>
+        <fieldset><legend>Front panel <span id="front-label"></span></legend><div class="swatches" id="front"></div></fieldset>
+        <button type="button" id="reset" class="reset">Reset finishes</button>
+        <p class="note">Portfolio demonstration of the 2024 models. Not a current product catalogue or purchasing tool. AR requires a compatible device.</p>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to use the 3D configurator.</p></noscript>
+  </main>
+</body>
+</html>

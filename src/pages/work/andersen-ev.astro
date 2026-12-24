@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import hero from '../../content/projects/andersen-ev/hero.webp';
+import demoCover from '../../content/projects/andersen-ev/demo-cover.webp';
+
+const project = await getEntry('projects', 'andersen-ev');
+if (!project) throw new Error('The Andersen EV project entry is missing.');
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary} wide sansHeadings>
+  <div class="container">
+    <article class="andersen-case">
+      <p class="case-top"><a href="../">← Selected work</a></p>
+      <header class="case-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Andersen EV · Interactive 3D and AR</p>
+          <h1>Choosing a charge point that suits your home.</h1>
+          <p class="hero-lede">A browser-based experience that lets customers explore a premium EV charger, customise its finishes and visualise it on their own wall.</p>
+          <p>Building on an earlier A2 project, I led the A3 work with Andersen EV, combining client management, team leadership and hands-on technical delivery.</p>
+          <a class="primary-link" href="#andersen-demo">Try the interactive configurator <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="hero-visual">
+          <Image src={hero} alt="Andersen A3 3D charge point with a contrasting body and front panel finish." widths={[460, 720, 1080]} sizes="(max-width: 900px) 100vw, 48vw" loading="eager" />
+          <figcaption>The archived A3 model, shown using the restored 3D configurator.</figcaption>
+        </figure>
+      </header>
+      <nav class="case-nav" aria-label="Andersen EV case study sections">
+        <a href="#andersen-challenge">The challenge</a>
+        <a href="#andersen-demo">Live demo</a>
+        <a href="#andersen-approach">The approach</a>
+        <a href="#andersen-contribution">My contribution</a>
+      </nav>
+
+      <section class="case-section split" id="andersen-challenge">
+        <div><p class="eyebrow">The challenge</p><h2>Help customers choose a finish with confidence.</h2></div>
+        <div>
+          <p class="question">What will the charger look like on my house?</p>
+          <p>Andersen offers a choice of colours and front panel materials rather than a single standard finish. Product photos can only show a handful of those choices.</p>
+          <p>The A3 needed a browser-based experience that let people compare the finishes independently, rotate the charger in 3D and, on supported devices, place it against their own wall using augmented reality.</p>
+        </div>
+      </section>
+
+      <section class="demo-section" id="andersen-demo" aria-labelledby="andersen-demo-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Try it for yourself</p><h2 id="andersen-demo-heading">Customise the A3 or A2.</h2></div>
+          <p>Choose a model, then change the body colour and front panel. Drag to rotate it and use a compatible mobile device to try AR.</p>
+        </div>
+        <div class="demo-stage">
+          <div class="demo-cover" data-andersen-cover>
+            <Image src={demoCover} alt="Preview of the Andersen EV configurator with the rotatable A3 model and material swatches." widths={[540, 800, 1200]} sizes="(max-width: 900px) 100vw, 82vw" loading="lazy" />
+            <div class="launch-panel">
+              <h3>Explore the charger in 3D</h3>
+              <p>The model and interactive controls load when you launch it.</p>
+              <button class="primary-link" type="button" data-andersen-launch>Launch interactive demo <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div data-andersen-frame></div>
+        </div>
+        <div class="demo-footer">
+          <p>This portfolio version uses the archived 2024 models and finishes. It is not Andersen’s current retail catalogue and does not take orders.</p>
+          <a href="../../demos/andersen/" target="_blank" rel="noopener" data-andersen-demo-url>Open demo in a new tab ↗</a>
+        </div>
+        <noscript><p>Open the demo in a new tab and enable JavaScript to explore the configurator.</p></noscript>
+      </section>
+
+      <section class="case-section approach" id="andersen-approach">
+        <div class="section-heading">
+          <div><p class="eyebrow">The approach</p><h2>One model, a choice of finishes.</h2></div>
+          <p>The portfolio demo retains the original A2 and A3 GLB geometry and materials, adapted so body and front panel selections work independently.</p>
+        </div>
+        <div class="facts">
+          <div><strong>247</strong><span>A3 model combinations</span><small>Archived model variations</small></div>
+          <div><strong>234</strong><span>A2 model combinations</span><small>Archived model variations</small></div>
+          <div><strong>Web-based</strong><span>No separate configurator app</span><small>AR availability depends on the device</small></div>
+        </div>
+        <div class="approach-copy">
+          <div><h3>Change the finishes</h3><p>Using material variations within the GLB model means the same 3D geometry can be used for many combinations of body colour and front panel material.</p></div>
+          <div><h3>See it in context</h3><p>Browser-based 3D makes the charger easy to explore on a product page, with the option to see it on a wall in AR where the device supports it.</p></div>
+        </div>
+        <p class="qualification">The combination counts describe the archived model variations, not the number of products commercially available today.</p>
+      </section>
+
+      <section class="case-section split contribution" id="andersen-contribution">
+        <div><p class="eyebrow">My contribution</p><h2>Commercial and technical delivery.</h2></div>
+        <div>
+          <p>My main involvement was the A3 project, although it built on the earlier A2 experience. I handled sales and client management, led the team and managed production of the 3D assets.</p>
+          <p>I also prepared the model variations in Blender, built the HTML interface, programmed the functionality around the viewer and carried out testing.</p>
+          <p>The demo above is an adapted portfolio edition of the original project, with the models and supporting assets hosted alongside this website.</p>
+          <p class="tech"><strong>Technology:</strong> Blender, GLB, HTML, JavaScript, web-based 3D and augmented reality.</p>
+        </div>
+      </section>
+      <aside class="next-project">
+        <div><p class="eyebrow">More of my work</p><h2>Interactive product and service experiences.</h2></div>
+        <a href="../centrica-webxr/">Centrica Business Solutions <span>Explore energy technologies in 3D ↗</span></a>
+        <a href="../costa/">Costa Express <span>Help store teams troubleshoot machines ↗</span></a>
+      </aside>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const demoLink = document.querySelector<HTMLAnchorElement>('[data-andersen-demo-url]');
+  const launch = document.querySelector<HTMLButtonElement>('[data-andersen-launch]');
+  launch?.addEventListener('click', () => {
+    if (!demoLink) return;
+    const frame = document.createElement('iframe');
+    frame.src = demoLink.href;
+    frame.title = 'Andersen EV A3 and A2 interactive 3D charger configurator';
+    frame.allow = 'fullscreen; xr-spatial-tracking';
+    frame.setAttribute('allowfullscreen', '');
+    frame.style.cssText = 'display:block;width:100%;height:610px;border:0;background:#e6ebe7';
+    let observer: ResizeObserver | undefined;
+    frame.addEventListener('load', () => {
+      try {
+        const document = frame.contentDocument;
+        if (!document?.body) return;
+        const resize = () => { frame.style.height = document.body.scrollHeight + 'px'; };
+        observer?.disconnect();
+        observer = new ResizeObserver(resize);
+        observer.observe(document.body);
+        resize();
+      } catch {
+        // The standalone link remains available if the frame cannot be resized.
+      }
+    });
+    document.querySelector('[data-andersen-frame]')?.replaceChildren(frame);
+    document.querySelector<HTMLElement>('[data-andersen-cover]')?.setAttribute('hidden', '');
+    frame.focus();
+  });
+</script>
+
+<style>
+  .andersen-case{--case-teal:#087779;--case-ink:#163a3b;--case-coral:#e86b55;--case-pale:#eaf2ed;max-width:1280px;margin:0 auto;padding:24px 0 70px;color:#243b3b}
+  .andersen-case [hidden]{display:none!important}
+  .case-top{font-size:.85rem;margin:0 0 35px}
+  .case-top a{color:var(--case-teal)}
+  .case-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+  .eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--case-teal);margin:0 0 14px}
+  h1,h2,h3{font-family:'Figtree Variable',sans-serif;letter-spacing:-.04em;line-height:1.08;color:var(--case-ink);text-wrap:balance}
+  h1{font-size:clamp(2.8rem,5vw,4.45rem);margin:0 0 24px;max-width:15ch}
+  h2{font-size:clamp(2rem,3.4vw,3.15rem);margin:0 0 22px}
+  h3{font-size:1.55rem;margin:0 0 14px}
+  p{line-height:1.65}.hero-lede{font-size:1.3rem;line-height:1.45;max-width:40ch}.hero-copy>p:not(.eyebrow){max-width:50ch}
+  .primary-link{display:inline-flex;gap:22px;justify-content:space-between;align-items:center;border:0;border-radius:10px;background:var(--case-teal);color:white;padding:15px 21px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+  .primary-link:hover{background:#075d5e}.hero-copy .primary-link{margin-top:12px}
+  .hero-visual{margin:0;background:var(--case-pale);border:1px solid #cdded6;border-radius:24px;overflow:hidden}
+  .hero-visual img{display:block;width:100%;height:auto;aspect-ratio:1.3;object-fit:cover}
+  figcaption{font-size:.8rem;line-height:1.5;padding:16px 22px}
+  .case-nav{display:flex;flex-wrap:wrap;gap:12px 28px;border-block:1px solid #cad7d1;margin:48px 0 0;padding:19px 0}
+  .case-nav a{color:var(--case-ink);font-weight:650;font-size:.95rem;text-decoration:none}.case-nav a:hover{text-decoration:underline}
+  .case-section{padding:72px 0;scroll-margin-top:90px}
+  .split{display:grid;grid-template-columns:1fr 1.3fr;gap:64px}.split>div:last-child{max-width:66ch}.split>div:last-child>p:first-child{margin-top:0}
+  .question{font-size:1.8rem;line-height:1.35;font-weight:600;letter-spacing:-.025em;color:var(--case-teal)}
+  .demo-section{scroll-margin-top:90px;background:var(--case-pale);border-radius:24px;padding:36px}
+  .section-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:25px}.section-heading>p{max-width:42ch;margin-bottom:22px}.section-heading h2{max-width:21ch}
+  .demo-stage{background:white;border:1px solid #c5d8d0;border-radius:16px;overflow:hidden}
+  .demo-cover{position:relative}.demo-cover>img{width:100%;height:auto;max-height:560px;object-fit:cover;display:block;filter:brightness(.94)}
+  .launch-panel{position:absolute;inset:auto 24px 24px;background:#fffef9;padding:22px 26px;border-radius:14px;width:fit-content;max-width:calc(100% - 48px);box-shadow:0 4px 25px #173a3b20}
+  .launch-panel h3{margin-bottom:6px}.launch-panel p{margin:0 0 16px}
+  .demo-footer{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:16px;font-size:.8rem}.demo-footer p{max-width:65ch;margin:0}.demo-footer a{color:var(--case-teal);white-space:nowrap}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 34px}.facts>div{display:grid;align-content:start;gap:8px;border:1px solid #cad7d1;border-radius:14px;padding:24px}.facts strong{font-size:clamp(1.7rem,3vw,3.1rem);letter-spacing:-.05em;line-height:1.1;color:var(--case-teal)}.facts span{font-weight:650}.facts small{color:#53655e;line-height:1.4}
+  .approach-copy{display:grid;grid-template-columns:1fr 1fr;gap:40px}.approach-copy p{max-width:55ch}.qualification{font-size:.82rem;color:#53655e}
+  .contribution{border-top:1px solid #cad7d1}.tech{font-size:.9rem;color:var(--case-teal)}
+  .next-project{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px;border-top:1px solid #cad7d1;padding-top:40px;align-items:center}
+  .next-project h2{font-size:1.7rem}.next-project>a{border:1px solid #cad7d1;border-radius:12px;padding:24px;color:var(--case-teal);font-weight:700;text-decoration:none;font-size:1.2rem}.next-project span{display:block;font-size:.9rem;font-weight:400;margin-top:9px;line-height:1.5}
+  :is(a,button):focus-visible{outline:3px solid var(--case-coral);outline-offset:5px}
+  @media(max-width:900px){.case-hero{grid-template-columns:1fr}.hero-visual img{aspect-ratio:1.5}.split{gap:16px;grid-template-columns:1fr}.section-heading{display:block}.section-heading>p{max-width:65ch}.next-project{grid-template-columns:1fr 1fr}.next-project>div{grid-column:1/-1}}
+  @media(max-width:560px){.case-section{padding:45px 0}.case-hero{gap:24px}h1{font-size:3rem}.demo-section{padding:20px 12px;margin-inline:-8px}.demo-cover>img{min-height:240px;object-fit:cover;object-position:left center}.launch-panel{position:static;padding:18px;max-width:none;border-radius:0;width:auto}.launch-panel h3{font-size:1.4rem}.primary-link{font-size:.95rem}.demo-footer{display:block}.demo-footer a{display:inline-block;margin-top:12px}.facts,.approach-copy,.next-project{grid-template-columns:1fr;gap:12px}.facts>div{padding:20px}.question{font-size:1.5rem}}
+</style>
