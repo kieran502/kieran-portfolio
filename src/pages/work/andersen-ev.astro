@@ -4,6 +4,8 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import hero from '../../content/projects/andersen-ev/hero.webp';
 import demoCover from '../../content/projects/andersen-ev/demo-cover.webp';
+import arBrick from '../../content/projects/andersen-ev/ar-brick-wall.jpg';
+import arClad from '../../content/projects/andersen-ev/ar-clad-wall.jpg';
 
 const project = await getEntry('projects', 'andersen-ev');
 if (!project) throw new Error('The Andersen EV project entry is missing.');
@@ -39,6 +41,7 @@ if (!project) throw new Error('The Andersen EV project entry is missing.');
           <p class="question">What will the charger look like on my house?</p>
           <p>Andersen offers a choice of colours and front panel materials rather than a single standard finish. Product photos can only show a handful of those choices.</p>
           <p>The A3 needed a browser-based experience that let people compare the finishes independently, rotate the charger in 3D and, on supported devices, place it against their own wall using augmented reality.</p>
+          <p><a href="https://andersen-ev.com/pages/andersen-a3" target="_blank" rel="noopener">Andersen’s current A3 product page</a> explains why the choice of colours, wooden panels and special finishes is central to the product.</p>
         </div>
       </section>
 
@@ -68,7 +71,7 @@ if (!project) throw new Error('The Andersen EV project entry is missing.');
       <section class="case-section approach" id="andersen-approach">
         <div class="section-heading">
           <div><p class="eyebrow">The approach</p><h2>One model, a choice of finishes.</h2></div>
-          <p>The portfolio demo retains the original A2 and A3 GLB geometry and materials, adapted so body and front panel selections work independently.</p>
+          <p>Our 3D team used Andersen’s CAD files to create optimised models and textures. The portfolio demo retains the original A2 and A3 GLB geometry and materials, adapted so body and front panel selections work independently.</p>
         </div>
         <div class="facts">
           <div><strong>247</strong><span>A3 model combinations</span><small>Archived model variations</small></div>
@@ -82,6 +85,18 @@ if (!project) throw new Error('The Andersen EV project entry is missing.');
         <p class="qualification">The combination counts describe the archived model variations, not the number of products commercially available today.</p>
       </section>
 
+      <section class="ar-gallery" aria-labelledby="andersen-ar-title">
+        <div class="ar-story">
+          <p class="eyebrow">Augmented reality</p>
+          <h2 id="andersen-ar-title">See the finish against your own wall.</h2>
+          <p>The original mobile experience placed the configured charge point in the camera view. Customers could then save or share a photo of their preferred combination.</p>
+          <p>These images show the project in use, rather than a conceptual illustration.</p>
+          <p class="qualification">Source: <a href="https://www.harmony.co.uk/portfolio/webxr-andersen-ev-charge-points" target="_blank" rel="noopener">Harmony Studios’ original Andersen case study.</a></p>
+        </div>
+        <figure><Image src={arBrick} alt="AR preview of an Andersen charge point with a wooden finish against a brick wall." widths={[225,450]} sizes="(max-width: 560px) 44vw, 24vw" loading="lazy" /><figcaption>Wooden fascia on brick.</figcaption></figure>
+        <figure><Image src={arClad} alt="AR preview of a light front panel and blue body against dark exterior cladding." widths={[225,450]} sizes="(max-width: 560px) 44vw, 24vw" loading="lazy" /><figcaption>Light fascia on dark cladding.</figcaption></figure>
+      </section>
+
       <section class="case-section split contribution" id="andersen-contribution">
         <div><p class="eyebrow">My contribution</p><h2>Commercial and technical delivery.</h2></div>
         <div>
@@ -91,6 +106,10 @@ if (!project) throw new Error('The Andersen EV project entry is missing.');
           <p class="tech"><strong>Technology:</strong> Blender, GLB, HTML, JavaScript, web-based 3D and augmented reality.</p>
         </div>
       </section>
+      <aside class="client-feedback" aria-label="Client feedback">
+        <div><p class="eyebrow">A3 launch delivery</p><strong>Under two weeks</strong></div>
+        <div><blockquote>“Harmony supported this in less than 2 weeks on time and spec.”</blockquote><p>Gary Pearson, Chief Operating Officer, Andersen EV<br /><a href="https://www.harmony.co.uk/portfolio/webxr-andersen-ev-charge-points" target="_blank" rel="noopener">Original client testimonial</a></p></div>
+      </aside>
       <aside class="next-project">
         <div><p class="eyebrow">More of my work</p><h2>Interactive product and service experiences.</h2></div>
         <a href="../centrica-webxr/">Centrica Business Solutions <span>Explore energy technologies in 3D ↗</span></a>
@@ -162,10 +181,19 @@ if (!project) throw new Error('The Andersen EV project entry is missing.');
   .demo-footer{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:16px;font-size:.8rem}.demo-footer p{max-width:65ch;margin:0}.demo-footer a{color:var(--case-teal);white-space:nowrap}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 34px}.facts>div{display:grid;align-content:start;gap:8px;border:1px solid #cad7d1;border-radius:14px;padding:24px}.facts strong{font-size:clamp(1.7rem,3vw,3.1rem);letter-spacing:-.05em;line-height:1.1;color:var(--case-teal)}.facts span{font-weight:650}.facts small{color:#53655e;line-height:1.4}
   .approach-copy{display:grid;grid-template-columns:1fr 1fr;gap:40px}.approach-copy p{max-width:55ch}.qualification{font-size:.82rem;color:#53655e}
+  .ar-gallery{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:22px;align-items:center;padding:32px;background:var(--case-pale);border-radius:24px;margin-bottom:55px}
+  .ar-gallery figure{margin:0;overflow:hidden;border-radius:12px;background:#fff}
+  .ar-gallery img{display:block;width:100%;height:auto}
+  .ar-gallery figcaption{padding:12px 14px}
+  .ar-story p{max-width:42ch}.ar-story a,.split a{color:var(--case-teal)}
+  .client-feedback{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;padding:32px;background:#eaf2ed;border-radius:18px;margin:0 0 50px}
+  .client-feedback strong{display:block;font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.05em;color:var(--case-teal);line-height:1.1}
+  .client-feedback blockquote{margin:0;color:var(--case-ink);font-size:1.4rem;font-weight:650;line-height:1.42}
+  .client-feedback p:last-child{font-size:.86rem;margin:12px 0 0}.client-feedback a{color:var(--case-teal)}
   .contribution{border-top:1px solid #cad7d1}.tech{font-size:.9rem;color:var(--case-teal)}
   .next-project{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px;border-top:1px solid #cad7d1;padding-top:40px;align-items:center}
   .next-project h2{font-size:1.7rem}.next-project>a{border:1px solid #cad7d1;border-radius:12px;padding:24px;color:var(--case-teal);font-weight:700;text-decoration:none;font-size:1.2rem}.next-project span{display:block;font-size:.9rem;font-weight:400;margin-top:9px;line-height:1.5}
   :is(a,button):focus-visible{outline:3px solid var(--case-coral);outline-offset:5px}
-  @media(max-width:900px){.case-hero{grid-template-columns:1fr}.hero-visual img{aspect-ratio:1.5}.split{gap:16px;grid-template-columns:1fr}.section-heading{display:block}.section-heading>p{max-width:65ch}.next-project{grid-template-columns:1fr 1fr}.next-project>div{grid-column:1/-1}}
-  @media(max-width:560px){.case-section{padding:45px 0}.case-hero{gap:24px}h1{font-size:3rem}.demo-section{padding:20px 12px;margin-inline:-8px}.demo-cover>img{min-height:240px;object-fit:cover;object-position:left center}.launch-panel{position:static;padding:18px;max-width:none;border-radius:0;width:auto}.launch-panel h3{font-size:1.4rem}.primary-link{font-size:.95rem}.demo-footer{display:block}.demo-footer a{display:inline-block;margin-top:12px}.facts,.approach-copy,.next-project{grid-template-columns:1fr;gap:12px}.facts>div{padding:20px}.question{font-size:1.5rem}}
+  @media(max-width:900px){.case-hero{grid-template-columns:1fr}.hero-visual img{aspect-ratio:1.5}.split{gap:16px;grid-template-columns:1fr}.section-heading{display:block}.section-heading>p{max-width:65ch}.next-project{grid-template-columns:1fr 1fr}.next-project>div{grid-column:1/-1}.ar-gallery{grid-template-columns:1fr 1fr}.ar-story{grid-column:1/-1}.client-feedback{grid-template-columns:1fr;gap:18px}}
+  @media(max-width:560px){.case-section{padding:45px 0}.case-hero{gap:24px}h1{font-size:3rem}.demo-section{padding:20px 12px;margin-inline:-8px}.demo-cover>img{min-height:240px;object-fit:cover;object-position:left center}.launch-panel{position:static;padding:18px;max-width:none;border-radius:0;width:auto}.launch-panel h3{font-size:1.4rem}.primary-link{font-size:.95rem}.demo-footer{display:block}.demo-footer a{display:inline-block;margin-top:12px}.facts,.approach-copy,.next-project{grid-template-columns:1fr;gap:12px}.facts>div{padding:20px}.question{font-size:1.5rem}.ar-gallery{padding:18px 12px;gap:12px;margin-bottom:35px}.ar-gallery figcaption{padding:10px;font-size:.75rem}.client-feedback{padding:22px}.hero-visual img{aspect-ratio:1.3}}
 </style>
